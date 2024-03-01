@@ -16,7 +16,7 @@ Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburk
 License:                EarthAsylum Consulting Proprietary License - {eac}PLv1  
 License URI:            https://eacDoojigger.earthasylum.com/end-user-license-agreement/  
 Tags:                   plugin development, rapid development, multi-function, security, encryption, debugging, administration, contextual-help, session management, maintenance mode, plugin framework, plugin derivative, plugin extensions, toolkit  
-GitHub URI:             https://earthasylum.github.io/docs.eacDoojigger/  
+GitHub URI:             https://github.com/EarthAsylum/docs.eacDoojigger/wiki  
 
 </details>
 
