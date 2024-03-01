@@ -5,17 +5,16 @@
 
 <details><summary>Plugin Header</summary>
 
-Plugin URI:             https://eacDoojigger.earthasylum.com/  
-Author:                 [EarthAsylum Consulting](https://www.earthasylum.com)  
+Plugin URI:         https://eacDoojigger.earthasylum.com/  
+Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
+Last Updated:       1-Mar-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
-License:                EarthAsylum Consulting Proprietary License - {eac}PLv1  
-License URI:            https://eacDoojigger.earthasylum.com/end-user-license-agreement/  
-Tags:                   plugin development, rapid development, multi-function, security, encryption, debugging, administration, contextual-help, session management, maintenance mode, plugin framework, plugin derivative, plugin extensions, toolkit  
-GitHub URI:             https://github.com/EarthAsylum/docs.eacDoojigger/wiki  
+Requires EAC:       2.4  
+GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
 </details>
 
-> {eac}Doojigger - A new path to rapid plugin development. A powerful, extensible, multi-function architectural framework and utility plugin for WordPress. {eac}Doojigger streamlines the plugin development process and allows you to create professional-grade plugins in a fraction of the time. Take your WordPress development to the next level with {eac}Doojigger.
+> {eac}Doojigger - PHP Programming Reference
 
 ### phpDocumentor
 
