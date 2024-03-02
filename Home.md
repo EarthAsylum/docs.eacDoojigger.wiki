@@ -8,7 +8,7 @@
 Plugin URI:             https://eacDoojigger.earthasylum.com/  
 Author:                 [EarthAsylum Consulting](https://www.earthasylum.com)  
 Stable tag:             2.5.0-RC3+Mar01  
-Last Updated:           01-Mar-2024  
+Last Updated:           02-Mar-2024  
 Requires at least:      5.5.0  
 Tested up to:           6.4  
 Requires PHP:           7.2  
@@ -68,7 +68,7 @@ _{eac}Doojigger makes purpose-driven, task-oriented, theme-independent, reliable
 |   *material icons*                    | Adds Google's Material Icons to WordPress. |
 
 
-|   Extras                              |   [Download](https://swregistry.earthasylum.com/software-updates/eacdoojigger-extras.zip) [Documentation](https://github.com/EarthAsylum/docs.eacDoojigger/wiki/) |
+|   Extras                              |   -[download](https://swregistry.earthasylum.com/software-updates/eacdoojigger-extras.zip)- -[documentation](https://github.com/EarthAsylum/docs.eacDoojigger/wiki/)- |
 |   ---------------------------------   |   ----------------    |
 |   *myAwesomePlugin*                   | Example, skeleton plugin derivative. |
 |   *myAwesomeExtension*                | Example, skeleton plugin extension. |
@@ -138,8 +138,7 @@ Since uploading extensions to the plugin or theme folder risks overwriting those
 
 {eac}Doojigger provides many useful methods and hooks which can be accessed from your custom plugins or extensions, as well as from your theme functions or any code in WordPress.
 
->   See:
-    +   [Using {eac}Doojigger](https://eacdoojigger.earthasylum.com/using-doojigger) (found in the *Extras/UsingDoojigger/* folder) for details and examples,
+>   See [Using {eac}Doojigger](https://eacdoojigger.earthasylum.com/using-doojigger) (found in the *Extras/UsingDoojigger/* folder) for details and examples,
     +   [{eac}Doojigger PHP Reference](https://earthasylum.github.io/docs.eacDoojigger/) documentation.
 
 
@@ -362,11 +361,15 @@ Some extension may use [wp-config-transformer](https://github.com/wp-cli/wp-conf
 
 #### See Also
 
+*Information on building with and using {eac}Doojigger*
+
 +   [{eac}Doojigger Derivatives](https://eacDoojigger.earthasylum.com/derivatives/)
 +   [{eac}Doojigger Extensions](https://eacDoojigger.earthasylum.com/extensions/)
 +   [{eac}Doojigger Options & Settings](https://eacDoojigger.earthasylum.com/options/)
 +   [{eac}Doojigger Contextual Help](https://eacDoojigger.earthasylum.com/contextual-help/)
 +   [{eac}Doojigger Automatic Updates](https://eacDoojigger.earthasylum.com/automatic-updates/)
+
+*Plugins and Extensions built with {eac}Doojigger*
 
 +   [{eac}SoftwareRegistry](https://swregistry.earthasylum.com/)
 A full-featured Software Registration/Licensing Server built on {eac}Doojigger.
