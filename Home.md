@@ -68,7 +68,7 @@ _{eac}Doojigger makes purpose-driven, task-oriented, theme-independent, reliable
 |   *material icons*                    | Adds Google's Material Icons to WordPress. |
 
 
-|   Extras                              |   -[download](https://swregistry.earthasylum.com/software-updates/eacdoojigger-extras.zip)- -[documentation](https://github.com/EarthAsylum/docs.eacDoojigger/wiki/)- |
+|   Extras                              |   -[explore](https://github.com/EarthAsylum/docs.eacDoojigger/tree/main/Extras)-  -[documentation](https://github.com/EarthAsylum/docs.eacDoojigger/wiki/)- -[download](https://swregistry.earthasylum.com/software-updates/eacdoojigger-extras.zip)- |
 |   ---------------------------------   |   ----------------    |
 |   *myAwesomePlugin*                   | Example, skeleton plugin derivative. |
 |   *myAwesomeExtension*                | Example, skeleton plugin extension. |
@@ -294,6 +294,7 @@ __Version 2__ has been meticulously updated to provide not only new features and
 
 The *{eac}Doojigger Extras* (now at this [Github Repository](https://github.com/EarthAsylum/docs.eacDoojigger)) includes examples and documentation:
 
++   [{eac}Doojigger Extras](https://github.com/EarthAsylum/docs.eacDoojigger/tree/main/Extras)  
 +   [{eac}Doojigger Extras Documentation](https://github.com/EarthAsylum/docs.eacDoojigger/wiki/)
 +   [{eac}Doojigger Extras Download](https://swregistry.earthasylum.com/software-updates/eacdoojigger-extras.zip)
 
