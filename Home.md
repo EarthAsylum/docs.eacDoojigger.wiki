@@ -69,9 +69,7 @@ _{eac}Doojigger makes purpose-driven, task-oriented, theme-independent, reliable
 |   shared PHP traits                   | Several useful, usable PHP traits such as plugin loader, plugin updater, plugin help, standard (common) dashboard options, date/time methods, version compare methods, and zip archive. |
 
 
-|   Extras & Examples                   |   -[explore on github](https://github.com/EarthAsylum/docs.eacDoojigger/tree/main/Extras)-
--[documentation wiki](https://github.com/EarthAsylum/docs.eacDoojigger/wiki/)- 
--[download zip](https://swregistry.earthasylum.com/software-updates/eacdoojigger-extras.zip)- |
+|   Extras & Examples                   |   -[explore on github](https://github.com/EarthAsylum/docs.eacDoojigger/tree/main/Extras)- -[documentation wiki](https://github.com/EarthAsylum/docs.eacDoojigger/wiki/)- -[download zip](https://swregistry.earthasylum.com/software-updates/eacdoojigger-extras.zip)- |
 |   ---------------------------------   |   ----------------    |
 |   *myAwesomePlugin*                   | Example, skeleton plugin derivative. |
 |   *myAwesomeExtension*                | Example, skeleton plugin extension. |
