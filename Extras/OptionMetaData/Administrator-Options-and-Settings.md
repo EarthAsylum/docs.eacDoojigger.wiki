@@ -161,6 +161,7 @@ The option array is registered as:
     );
 
 *my_option_name screen shot*
+
 ![option_name screen shot](https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/my_option.png)
 
 __Option name__
@@ -253,7 +254,10 @@ __Other Values__
 
 *width* and *height* may also be set to control the width (columns) of a field and/or the height (rows) of a textarea field.
 
-> \* `option` and `attributes` values may be coded in several formats:
+---
+
+\* `option` and `attributes` values may be coded in several formats:
+
     1.  as a single string (with multiple attributes)
         +   `"Option1 Option2"` or `"Option1='v1' Option2='v2'"`
         +   `"placeholder='First Name'"` or `"min='0' max='12' step='1'"`.
