@@ -7,10 +7,10 @@
 
 Plugin URI:             https://eacDoojigger.earthasylum.com/  
 Author:                 [EarthAsylum Consulting](https://www.earthasylum.com)  
-Stable tag:             2.5.0-RC3+Mar05  
-Last Updated:           05-Mar-2024  
+Stable tag:             2.5.0  
+Last Updated:           22-Mar-2024  
 Requires at least:      5.5.0  
-Tested up to:           6.4  
+Tested up to:           6.5  
 Requires PHP:           7.2  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 License:                EarthAsylum Consulting Proprietary License - {eac}PLv1  
