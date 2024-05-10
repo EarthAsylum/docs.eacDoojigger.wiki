@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       2-Mar-2024  
+Last Updated:       22-Apr-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       2.5  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -133,22 +133,24 @@ The {option_meta} array mentioned above is an array of arrays defining options/s
 An option is defined as:
 ```txt  
     'my_option_name'   => array(
-                'type'          =>  'type: {input type}',
-                'label'         =>  'label: {field label}',
-                'title'         =>  'title: information text/html to be displayed',
-                'before'        =>  'before: text/html to be displayed before field',
-                'options'       =>  array({option,...}),
-                'default'       =>  'default: {default option or value}',
-                'after'         =>  'after: text/html to be displayed after field',
+                'type'          =>  'type: {input type}'
+                'label'         =>  'label: {field label}'
+                'title'         =>  'title: information text/html to be displayed'
+                'before'        =>  'before: text/html to be displayed before field'
+                'options'       =>  array({option,...})
+                'default'       =>  'default: {default option or value}'
+                'after'         =>  'after: text/html to be displayed after field'
                 'info'          =>  'info: Information/instructions',
+                'tooltip'       =>  Information/instructions provided as tooltip popup
                 'help'          =>  contextual help
-                'attributes'    =>  html attributes array ['name="value", name="value"'],
+                'attributes'    =>  html attributes array ['name="value", name="value"']
                 'class'         =>  css class name(s) (added to attributes)
                 'style'         =>  css style declaration(s) (added to attributes)
                 'encrypt'       =>  true
                 'sanitize'      =>  callable function to override internal sanitization
                 'validate'      =>  callable function to validate after sanitizing
                 'filter'        =>  array passed to PHP filter_var [filter_type, options]
+                'script'        =>  inline javascript added after field.
         ),
 ```
 
@@ -180,7 +182,7 @@ The option 'type' value can be any html input type (text, textarea, select, chec
     +   supports a `wp_editor` array to override the wp_editor settings.
 +   `help`
     +   Adds [contextual help](/contextual-help/) to the help screen for the screen-section (option_group) as opposed to field-level help.
-    +   Uses `label` and `help` values. Ex: `'help'=>'<details><summary>[title]</summary>...</details>'`
+    +   Uses `label` and `help` options. Ex: `'help'=>'<details><summary>[title]</summary>...</details>'`
 +   `display`
     +   a custom display field which will transform none-scalar values.
 +   `disabled`
@@ -218,9 +220,13 @@ __Option info__
 
 The *info* value is displayed as a `<cite>` below the field.
 
+__Option tooltip__
+
+The *tooltip* value is displayed as a hover popup to the right of the field. If not set or set to true, the value of the *info* option is used (provided the value doesn't change when processed through wp_kses) and *info* is removed.
+
 __Option help__
 
-The *help* value is used for field-level [contextual help](/contextual-help/). If absent, *title* & *info* (*default* & *info* for *help* fields) are used. Other meta data values may be inserted in help content as `[*meta*]`. Ex: `'help'=>'[title]<p>[info]</p>'`
+The *help* value is used for field-level [contextual help](/contextual-help/). If absent, *title* & *info* (*default* & *info* for *help* fields) are used. 
 
 __Option attributes\*__
 
@@ -256,6 +262,12 @@ __Other Values__
 
 ---
 
+\* Meta replacement
+
+    +   Several options can insert other option values by including the option name in brackets:
+    +   [label],[default],[title],[before],[after],[info],[tooltip],[help]
+    +   Ex: `'help'=>'[title]<p>[info]</p>'`
+
 \* `option` and `attributes` values may be coded in several formats:
 
     1.  as a single string (with multiple attributes)
@@ -282,9 +294,23 @@ __File Upload__
 
 ### Filters and Actions
 
-Two __filters__ are available for all option fields.
+Three __filters__ are available for all option fields.
 
-1) The first, to modify the definition of the input field (the input html):
+1) The first, to process the input field meta data.
+
+The filter name is `options_field_meta_{option_name}`. It takes 2 arguments:
++   $metaData - the option meta data/field definition.
++   $currentValue - the current field value (or null).
+
+Your filter must return the meta data array of the field.
+
+    public function field_meta_my_option_name($metaData, $currentValue)
+    {
+        return $metaData;
+    }
+    $this->add_filter( 'options_field_meta_my_option_name', array($this, 'field_meta_my_option_name'), 10, 4 );
+
+2) The second, to modify the definition of the input field (the input html):
 
 The filter name is `options_form_input_{option_name}`. It takes 4 arguments:
 +   $html - the current/default html for the field.
@@ -301,7 +327,7 @@ Your filter must return the html to display the field.
     }
     $this->add_filter( 'options_form_input_my_option_name', array($this, 'form_input_my_option_name'), 10, 4 );
 
-2) The second, to process the posted value when submitted:
+3) The third, to process the posted value when submitted:
 
 The filter name is `options_form_post_{option_name}`. It takes 4 arguments:
 +   $value - the submitted value of the field.
@@ -320,7 +346,7 @@ Your filter must return the value of the field.
 *Notes*
 
 >   +   `custom` input fields *must* use these filters to define the input html and to validate & sanitize the posted value.
->   +   The second, `options_form_post_{option_name}` filter is useful for other field types, such as buttons, to perform an action when submitted.
+>   +   The third, `options_form_post_{option_name}` filter is useful for other field types, such as buttons, to perform an action when submitted.
 >   +   See also [Option Validation](#option-validation) (`sanitize_option` filter)
 
 One __action__ is available when the options form is posted. This action is fired after all posted fields have been processed and updated.

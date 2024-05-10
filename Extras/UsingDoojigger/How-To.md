@@ -89,6 +89,22 @@ In all cases, $fs will either be false or the WP_Filesystem object...
         $fs->copy('thisfile','thatfile');
     }
 
+In addition to the above methods, there are 2 corresponding filters that work essentially the same way...
+
+load_wp_filesystem()
+
+    global $wp_filesystem;
+    $fs = $this->apply_filters('load_filesystem'($wp_filesystem, true,
+        '{...something...} requires WordPress file system access.'
+    );
+
+link_wp_filesystem()
+
+    global $wp_filesystem;
+    $fs = $this->apply_filters('link_filesystem'($wp_filesystem, true,
+        '{...something...} requires WordPress file system access.'
+    );
+
 Note that once FTP credentials are entered via the "Connection  Information" form, {eac}Doojigger saves them (encrypted) so the form is never needed again. FTP credentials can also be added to wp-config.php so that the "Connection  Information" form is not required.
 
 - - -
@@ -130,7 +146,7 @@ The only time this is needed is if you're doing some pre or post processing arou
         // post-process
     }
 
-There are also actions that may accomplish the same ('eacDoojigger_pre_install' and 'eacDoojigger_post_install'), or the '$onSuccess' callback parameter (below).
+There are also actions that may accomplish the same (`eacDoojigger_pre_install` and `eacDoojigger_post_install`), or the '$onSuccess' callback parameter (below).
 
 More often than not, this parameter can be, and should be, set to false.
 
@@ -211,6 +227,15 @@ Another real-world example that installs a "must use" plugin with support script
     );
 
 The first action enqueues the install of a sub-folder (eacDoojiggerEnvironment) within the 'mu_plugins' folder. The second action installs the primary script (eacDoojiggerEnvironment.php) into the "mu_plugins" folder then dequeues and runs the first action (the invoke'd action runs immediately, before the  enqueue'd action).
+
+*New in Version 2.6* shortcut actions to invoke the installer methods:
+
+    do_action('eacDoojigger_installer_invoke', $installAction, $installMethod, $installOptions, $onSuccess)
+    do_action('eacDoojigger_installer_install', $installOptions)
+    do_action('eacDoojigger_installer_update', $installOptions)
+    do_action('eacDoojigger_installer_uninstall', $installOptions)
+    do_action('eacDoojigger_installer_delete', $installOptions)
+
 
 - - -
 - - -
