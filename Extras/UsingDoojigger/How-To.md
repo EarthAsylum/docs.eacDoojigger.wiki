@@ -250,13 +250,13 @@ The first action enqueues the install of a sub-folder (eacDoojiggerEnvironment) 
 
 #### Implementing and Using Advanced Mode
 
-{eac}Doojigger's "Advanced Mode" is a small set of tools that can be used by derivative plugins to control or limit acces to options and/or features. In it's simplest form, Advanced Mode is a toggle, either on or off, and options or features may be made available or not based on that toggle.
+{eac}Doojigger's *Advanced Mode* is a small set of tools that can be used by derivative plugins to control or limit acces to options and/or features. In it's simplest form, *Advanced Mode* is a toggle, either on or off, and options or features may be made available or not based on that toggle.
 
 How the toggle is set (or even if it is supported) as well as the ability to use multiple toggles or levels is much up to the developer.
 
 {eac}Doojigger provides an array for a "global" setting and a "settings" setting, the latter pertaining to administrator options seen on the plugin's options page. 
 
-	public $advanced_mode				= array(
+	public $advanced_mode	= array(
 		'global'		=> array(
 			'default'	=> false,
 		),
@@ -265,11 +265,11 @@ How the toggle is set (or even if it is supported) as well as the ability to use
 		),
 	);
 
-Derivative plugins may extend this array as needed to provide "Advanced Mode" settings for any number of features or simply use the array as-is.
+Derivative plugins may extend this array as needed to provide *Advanced Mode* settings for any number of features or simply use the array as-is.
 
-The "settings" array is used when an administrator option field includes the "advanced" attribute:
+The `settings` array is used when an administrator option field includes the `advanced` meta attribute:
 
-    // only available when advanced mode enabled
+    // only available when advanced mode is enabled
     'myTextField' 	=> array(
         'type'		=>	'textarea',
         'label'		=>	'A text field',
@@ -278,7 +278,7 @@ The "settings" array is used when an administrator option field includes the "ad
 
 __Methods__
 
-There are 3 methods available to support Advanced Mode...
+There are 3 methods available to support *Advanced Mode*...
 
 	public function allowAdvancedMode(bool $allow = null): bool
 
@@ -286,21 +286,21 @@ There are 3 methods available to support Advanced Mode...
 
 	public function isAdvancedMode(string $what = null, string $level = null): bool
 
-To enable support for Advanced Mode, a plugin first calls `allowAdvancedMode()`:
+To enable support for *Advanced Mode*, a plugin first calls `allowAdvancedMode()`:
 
     $this->allowAdvancedMode( true );
 
-This enables support but does not enable advanced mode. 
+This enables support but does not enable *Advanced Mode*. 
 
 - - -
 
-To turn the "Advanced Mode" toggle on, use `setAdvancedMode()`:
+To turn the *Advanced Mode* toggle on, use `setAdvancedMode()`:
 
     $this->setAdvancedMode( true );
     $this->setAdvancedMode( true, 'global' );
     $this->setAdvancedMode( true, 'global', 'default' );
 
-The above 3 statements all do the same thing, turn the default global toggle on. To enable Advanced Mode for settings:
+The above 3 statements all do the same thing, turn the default global toggle on. To enable *Advanced Mode* for settings:
 
     $this->setAdvancedMode( true, 'settings' );
     $this->setAdvancedMode( true, 'settings', 'default' );
@@ -315,7 +315,7 @@ Then we can use "professional" with the "advanced" field meta attribute.
 
 - - -
 
-The third method, `setAdvancedMode()`, is used to check for Advanced Mode:
+The third method, `isAdvancedMode()`, is used to check for *Advanced Mode*:
 
     if ( $this->isAdvancedMode() ) {...}
     if ( $this->isAdvancedMode( 'global' ) ) {...}
@@ -329,12 +329,12 @@ As with `setAdvancedMode()`, these 3 statements do the same thing... check the `
 
 __Filters__
 
-One filter, `allow_advanced_mode`, can be used to control Advanced Mode from a higher level. This filter may be used to enable or disable Advanced Mode as a whole based on the criteria necessary for your plugin. The `allow_advanced_mode` filter is triggered by the `allowAdvancedMode()` method.
+One filter, `allow_advanced_mode`, can be used to control *Advanced Mode* from a higher level. This filter may be used to enable or disable *Advanced Mode* as a whole based on the criteria necessary for your plugin. The `allow_advanced_mode` filter is triggered by the `allowAdvancedMode()` method.
 
 	$this->add_filter('allow_advanced_mode', array( $this, 'allow_advanced_mode'));
 	public function allow_advanced_mode(bool $allow): bool
 	{
-		return $allow && $this->isStandardLicense();
+		return $allow && $this->isProfessionalLicense();
 	}
 
 __Constants__
@@ -354,7 +354,7 @@ __Constants__
 
 __Toggling Advanced Mode__
 
-If/when `$this->allowAdvancedMode()` returns true, a not-so-obvious clickable link is added to the plugin settings page (the settings icon next to the plugin name/version title) so that Advanced Mode can be enabled or disabled from the page. A similar link can be added elseware, such as a menu or button action, by using the `add_admin_action_link()` method:
+If/when `$this->allowAdvancedMode()` returns true, a not-so-obvious clickable link is added to the plugin settings page (the settings icon next to the plugin name/version title) so that *Advanced Mode* can be enabled or disabled from the page. A similar link can be added elseware, such as a menu or button action, by using the `add_admin_action_link()` method:
 
     $href = $this->add_admin_action_link( 'enable_advanced_mode' );
     $href = $this->add_admin_action_link( 'disable_advanced_mode' );
@@ -379,7 +379,7 @@ This means, for example, if checking a field attribute for a custom mode...
 
 - - -
 
-If setting a custom mode with `$this->setAdvancedMode(true|false,'MyFeature','MyLevel')`, and `['MyFeature']['default']` is not set, `['MyFeature']['default']` will be set to the opposite of `['MyFeature']['MyLevel']`.
+If setting a custom mode with `$this->setAdvancedMode(bool,'MyFeature','MyLevel')`, and `['MyFeature']['default']` is not set, `['MyFeature']['default']` will be set to the opposite of `['MyFeature']['MyLevel']`.
 
 
 - - -
