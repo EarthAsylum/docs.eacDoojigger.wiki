@@ -7,9 +7,9 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       22-Apr-2024  
+Last Updated:       17-May-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
-Requires EAC:       2.5  
+Requires EAC:       2.6  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
@@ -151,6 +151,7 @@ An option is defined as:
                 'validate'      =>  callable function to validate after sanitizing
                 'filter'        =>  array passed to PHP filter_var [filter_type, options]
                 'script'        =>  inline javascript added after field.
+                'advanced'      =>  true - limit access only when in advanced mode.
         ),
 ```
 
@@ -183,6 +184,8 @@ The option 'type' value can be any html input type (text, textarea, select, chec
 +   `help`
     +   Adds [contextual help](/contextual-help/) to the help screen for the screen-section (option_group) as opposed to field-level help.
     +   Uses `label` and `help` options. Ex: `'help'=>'<details><summary>[title]</summary>...</details>'`
++   `switch`
+    +   A single checkbox field, displayed as a toggle switch.
 +   `display`
     +   a custom display field which will transform none-scalar values.
 +   `disabled`
@@ -256,6 +259,14 @@ __Option filter__
 
 The *filter* option uses the [PHP `filter_var()`](https://www.php.net/manual/en/function.filter-var.php) function and may be used to add an additional filter to sanitize or validate the option value when submitted. To use a custom callback, set *filter* to: `[ FILTER_CALLBACK, ['options'=>'callback_method'] ]`.
 
+__Option script__
+
+Because script tags will be filtered out of other options, this option may be used to add in-line javascript code for the input field.
+
+__Option advanced__
+
+The "advanced" option may be set to true (or a custom value) to limit access based on the current *Advanced Mode* toggle. See [Implementing and Using Advanced Mode](https://eacdoojigger.earthasylum.com/how-to/#implementing-and-using-advanced-mode)
+
 __Other Values__
 
 *width* and *height* may also be set to control the width (columns) of a field and/or the height (rows) of a textarea field.
@@ -264,24 +275,24 @@ __Other Values__
 
 \* Meta replacement
 
-    +   Several options can insert other option values by including the option name in brackets:
-    +   [label],[default],[title],[before],[after],[info],[tooltip],[help]
-    +   Ex: `'help'=>'[title]<p>[info]</p>'`
++   Several options can insert other option values by including the option name in brackets:
++   [label],[default],[title],[before],[after],[info],[tooltip],[help]
++   Ex: `'help'=>'[title]<p>[info]</p>'`
 
 \* `option` and `attributes` values may be coded in several formats:
 
-    1.  as a single string (with multiple attributes)
-        +   `"Option1 Option2"` or `"Option1='v1' Option2='v2'"`
-        +   `"placeholder='First Name'"` or `"min='0' max='12' step='1'"`.
-    2.  as an array of strings
-        +   `["Option1='v1'", "Option2='v2'"]`
-        +   `["placeholder='First Name'"]` or `["min='0'", "max='12'", "step='1'"]`.
-    3.  as a name=>value array
-        +   `['Option1'=>'v1', 'Option2'=>'v2']`
-        +   `['placeholder'=>'First Name']` or `['min'=>'0', 'max'=>'12', 'step'=>'1']`.
-    4.  as an array of arrays
-        +   `[ ['Option1'=>'v1'], ['Option2'=>'v2'] ]`
-        +   `[ ['placeholder'=>'First Name'] ]` or `[ ['min'=>'0'], ['max'=>'12'], ['step'=>'1'] ]`.
+1.  as a single string (with multiple attributes)
+    +   `"Option1 Option2"` or `"Option1='v1' Option2='v2'"`
+    +   `"placeholder='First Name'"` or `"min='0' max='12' step='1'"`.
+2.  as an array of strings
+    +   `["Option1='v1'", "Option2='v2'"]`
+    +   `["placeholder='First Name'"]` or `["min='0'", "max='12'", "step='1'"]`.
+3.  as a name=>value array
+    +   `['Option1'=>'v1', 'Option2'=>'v2']`
+    +   `['placeholder'=>'First Name']` or `['min'=>'0', 'max'=>'12', 'step'=>'1']`.
+4.  as an array of arrays
+    +   `[ ['Option1'=>'v1'], ['Option2'=>'v2'] ]`
+    +   `[ ['placeholder'=>'First Name'] ]` or `[ ['min'=>'0'], ['max'=>'12'], ['step'=>'1'] ]`.
 
 > Uses `$this->parseAttributes()` to parse options and attributes using `SimpleXMLElement()` to return an associative (name=>value) array; option and attribute strings *must* be quoted.
 
@@ -377,7 +388,7 @@ When options are saved (posted) from the WordPress administration screen, each v
 
 >   It is your responsibility to [sanitize](https://developer.wordpress.org/plugins/security/securing-input/) and [validate](https://developer.wordpress.org/plugins/security/data-validation/) any user input values according to [WordPress standards](https://codex.wordpress.org/Validating_Sanitizing_and_Escaping_User_Data) and your specific requirements. Do not rely on the browser or JavaScript to validate critical values.
 
-To provide custom validation and sanitization, you may use the aforementioned `sanitize` and/or 'validate' option or the `options_form_post_{option_name}` filter. All take the same arguments and must return the sanitized/validated value.
+To provide custom validation and sanitization, you may use the aforementioned `sanitize` and/or `validate` option or the `options_form_post_{option_name}` filter. All take the same arguments and must return the sanitized/validated value.
 
     public function sanitize_my_option_name($value, $fieldName, $metaData, $priorValue)
     {
@@ -441,7 +452,7 @@ These methods use a short-lived transient so that messages may survive a page re
         ]
     );
 
-**Plugins may use the `options_settings_page` action**
+**Plugins should use the `options_settings_page` action**
 
     public function __construct(array $header)
     {
@@ -484,7 +495,7 @@ These methods use a short-lived transient so that messages may survive a page re
         ]
     );
 
-**Extensions may use the `options_settings_page` action**
+**Extensions should use the `options_settings_page` action**
 
     public function __construct(array $header)
     {
@@ -566,6 +577,7 @@ These methods use a short-lived transient so that messages may survive a page re
 
 +   The [Screen Shots](#screenshots) for the output of these 2 examples.
 +   [{eac}Doojigger Contextual Help](https://eacDoojigger.earthasylum.com/contextual-help/)
++   [Implementing and Using Advanced Mode](https://eacdoojigger.earthasylum.com/how-to/#implementing-and-using-advanced-mode)
 
 
 ### Screenshots
