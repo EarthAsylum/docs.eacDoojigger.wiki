@@ -354,7 +354,11 @@ __Constants__
 
 __Toggling Advanced Mode__
 
-If/when `$this->allowAdvancedMode()` returns true, a not-so-obvious clickable link is added to the plugin settings page (the settings icon next to the plugin name/version title) so that *Advanced Mode* can be enabled or disabled from the page. A similar link can be added elseware, such as a menu or button action, by using the `add_admin_action_link()` method:
+If/when `$this->allowAdvancedMode()` returns true, a not-so-obvious clickable link is added to the plugin settings page (the settings icon next to the plugin name/version title) so that *Advanced Mode* can be enabled or disabled from the page. 
+
+![Advanced Mode Toggle](https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/advanced-toggle.png)
+
+A similar link can be added elseware, such as a menu or button action, by using the `add_admin_action_link()` method:
 
     $href = $this->add_admin_action_link( 'enable_advanced_mode' );
     $href = $this->add_admin_action_link( 'disable_advanced_mode' );
