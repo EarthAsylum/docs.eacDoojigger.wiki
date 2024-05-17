@@ -608,6 +608,8 @@ How the toggle is set (or even if it is supported) as well as the ability to use
 
 Derivative plugins may extend this array as needed to provide "Advanced Mode" settings for any number of features or simply use the array as-is.
 
+__Methods__
+
 There are 3 methods available to support Advanced Mode...
 
 	public function allowAdvancedMode(bool $allow = null): bool
@@ -616,11 +618,13 @@ There are 3 methods available to support Advanced Mode...
 
 	public function isAdvancedMode(string $what = null, string $level = null): bool
 
-To first enable support for Advanced Mode, a plugin calls `allowAdvancedMode()`:
+1. To first enable support for Advanced Mode, a plugin calls `allowAdvancedMode()`:
 
     $this->allowAdvancedMode( true );
 
-This enables support but does not enable advanced mode. To turn the "Advanced Mode" toggle on, use `setAdvancedMode()`:
+This enables support but does not enable advanced mode. 
+
+2. To turn the "Advanced Mode" toggle on, use `setAdvancedMode()`:
 
     $this->setAdvancedMode( true );
     $this->setAdvancedMode( true, 'global' );
@@ -635,7 +639,7 @@ To extend options, say, for `settings` based on a license level:
 
     $this->setAdvancedMode( true, 'settings', 'professional' );
     
-The third method is used to check for Advanced Mode `setAdvancedMode()`:
+3. The third method is used to check for Advanced Mode `setAdvancedMode()`:
 
     if ( $this->isAdvancedMode() ) {...}
     if ( $this->isAdvancedMode( 'global' ) ) {...}
@@ -647,7 +651,11 @@ As with `setAdvancedMode()`, these 3 statements do the same thing... check the `
     if ( $this->isAdvancedMode( 'settings', 'default' ) ) {...}
     if ( $this->isAdvancedMode( 'settings', 'professional' ) ) {...}
 
+__Filters__
+
 One filter, `allow_advanced_mode`, can be used to control Advanced Mode from a higher level. This filter may be used to enable or disable Advanced Mode as a whole based on the criteria necessary for your plugin. The `allow_advanced_mode` filter is triggered by the `allowAdvancedMode()` method.
+
+__Constants__
 
 {eac}Doojigger, in its abstract class, checks for a `{pluginName}_ADVANCED_MODE` constant set in wp-config.php. If set to true, `['global']['default']` and `['settings']['default']` are set to true. Any additional settings must be handled by the derivative plugin. The easiest way to do this is by overloading the `setAdvancedMode()` method:
 
@@ -662,10 +670,14 @@ One filter, `allow_advanced_mode`, can be used to control Advanced Mode from a h
 		parent::setAdvancedMode($is,$what,$level);
 	}
 
-In addition, if `$this->allowAdvancedMode()` returns true, a not-so-obvious clickable link is added to the plugin settings page (the settings icon next to the plugin name/version title) so that Advanced Mode can be enabled or disabled from the page. A similar link can be added elseware, such as a menu or button action, by using the `add_admin_action_link()` method:
+__Toggling Advanced Mode__
+
+If/when `$this->allowAdvancedMode()` returns true, a not-so-obvious clickable link is added to the plugin settings page (the settings icon next to the plugin name/version title) so that Advanced Mode can be enabled or disabled from the page. A similar link can be added elseware, such as a menu or button action, by using the `add_admin_action_link()` method:
 
     $href = $this->add_admin_action_link( 'enable_advanced_mode' );
     $href = $this->add_admin_action_link( 'disable_advanced_mode' );
+
+This `add_admin_action_link()` url is handled by the {eac}Doojigger abstract class and sets the `{pluginName}_ADVANCED_MODE` constant to either true (enabled) or false (disabled).
 
 __Further Notes__
 
