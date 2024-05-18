@@ -363,9 +363,13 @@ A similar link can be added elseware, such as a menu or button action, by using 
     $href = $this->add_admin_action_link( 'enable_advanced_mode' );
     $href = $this->add_admin_action_link( 'disable_advanced_mode' );
 
-This `add_admin_action_link()` url is handled by the {eac}Doojigger abstract class and sets the `{pluginName}_ADVANCED_MODE` constant to either true (enabled) or false (disabled).
+This `add_admin_action_link()` url is handled by the {eac}Doojigger abstract class.
 
 __Important Notes__
+
+*Advanced Mode* is a user preference enabled or disabled on a per-user basis. The `{pluginName}_ADVANCED_MODE` constant set in wp-config.php overrides the user preference.
+
+- - -
 
 `isAdvancedMode()` bubbles up when checking for a true|false value.
 
