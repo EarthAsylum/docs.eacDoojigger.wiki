@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       16-May-2024  
+Last Updated:       24-May-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       2.6  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -329,13 +329,18 @@ As with `setAdvancedMode()`, these 3 statements do the same thing... check the `
 
 __Filters__
 
-One filter, `allow_advanced_mode`, can be used to control *Advanced Mode* from a higher level. This filter may be used to enable or disable *Advanced Mode* as a whole based on the criteria necessary for your plugin. The `allow_advanced_mode` filter is triggered by the `allowAdvancedMode()` method.
+The `allow_advanced_mode` filter can be used to control *Advanced Mode* from a higher level. This filter may be used to enable or disable *Advanced Mode* as a whole based on the criteria necessary for your plugin. The `allow_advanced_mode` filter is triggered by the `allowAdvancedMode()` method.
 
 	$this->add_filter('allow_advanced_mode', array( $this, 'allow_advanced_mode'));
 	public function allow_advanced_mode(bool $allow): bool
 	{
 		return $allow && $this->isProfessionalLicense();
 	}
+
+The `is_advanced_mode` filter can be used like the `isAdvancedMode()` method.
+
+    $advancedMode = $this->apply_filters('is_advanced_mode',false,'settings');
+
 
 __Constants__
 
