@@ -309,9 +309,11 @@ To extend options, say, for `settings` based on a license level:
 
     $this->setAdvancedMode( true, 'settings', 'professional' );
 
-Then we can use "professional" with the "advanced" field meta attribute.
+Then we can use "professional" with the "advanced" field meta attribute
 
     'advanced'  =>  'professional',
+
+so that a field is only accessable when `['settings']['professional']` is true.
 
 - - -
 
@@ -332,6 +334,8 @@ __Filters__
 The `allow_advanced_mode` filter can be used to control *Advanced Mode* from a higher level. This filter may be used to enable or disable *Advanced Mode* as a whole based on the criteria necessary for your plugin. The `allow_advanced_mode` filter is triggered by the `allowAdvancedMode()` method.
 
 	$this->add_filter('allow_advanced_mode', array( $this, 'allow_advanced_mode'));
+    $this->allowAdvancedMode( true );
+
 	public function allow_advanced_mode(bool $allow): bool
 	{
 		return $allow && $this->isProfessionalLicense();
@@ -361,7 +365,7 @@ __Toggling Advanced Mode__
 
 If/when `$this->allowAdvancedMode()` returns true, a not-so-obvious clickable link is added to the plugin settings page (the settings icon next to the plugin name/version title) so that *Advanced Mode* can be enabled or disabled from the page. 
 
-![Advanced Mode Toggle](https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/advanced-toggle.png)
+<img alt="Advanced Mode Toggle" width="350" src="https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/advanced-toggle.png" />
 
 A similar link can be added elseware, such as a menu or button action, by using the `add_admin_action_link()` method:
 
