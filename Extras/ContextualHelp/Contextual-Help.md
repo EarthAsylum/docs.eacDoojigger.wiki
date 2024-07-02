@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       2-Mar-2024  
+Last Updated:       05-Jun-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       2.5  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -136,7 +136,7 @@ Add help sidebar text:
 +   `content_html` may be a single string of text/html or an array of strings to be rendered as paragraphs.
 
 
-Add field-level help (may used be after help tabs are rendered):
+Add field-level help (may be used after help tabs are rendered):
 
 >   This method is automatically called when rendering your option fields using option['help'] or option['title']+option['info']. If option['help'] is an array, the array key is used as the help tab_name.
 
