@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       17-May-2024  
+Last Updated:       05-Jun-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       2.6  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -83,14 +83,7 @@ It is rare that plugin or extension options are needed anywhere but within the p
         $this->registerPluginOptions( [ 'plugin_settings' , 'general' ], {option_meta} );
     }
 
-Or
-
-    if ($this->isSettingsPage())
-    {
-        $this->registerExtension( {option_group}, {option_meta} );
-    }
-
-*New in version 2.0*
+*Since version 2.0+*
 
 The now preferred method is to use the just-in-time `options_settings_page` *action* that is fired right before rendering the settings html page.
 
@@ -167,14 +160,14 @@ The option array is registered as:
 
 ![option_name screen shot](https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/my_option.png)
 
-__Option name__
+__Option *name*__
 
-The option name may be any valid name passed to the WordPress option methods.
+The option *name* may be any valid name passed to the WordPress option methods.
 If the name is prefixed with '_', '-', or '.' it will not be saved to the database. This is most useful for button or display options.
 
-__Option type__
+__Option *type*__
 
-The option 'type' value can be any html input type (text, textarea, select, checkbox, radio, etc.). As well as:
+The option *type* value can be any html input type (text, textarea, select, checkbox, radio, etc.). As well as:
 +   `codeedit-js`, `codeedit-html`, `codeedit-css`, `codeedit-php`
     +   These types invoke the code editor in a textarea field.
     +   *You must ensure proper [validation](#validation) and use of the submitted values for these field types.*
@@ -195,75 +188,75 @@ The option 'type' value can be any html input type (text, textarea, select, chec
 +   `custom`
     +   a custom input field defined and processed by your filter code.
 
-__Option label__
+__Option *label*__
 
 The *label* value is used as the html `<label>` value.
 
-__Option title__
+__Option *title*__
 
 The *title* value is displayed as a `<blockquote>` above the field.
 
-__Option before__
+__Option *before*__
 
 The *before* value is displayed immediately before the input field.
 
-__Option options\*__
+__Option *options*__
 
 The *options* value is a list or array of options and values used in select, checkbox, and radio fields.
 
-__Option default__
+__Option *default*__
 
 The *default* value for the option (when the option is not yet set in the wp_options table). May be a single string or an array (for checkbox options).
 
-__Option after__
+__Option *after*__
 
 The *after* value is displayed immediately after the input field.
 
-__Option info__
+__Option *info*__
 
 The *info* value is displayed as a `<cite>` below the field.
 
-__Option tooltip__
+__Option *tooltip*__
 
 The *tooltip* value is displayed as a hover popup to the right of the field. If not set or set to true, the value of the *info* option is used (provided the value doesn't change when processed through wp_kses) and *info* is removed.
 
-__Option help__
+__Option *help*__
 
 The *help* value is used for field-level [contextual help](/contextual-help/). If absent, *title* & *info* (*default* & *info* for *help* fields) are used. 
 
-__Option attributes\*__
+__Option *attributes*__
 
 The *attributes* values are passed to the input field as name=value attributes.
 
-__Option class__
+__Option *class*__
 
 The *class* value is a string of CSS/DOM class names passed to the input field.
 
-__Option style__
+__Option *style*__
 
 The *style* value is a string of CSS style declarations passed to the input field.
 
-__Option encrypt__
+__Option *encrypt*__
 
 The *encrypt* option (when truthy) causes the value to be encrypted before being stored in the database. When retrieving the option, use `$this->get_option_decrypt(...);`
 
-__Option sanitize__
+__Option *sanitize*__
 
 The *sanitize* option may be used to override the internal sanitization methods with your own function or to bypass sanitization (if set to false). If the value returned from the sanitize method is different from the value posted, a notification is presented to the user and the value is reverted to the prior value (or null).
 
-__Option validate__
+__Option *validate*__
 
 The *validate* option may be used to further validate the option value after sanitization. Unlike 'sanitize', may alter the value without consequence.
 
-__Option filter__
+__Option *filter*__
 
 The *filter* option uses the [PHP `filter_var()`](https://www.php.net/manual/en/function.filter-var.php) function and may be used to add an additional filter to sanitize or validate the option value when submitted. To use a custom callback, set *filter* to: `[ FILTER_CALLBACK, ['options'=>'callback_method'] ]`.
 
-__Option script__
+__Option *script*__
 
 Because script tags will be filtered out of other options, this option may be used to add in-line javascript code for the input field.
 
-__Option advanced__
+__Option *advanced*__
 
 The "advanced" option may be set to true (or a custom value) to limit access based on the current *Advanced Mode* toggle. See [Implementing and Using Advanced Mode](https://eacdoojigger.earthasylum.com/how-to/#implementing-and-using-advanced-mode)
 
@@ -279,7 +272,7 @@ __Other Values__
 +   [label],[default],[title],[before],[after],[info],[tooltip],[help]
 +   Ex: `'help'=>'[title]<p>[info]</p>'`
 
-\* `option` and `attributes` values may be coded in several formats:
+\* `options` and `attributes` values may be coded in several formats:
 
 1.  as a single string (with multiple attributes)
     +   `"Option1 Option2"` or `"Option1='v1' Option2='v2'"`
@@ -315,11 +308,12 @@ The filter name is `options_field_meta_{option_name}`. It takes 2 arguments:
 
 Your filter must return the meta data array of the field.
 
+    $this->add_filter( 'options_field_meta_my_option_name', array($this, 'field_meta_my_option_name'), 10, 4 );
+
     public function field_meta_my_option_name($metaData, $currentValue)
     {
         return $metaData;
     }
-    $this->add_filter( 'options_field_meta_my_option_name', array($this, 'field_meta_my_option_name'), 10, 4 );
 
 2) The second, to modify the definition of the input field (the input html):
 
@@ -331,12 +325,13 @@ The filter name is `options_form_input_{option_name}`. It takes 4 arguments:
 
 Your filter must return the html to display the field.
 
+    $this->add_filter( 'options_form_input_my_option_name', array($this, 'form_input_my_option_name'), 10, 4 );
+
     public function form_input_my_option_name($html, $fieldName, $metaData, $currentValue)
     {
         $html = "<input ... />";
         return $html;
     }
-    $this->add_filter( 'options_form_input_my_option_name', array($this, 'form_input_my_option_name'), 10, 4 );
 
 3) The third, to process the posted value when submitted:
 
@@ -348,11 +343,12 @@ The filter name is `options_form_post_{option_name}`. It takes 4 arguments:
 
 Your filter must return the value of the field.
 
+    $this->add_filter( 'options_form_post_my_option_name', array($this, 'form_post_my_option_name'), 10, 4 );
+
     public function form_post_my_option_name($value, $fieldName, $metaData, $priorValue)
     {
         return $value;
     }
-    $this->add_filter( 'options_form_post_my_option_name', array($this, 'form_post_my_option_name'), 10, 4 );
 
 *Notes*
 
@@ -369,6 +365,8 @@ The action name is `options_form_post`. It takes one argument:
 
 Actions have no return value.
 
+    $this->add_action( 'options_form_post', array($this, 'my_options_form_post') );
+
     public function my_options_form_post($postArray)
     {
         foreach ($postArray as $fieldName => $metaData)
@@ -379,7 +377,6 @@ Actions have no return value.
             }
         }
     }
-    $this->add_action( 'options_form_post', array($this, 'my_options_form_post') );
 
 
 ### Validation
@@ -390,6 +387,8 @@ When options are saved (posted) from the WordPress administration screen, each v
 
 To provide custom validation and sanitization, you may use the aforementioned `sanitize` and/or `validate` option or the `options_form_post_{option_name}` filter. All take the same arguments and must return the sanitized/validated value.
 
+    $this->add_filter( 'options_form_post_my_option_name', array($this, 'sanitize_my_option_name'), 10, 4 );
+
     public function sanitize_my_option_name($value, $fieldName, $metaData, $priorValue)
     {
         // sanitize the value, e.g.
@@ -397,7 +396,6 @@ To provide custom validation and sanitization, you may use the aforementioned `s
         // further validation here
         return $value;
     }
-    $this->add_filter( 'options_form_post_my_option_name', array($this, 'sanitize_my_option_name'), 10, 4 );
 
 Or you may use the sanitization filter that all option values are passed through. Like the `options_form_post_{option_name}` filter, the `sanitize_option` filter takes 4 arguments:
 +   $value - the submitted value of the field.
@@ -406,6 +404,8 @@ Or you may use the sanitization filter that all option values are passed through
 +   $priorValue - the prior field value (or null).
 
 Your filter must return the value of the field.
+
+    $this->add_filter( 'sanitize_option', array($this, 'my_sanitize_option'), 10, 4 );
 
     public function my_sanitize_option($value, $fieldName, $metaData, $priorValue)
     {
@@ -419,9 +419,8 @@ Your filter must return the value of the field.
         }
         return $value;
     }
-    $this->add_filter( 'sanitize_option', array($this, 'my_sanitize_option'), 10, 4 );
 
->   Use caution with `codeedit`, `html`, and `custom` field types. `codeedit` and `html` fields are passed only through the `wp_kses_post()` function and cannot be further sanitized automatically. `custom` fields are not processed at all other than by the filter(s) *you* provide. *You must ensure proper use of the submitted values for these field types.*
+>   Use caution with `codeedit`, `html`, and `custom` field types. `codeedit` and `html` fields are passed only through the `wp_kses()` function and cannot be further sanitized automatically. `custom` fields are not processed at all other than by the filter(s) *you* provide. *You must ensure proper use of the submitted values for these field types.*
 
 __Error Notification__
 
