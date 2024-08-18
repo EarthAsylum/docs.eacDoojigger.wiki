@@ -7,9 +7,9 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       2-Mar-2024  
+Last Updated:       18-Aug-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
-Requires EAC:       2.5  
+Requires EAC:       2.6  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
@@ -224,6 +224,7 @@ Or, preferably, you may use the just-in-time `options_settings_page` *action* th
 
 Once all plugins are loaded (when WordPress triggers the `plugins_loaded` action), your plugin loader will...
 
++   Fire the `myAwesomePlugin_startup` action.
 +   Call the `loadAllExtensions()` method.
 +   Fire the `myAwesomePlugin_extensions_loaded` action.
 +   Call the `initialize()` method.

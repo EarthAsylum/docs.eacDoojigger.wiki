@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       24-May-2024  
+Last Updated:       18-Aug-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       2.6  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -30,6 +30,9 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 +   [Implementing and Using Advanced Mode](#implementing-and-using-advanced-mode)
     +   Using {eac}Doojigger's "Advanced Mode" to control options and features.
 
++   [WP Consent API and Cookies](#wp-consent-api-and-cookies)
+    + {eac}Doojigger supports the _WP Consent API_ plugin with a `set_cookie()` method.
+    
 +   [Using Conditional Traits in PHP](#using-conditional-traits-in-php)
     +    Conditionally load backend (or frontend) code using traits.
 
@@ -397,6 +400,66 @@ This means, for example, if checking a field attribute for a custom mode...
 - - -
 
 If setting a custom mode with `$this->setAdvancedMode(bool,'MyFeature','MyLevel')`, and `['MyFeature']['default']` is not set, `['MyFeature']['default']` will be set to the opposite of `['MyFeature']['MyLevel']`.
+
+
+- - -
+- - -
+
+
+#### WP Consent API and Cookies
+
+{eac}Doojigger supports the _WP Consent API_ plugin with a `set_cookie()` method.
+
+```php
+	set_cookie(string $name, string $value, $expires=0, array $options=[], $consent=[]): bool
+```
+
+_Method Parameters_
+
++   $name - the cookie name
++   $value - the cookie value
++   $expires - when the cookie should expire.
+    +   as a string :
+        +   `'90 days'` - expires in 90 days.
+        +   `'session'` - expires at the end of the current browser session.
+        +   `'delete'` or `'expired'` - removes the cookie.
+    +   as a time offset :
+        +   `MONTH_IN_SECONDS * 3` - expires in 3 months.
+    +   as a timestamp :
+        +   `time() + (MONTH_IN_SECONDS * 3)` - expires in 3 months.
++   $options - the PHP cookie options as an array.
+        'path'		=> COOKIEPATH,
+        'domain'	=> COOKIE_DOMAIN,
+        'secure'	=> is_ssl(),
+        'httponly'	=> true,
+        'samesite'	=> 'lax',
++   $consent - (as array) the WP Consent array defining the use of the cookie.
+        'plugin_or_service'			=> $this->pluginName,
+        'category'					=> 'functional', 	// functional, preferences, statistics, statistics-anonymous, marketing
+        'function'					=> '',				// describe cookie functionality
+        'collected_personal_data' 	=> '',              // describe personal data collected
+        'member_cookie' 			=> false,
+        'administrator_cookie' 		=> false,
+        'type' 						=> 'HTTP',
+        'domain' 					=> site_url(),
++   $consent - (as string) the WP Consent category.
+
+_Examples_
+
+```php
+    $this->set_cookie($cookieName, $value, "90 Days", [/* default options */],
+        [
+            'category' => 'functional',
+            'function' => __( '%s sets this cookie to store a unique visitor ID.', $this->PLUGIN_TEXTDOMAIN )
+        ]
+    );
+
+    $this->set_cookie($cookieName, $value, "90 Days", [], 'functional');
+```
+
+>   If the `$consent` parameter is omitted, the WP Consent methods are not used.  
+>   Using '%s' within the 'function' value will be replaced with the 'plugin_or_service' value.  
+>   If 'function' is omitted, consent parameters are not passed to `wp_add_cookie_info()`.  
 
 
 - - -
