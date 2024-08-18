@@ -428,20 +428,20 @@ _Method Parameters_
     +   as a timestamp :
         +   `time() + (MONTH_IN_SECONDS * 3)` - expires in 3 months.
 +   $options - the PHP cookie options as an array.
-        'path'		=> COOKIEPATH,
-        'domain'	=> COOKIE_DOMAIN,
-        'secure'	=> is_ssl(),
-        'httponly'	=> true,
-        'samesite'	=> 'lax',
+    +   'path'		=> COOKIEPATH,
+    +   'domain'	=> COOKIE_DOMAIN,
+    +   'secure'	=> is_ssl(),
+    +   'httponly'	=> true,
+    +   'samesite'	=> 'lax',
 +   $consent - (as array) the WP Consent array defining the use of the cookie.
-        'plugin_or_service'			=> $this->pluginName,
-        'category'					=> 'functional', 	// functional, preferences, statistics, statistics-anonymous, marketing
-        'function'					=> '',				// describe cookie functionality
-        'collected_personal_data' 	=> '',              // describe personal data collected
-        'member_cookie' 			=> false,
-        'administrator_cookie' 		=> false,
-        'type' 						=> 'HTTP',
-        'domain' 					=> site_url(),
+    +   'plugin_or_service'			=> $this->pluginName,
+    +   'category'					=> 'functional', 	// functional, preferences, statistics, statistics-anonymous, marketing
+    +   'function'					=> '',				// describe cookie functionality
+    +   'collected_personal_data' 	=> '',              // describe personal data collected
+    +   'member_cookie' 			=> false,
+    +   'administrator_cookie' 		=> false,
+    +   'type' 						=> 'HTTP',
+    +   'domain' 					=> site_url(),
 +   $consent - (as string) the WP Consent category.
 
 _Examples_
