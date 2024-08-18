@@ -454,7 +454,7 @@ _Examples_
         ]
     );
 
-    $this->set_cookie($cookieName, $value, "90 Days", [], 'functional');
+    $this->set_cookie($cookieName, $value, "90 Days", ['samesite' => 'strict'], 'functional');
 ```
 
 >   If the `$consent` parameter is omitted, the WP Consent methods are not used.  
