@@ -408,7 +408,7 @@ If setting a custom mode with `$this->setAdvancedMode(bool,'MyFeature','MyLevel'
 
 #### WP Consent API and Cookies
 
-{eac}Doojigger supports the _WP Consent API_ plugin with a `set_cookie()` method.
+{eac}Doojigger supports the [WP Consent API](https://wordpress.org/plugins/wp-consent-api/) plugin with a `set_cookie()` method. Developers should use the `set_cookie()` method regardless of the presence of the API plugin.
 
 ```php
 	set_cookie(string $name, string $value, $expires=0, array $options=[], $consent=[]): bool
@@ -460,6 +460,21 @@ _Examples_
 >   If the `$consent` parameter is omitted, the WP Consent methods are not used.  
 >   Using '%s' within the 'function' value will be replaced with the 'plugin_or_service' value.  
 >   If 'function' is omitted, consent parameters are not passed to `wp_add_cookie_info()`.  
+
+_Consent Management Packages_
+
+There are numerous options for CMPs to be installed on your WordPress system. Many have no support at all for the WP Consent API, some have only limited support. A seemingly common issue is that the CMP does not set the required `consent type` within the WP Consent API.
+
+Adding this code snippet to your theme's `functions.php` (or elsewere) will set a default `consent type` if no other process sets a value. You may set this default to 'optout' (as shown) or 'optin' depending on your requirements or CMP plugin).
+
+```php
+    add_filter('wp_get_consent_type',function($type)
+        {
+            return (empty($type)) ? 'optout' : $type;
+        },
+        PHP_INT_MAX
+    );
+```
 
 
 - - -
