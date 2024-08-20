@@ -30,7 +30,7 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 +   [Implementing and Using Advanced Mode](#implementing-and-using-advanced-mode)
     +   Using {eac}Doojigger's "Advanced Mode" to control options and features.
 
-+   [WP Consent API and Cookies](#wp-consent-api-and-cookies)
++   [Set Cookies Using The WP Consent API](#wp-consent-api-and-cookies)
     + {eac}Doojigger supports the _WP Consent API_ plugin with a `set_cookie()` method.
     
 +   [Using Conditional Traits in PHP](#using-conditional-traits-in-php)
@@ -408,25 +408,27 @@ If setting a custom mode with `$this->setAdvancedMode(bool,'MyFeature','MyLevel'
 
 #### WP Consent API and Cookies
 
-{eac}Doojigger supports the [WP Consent API](https://wordpress.org/plugins/wp-consent-api/) plugin with a `set_cookie()` method. Developers should use the `set_cookie()` method regardless of the presence of the API plugin.
+{eac}Doojigger supports the [WP Consent API](https://wordpress.org/plugins/wp-consent-api/) plugin with an enhanced `set_cookie()` method. Developers should use the `set_cookie()` method regardless of the presence of the API plugin.
 
 ```php
-	set_cookie(string $name, string $value, $expires=0, array $options=[], $consent=[]): bool
+	public function set_cookie(string $name, string $value, $expires=0, array $options=[], $consent=[]): bool
 ```
 
-_Method Parameters_
+__Method Parameters__
 
 +   $name - the cookie name
 +   $value - the cookie value
 +   $expires - when the cookie should expire.
-    +   as a string :
+    +   as a string (preferred) :
         +   `'90 days'` - expires in 90 days.
-        +   `'session'` - expires at the end of the current browser session.
+        +   `'3 months'` - expires in 3 months.
+        +   `'1 year'` - expires in 1 year.
+        +   `'session'` - expires at the end of the browser session.
         +   `'delete'` or `'expired'` - removes the cookie.
     +   as a time offset :
-        +   `MONTH_IN_SECONDS * 3` - expires in 3 months.
+        +   `90 * (24 * 60 * 60)` - expires in 90 days.
     +   as a timestamp :
-        +   `time() + (MONTH_IN_SECONDS * 3)` - expires in 3 months.
+        +   `time() + (MONTH_IN_SECONDS * 3)` - expires in 90 days.
 +   $options - the PHP cookie options as an array.
     +   'path'		=> COOKIEPATH,
     +   'domain'	=> COOKIE_DOMAIN,
@@ -435,45 +437,147 @@ _Method Parameters_
     +   'samesite'	=> 'lax',
 +   $consent - (as array) the WP Consent array defining the use of the cookie.
     +   'plugin_or_service'			=> $this->pluginName,
-    +   'category'					=> 'functional', 	// functional, preferences, statistics, statistics-anonymous, marketing
+    +   'category'					=> 'functional',
     +   'function'					=> '',				// describe cookie functionality
     +   'collected_personal_data' 	=> '',              // describe personal data collected
     +   'member_cookie' 			=> false,
     +   'administrator_cookie' 		=> false,
     +   'type' 						=> 'HTTP',
-    +   'domain' 					=> site_url(),
+    +   'domain' 					=> $options['domain'],
 +   $consent - (as string) the WP Consent category.
 
-_Examples_
+__Categories__
+
+The WP Consent API defines the following cookie categories:
++   'functional'
++   'preferences'
++   'statistics'
++   'statistics-anonymous'
++   'marketing'
+
+Your Consent Management Package (CMP) must map its categories to these categories to properly support the WP Consent API.
+
+In addition, eacDoojigger adds:
++   'necessary'
+which is always allowed, regardless of user preference. However, you may want to change this with a filter that can be added to your theme's `functions.php`:
 
 ```php
+    // treat the 'necessary' category the same as 'functional'
+    add_filter('wp_has_consent', function($has_consent, $category, $requested_by) {
+        return ($category == 'necessary') ? wp_has_consent('functional') : $has_consent;
+    },10,3);
+```
+
+__Examples__
+
+```php
+    // set a unique preference cookie for 90 days
     $this->set_cookie($cookieName, $value, "90 Days", [/* default options */],
         [
-            'category' => 'functional',
-            'function' => __( '%s sets this cookie to store a unique visitor ID.', $this->PLUGIN_TEXTDOMAIN )
+			'category' => 'preferences',
+			'function' => __( '%s sets this cookie to assign a unique visitor ID to track preferences and activity.', $this->PLUGIN_TEXTDOMAIN )
         ]
     );
 
-    $this->set_cookie($cookieName, $value, "90 Days", ['samesite' => 'strict'], 'functional');
+    // set a necessary session cookie for the current browser session
+	$this->set_cookie($session_cookie, $session_id, 'session', ['samesite'=>'strict'], 'necessary');
 ```
 
->   If the `$consent` parameter is omitted, the WP Consent methods are not used.  
->   Using '%s' within the 'function' value will be replaced with the 'plugin_or_service' value.  
->   If 'function' is omitted, consent parameters are not passed to `wp_add_cookie_info()`.  
+>   \* If the `$consent` parameter is omitted, the WP Consent API methods are not used.  
+>   \* If `function` is omitted, the cookie will be unidentified and not registered with `wp_add_cookie_info()`.  
+>   \* Use of `%s` within `function` will be replaced with the `plugin_or_service` value.  
 
-_Consent Management Packages_
+__Consent Management Packages__
 
-There are numerous options for CMPs to be installed on your WordPress system. Many have no support at all for the WP Consent API, some have only limited support. A seemingly common issue is that the CMP does not set the required `consent type` within the WP Consent API.
+There are numerous options for CMPs to be installed on your WordPress system. Many have no support at all for the WP Consent API, some have only limited support. 
 
-Adding this code snippet to your theme's `functions.php` (or elsewere) will set a default `consent type` if no other process sets a value. You may set this default to 'optout' (as shown) or 'optin' depending on your requirements or CMP plugin).
+If your CMP does not properly support the WP Consent API, then you should disable the WP Consent API plugin.
+
+However, a seemingly common issue that can be resolved is that the CMP does not set the required `consent type` within the WP Consent API.
+
+Adding this code snippet to your theme's `functions.php` (or elsewere) will set a default `consent type` if no other process sets a value. You may set this default to 'optout' (as shown) or 'optin' depending on your requirements or CMP plugin.
 
 ```php
+    // set wp_consent_type if not set by a Consent Management Platform
     add_filter('wp_get_consent_type',function($type)
         {
             return (empty($type)) ? 'optout' : $type;
         },
         PHP_INT_MAX
     );
+```
+
+__Companion Methods__
+
+Returns an array containing the expiration as an integer and a string.
+
+```php
+	public function set_cookie_expiration($expires, bool $getString = true): array
+```
+
+```php
+    $this->set_cookie_expiration('90 days');
+    /* array(1731896992,'90 days') */
+    $this->set_cookie_expiration(MONTH_IN_SECONDS * 3);
+    /* array(1731897402,'2 months 29 days') */
+```
+
+Parses the above $consent array (with 'expires' included in either the $consent array or the $defaults array) and registers the cookie with `wp_add_cookie_info()`.
+
+```php
+	public function set_cookie_information(string $name, $consent, bool $register = true, array $defaults = []): array
+```
+
+>   This may be used if your CMP requires cookie information to be registered at a specific time or through a specific process (not when the cookie is set).
+
+```php
+    $this->set_cookie_information($cookieName,
+        [
+            'expires'   => '90 days'
+			'category'  => 'preferences',
+			'function'  => __( '%s sets this cookie to assign a unique visitor ID to track preferences and activity.', $this->PLUGIN_TEXTDOMAIN )
+        ]
+    );
+    /*
+        'plugin_or_service' => 'eacDoojigger',
+        'category' => 'preferences',
+        'expires' => '90 days',
+        'function' => 'eacDoojigger sets this cookie to assign a unique visitor ID to track preferences and activity.',
+        'collected_personal_data' => '',
+        'member_cookie' => false,
+        'administrator_cookie' => false,
+        'type' => 'HTTP',
+        'domain' => 'eacdoojigger.earthasylum.net'
+    */
+```
+
+__Filters and Actions__
+
+Filters applied prior to calling `setcookie()`.
+
+Compatible with WP Consent API:
+
+```php
+	apply_filters( 'wp_setcookie_expires', $expires, $name, $value );
+	apply_filters( 'wp_setcookie_path', $path, $name, $value );
+	apply_filters( 'wp_setcookie_domain', $domain, $name, $value );
+	apply_filters( 'wp_setcookie_category', $category, $name, $value );
+```
+
+Super-set of (not included in) WP Consent API:
+
+```php
+	apply_filters( 'wp_setcookie_options', $options, $name, $value );
+	apply_filters( 'wp_setcookie_consent', $consent, $name, $value );
+	apply_filters( 'wp_setcookie_secure', $secure, $name, $value );
+	apply_filters( 'wp_setcookie_httponly', $httponly, $name, $value );
+	apply_filters( 'wp_setcookie_samesite', $samesite, $name, $value );
+```
+
+Action fired after successfully setting a cookie:
+
+```php
+	do_action( 'wp_setcookie_success', $name, $value, $options, $consent );
 ```
 
 
