@@ -436,14 +436,14 @@ __Method Parameters__
     +   `'httponly'	    => true,`
        `'samesite'	    => 'lax',`
 +   $consent - (as array) the WP Consent array defining the use of the cookie.
-       `'plugin_or_service'			=> $this->pluginName,`
-       `'category'					=> 'functional',`
-       `'function'					=> '',				// describe cookie functionality`
-       `'collected_personal_data' 	=> '',              // describe personal data collected`
-       `'member_cookie' 		    => false,`
-       `'administrator_cookie' 		=> false,`
-       `'type' 						=> 'HTTP',`
-       `'domain' 				    => $options['domain'],`
+    +   `'plugin_or_service'			=> $this->pluginName,`
+    +   `'category'					=> 'functional',`
+    +   `'function'					=> '',				// describe cookie functionality`
+    +   `'collected_personal_data' 	=> '',              // describe personal data collected`
+    +   `'member_cookie' 		    => false,`
+    +   `'administrator_cookie' 		=> false,`
+    +   `'type' 						=> 'HTTP',`
+    +   `'domain' 				    => $options['domain'],`
 +   $consent - (as string) the WP Consent category.
 +   $consent - (as boolean) true, retrieve the consent array when previously registered with `set_cookie_consent()`.
 
@@ -513,7 +513,9 @@ add_filter('wp_has_consent', function($has_consent, $category, $requested_by) {
 
 __Companion Methods__
 
-`set_cookie_expiration` returns an array containing the expiration as an integer and as a string.
+>   `set_cookie_expiration` 
+
+Returns an array containing the expiration as an integer and as a string.
 
 ```php
 public function set_cookie_expiration($expires, bool $getString = true): array
@@ -527,7 +529,9 @@ $this->set_cookie_expiration(MONTH_IN_SECONDS * 3);
 // array( 1731897402, '2 months 29 days' )
 ```
 
-`set_cookie_consent` parses the above `$consent` array (with 'expires' included in either the `$consent` array or the `$defaults` array) and registers the cookie with `wp_add_cookie_info()`.
+>   `set_cookie_consent` 
+
+Parses the above `$consent` array (with 'expires' included in either the `$consent` array or the `$defaults` array) and registers the cookie with `wp_add_cookie_info()`.
 
 ```php
 public function set_cookie_consent(string $name, $consent, bool $register = true, array $defaults = []): array
@@ -558,7 +562,9 @@ array(
 )
 ```
 
-`get_cookie` returns a sanitized cookie value.
+>   `get_cookie` 
+
+Returns a sanitized cookie value.
 
 ```php
 public function get_cookie(string $name, $default = null)
