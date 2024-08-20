@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       18-Aug-2024  
+Last Updated:       20-Aug-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       2.6  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -408,7 +408,7 @@ If setting a custom mode with `$this->setAdvancedMode(bool,'MyFeature','MyLevel'
 
 #### WP Consent API and Cookies
 
-{eac}Doojigger supports the [WP Consent API](https://wordpress.org/plugins/wp-consent-api/) plugin with an enhanced `set_cookie()` method. Developers should use the `set_cookie()` method regardless of the presence of the API plugin.
+{eac}Doojigger supports the [WP Consent API](https://wordpress.org/plugins/wp-consent-api/) plugin with an enhanced `set_cookie()` method. Developers may safely use the `set_cookie()` method regardless of the presence of the API plugin.
 
 ```php
 	public function set_cookie(string $name, string $value, $expires=0, array $options=[], $consent=[]): bool
@@ -459,6 +459,7 @@ Your Consent Management Package (CMP) must map its categories to these categorie
 
 In addition, eacDoojigger adds:
 +   'necessary'
+
 which is always allowed, regardless of user preference. However, you may want to change this with a filter that can be added to your theme's `functions.php`:
 
 ```php
@@ -509,7 +510,7 @@ Adding this code snippet to your theme's `functions.php` (or elsewere) will set 
 
 __Companion Methods__
 
-Returns an array containing the expiration as an integer and a string.
+`set_cookie_expiration` returns an array containing the expiration as an integer and a string.
 
 ```php
 	public function set_cookie_expiration($expires, bool $getString = true): array
@@ -522,7 +523,7 @@ Returns an array containing the expiration as an integer and a string.
     /* array(1731897402,'2 months 29 days') */
 ```
 
-Parses the above $consent array (with 'expires' included in either the $consent array or the $defaults array) and registers the cookie with `wp_add_cookie_info()`.
+`set_cookie_information` parses the above $consent array (with 'expires' included in either the $consent array or the $defaults array) and registers the cookie with `wp_add_cookie_info()`.
 
 ```php
 	public function set_cookie_information(string $name, $consent, bool $register = true, array $defaults = []): array
