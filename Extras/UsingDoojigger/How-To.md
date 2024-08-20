@@ -434,15 +434,15 @@ __Method Parameters__
     +   `'domain'	    => COOKIE_DOMAIN,`
     +   `'secure'	    => is_ssl(),`
     +   `'httponly'	    => true,`
-       `'samesite'	    => 'lax',`
+    +   `'samesite'	    => 'lax',`
 +   $consent - (as array) the WP Consent array defining the use of the cookie.
-    +   `'plugin_or_service'			=> $this->pluginName,`
+    +   `'plugin_or_service'		=> $this->pluginName,`
     +   `'category'					=> 'functional',`
     +   `'function'					=> '',				// describe cookie functionality`
     +   `'collected_personal_data' 	=> '',              // describe personal data collected`
     +   `'member_cookie' 		    => false,`
-    +   `'administrator_cookie' 		=> false,`
-    +   `'type' 						=> 'HTTP',`
+    +   `'administrator_cookie' 	=> false,`
+    +   `'type' 					=> 'HTTP',`
     +   `'domain' 				    => $options['domain'],`
 +   $consent - (as string) the WP Consent category.
 +   $consent - (as boolean) true, retrieve the consent array when previously registered with `set_cookie_consent()`.
@@ -566,7 +566,7 @@ $this->set_cookie_consent($cookieName,
 
 >   `get_cookie_consent()` 
 
-Returns the consent array for a specified cookie or a associative array of all cookie consent arrays for cookies previously registered with `set_cookie_consent()` .
+Returns the consent array for a specified cookie or an associative array for all cookies for cookies previously registered with `set_cookie_consent()` .
 
 ```php
 public function get_cookie_consent($name = false): array
