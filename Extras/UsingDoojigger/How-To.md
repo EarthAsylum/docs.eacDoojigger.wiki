@@ -430,20 +430,20 @@ __Method Parameters__
     +   as a timestamp :
         +   `time() + (MONTH_IN_SECONDS * 3)` - expires in 90 days.
 +   $options - the PHP cookie options as an array.
-    +   `path`		=> COOKIEPATH,
-    +   `domain`	=> COOKIE_DOMAIN,
-    +   `secure`	=> is_ssl(),
-    +   `httponly`	=> true,
-    +   `samesite`	=> 'lax',
+    +   `'path'		    => COOKIEPATH,`
+    +   `'domain'	    => COOKIE_DOMAIN,`
+    +   `'secure'	    => is_ssl(),`
+    +   `'httponly'	    => true,`
+       `'samesite'	    => 'lax',`
 +   $consent - (as array) the WP Consent array defining the use of the cookie.
-    +   `plugin_or_service`			=> $this->pluginName,
-    +   `category`					=> 'functional',
-    +   `function`					=> '',				// describe cookie functionality
-    +   `collected_personal_data` 	=> '',              // describe personal data collected
-    +   `member_cookie` 		    => false,
-    +   `administrator_cookie` 		=> false,
-    +   `type` 						=> 'HTTP',
-    +   `domain` 				    => $options['domain'],
+       `'plugin_or_service'			=> $this->pluginName,`
+       `'category'					=> 'functional',`
+       `'function'					=> '',				// describe cookie functionality`
+       `'collected_personal_data' 	=> '',              // describe personal data collected`
+       `'member_cookie' 		    => false,`
+       `'administrator_cookie' 		=> false,`
+       `'type' 						=> 'HTTP',`
+       `'domain' 				    => $options['domain'],`
 +   $consent - (as string) the WP Consent category.
 +   $consent - (as boolean) true, retrieve the consent array when previously registered with `set_cookie_consent()`.
 
@@ -521,13 +521,11 @@ public function set_cookie_expiration($expires, bool $getString = true): array
 
 ```php
 $this->set_cookie_expiration('90 days');
-```
-array( 1731896992, '90 days' )
+// array( 1731896992, '90 days' )
 
-```php
 $this->set_cookie_expiration(MONTH_IN_SECONDS * 3);
+// array( 1731897402, '2 months 29 days' )
 ```
-array( 1731897402, '2 months 29 days' )
 
 `set_cookie_consent` parses the above `$consent` array (with 'expires' included in either the `$consent` array or the `$defaults` array) and registers the cookie with `wp_add_cookie_info()`.
 
@@ -547,7 +545,6 @@ $this->set_cookie_consent($cookieName,
         'function'  => __( '%s sets this cookie to assign a unique visitor ID to track preferences and activity.', $this->PLUGIN_TEXTDOMAIN )
     ]
 );
-```
 array(
     'plugin_or_service' => 'eacDoojigger',
     'category' => 'preferences',
@@ -559,6 +556,7 @@ array(
     'type' => 'HTTP',
     'domain' => 'eacdoojigger.earthasylum.net'
 )
+```
 
 `get_cookie` returns a sanitized cookie value.
 
