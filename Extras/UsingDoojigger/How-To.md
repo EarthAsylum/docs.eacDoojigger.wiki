@@ -513,7 +513,7 @@ add_filter('wp_has_consent', function($has_consent, $category, $requested_by) {
 
 __Companion Methods__
 
->   `set_cookie_expiration` 
+>   `set_cookie_expiration()` 
 
 Returns an array containing the expiration as an integer and as a string.
 
@@ -529,7 +529,7 @@ $this->set_cookie_expiration(MONTH_IN_SECONDS * 3);
 // array( 1731897402, '2 months 29 days' )
 ```
 
->   `set_cookie_consent` 
+>   `set_cookie_consent()` 
 
 Parses the above `$consent` array (with 'expires' included in either the `$consent` array or the `$defaults` array) and registers the cookie with `wp_add_cookie_info()`.
 
@@ -541,6 +541,8 @@ This may be used ...
 +   To pre-define you cookie's consent parameters prior to setting your cookie.
 +   If your CMP requires cookie information to be registered at a specific time or through a specific process (not when the cookie is set).
 
+You can then use `get_cookie_consent()` to retrieve previously registered consent array(s).
+
 ```php
 $this->set_cookie_consent($cookieName,
     [
@@ -549,7 +551,7 @@ $this->set_cookie_consent($cookieName,
         'function'  => __( '%s sets this cookie to assign a unique visitor ID to track preferences and activity.', $this->PLUGIN_TEXTDOMAIN )
     ]
 );
-array(
+/*
     'plugin_or_service' => 'eacDoojigger',
     'category' => 'preferences',
     'expires' => '90 days',
@@ -559,10 +561,18 @@ array(
     'administrator_cookie' => false,
     'type' => 'HTTP',
     'domain' => 'eacdoojigger.earthasylum.net'
-)
+*/
 ```
 
->   `get_cookie` 
+>   `get_cookie_consent()` 
+
+Returns the consent array for a specified cookie or a associative array of all cookie consent arrays for cookies previously registered with `set_cookie_consent()` .
+
+```php
+public function get_cookie_consent($name = false): array
+```
+
+>   `get_cookie()` 
 
 Returns a sanitized cookie value.
 
