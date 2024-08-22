@@ -463,7 +463,7 @@ In addition, eacDoojigger adds:
 
 which is always allowed, regardless of user preference.
 
->   \* Instead of using the 'necessary' category, you could simply pass FALSE, and empty array, or omit the $consent argument.
+>   \* Instead of using the 'necessary' category, you could simply pass FALSE, an empty array, or omit the $consent argument.
 
 __Examples__
 
