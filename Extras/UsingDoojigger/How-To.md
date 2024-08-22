@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       20-Aug-2024  
+Last Updated:       22-Aug-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       2.6  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -437,11 +437,11 @@ __Method Parameters__
     +   `'samesite'	    => 'lax',`
 +   $consent - (as array) the WP Consent array defining the use of the cookie.
     +   `'plugin_or_service'		=> $this->pluginName,`
-    +   `'category'					=> 'functional',`
-    +   `'function'					=> '',				// describe cookie functionality`
-    +   `'collected_personal_data' 	=> '',              // describe personal data collected`
-    +   `'member_cookie' 		    => false,`
-    +   `'administrator_cookie' 	=> false,`
+    +   `'category'					=> '',`
+    +   `'function'					=> '',		// describe cookie functionality`
+    +   `'collectedPersonalData' 	=> '',      // describe personal data collected`
+    +   `'memberCookie' 		    => false,`
+    +   `'administratorCookie' 	    => false,`
     +   `'type' 					=> 'HTTP',`
     +   `'domain' 				    => $options['domain'],`
 +   $consent - (as string) the WP Consent category.
@@ -461,7 +461,9 @@ Your Consent Management Package (CMP) must map its categories to these categorie
 In addition, eacDoojigger adds:
 +   necessary
 
-which is always allowed, regardless of user preference. 
+which is always allowed, regardless of user preference.
+
+>   \* Instead of using the 'necessary' category, you could simply pass FALSE, and empty array, or omit the $consent argument.
 
 __Examples__
 
@@ -486,19 +488,21 @@ __Consent Management Packages__
 
 There are numerous options for CMPs to be installed on your WordPress system. Many have no support at all for the WP Consent API, some have only limited support. 
 
-If your CMP does not properly support the WP Consent API, then you should disable the WP Consent API plugin.
+A seemingly common issue is that the CMP does not set or update (in server-side PHP) the required `consent_type` within the WP Consent API.
 
-However, a seemingly common issue that can be resolved is that the CMP does not set the required `consent type` within the WP Consent API.
+To resolve this, eacDoojigger:
+1.  Listens for a JavaScript event (`wp_consent_type_defined`) that is part of the API.
+2.  Sets a cookie (`wp_consent_consent_type`) when that event is fired.
+3.  Adds a WordPress filter (`wp_get_consent_type`) that reads the cookie to get the consent type.
 
-Adding this code snippet to your theme's `functions.php` (or elsewere) will set a default `consent type` if no other process sets a value. You may set this default to 'optout' (as shown) or 'optin' depending on your requirements or CMP plugin.
+If this still does not resolve the issue with your CMP, you can try adding this code snippet to your theme's `functions.php` (or elsewere) that will set a default `consent_type` if no other process sets a value. You may set this default to 'optout' (as shown) or 'optin' depending on your requirements or CMP plugin.
 
 ```php
 // set wp_consent_type if not set by a Consent Management Platform
 add_filter('wp_get_consent_type',function($type)
     {
         return (empty($type)) ? 'optout' : $type;
-    },
-    PHP_INT_MAX
+    }
 );
 ```
 
@@ -538,7 +542,7 @@ public function set_cookie_consent(string $name, $consent, bool $register = true
 ```
 
 This may be used ...
-+   To pre-define you cookie's consent parameters prior to setting your cookie.
++   To pre-define your cookie's consent parameters prior to setting your cookie.
 +   If your CMP requires cookie information to be registered at a specific time or through a specific process (not when the cookie is set).
 
 You can then use `get_cookie_consent()` to retrieve previously registered consent array(s).
@@ -556,9 +560,9 @@ $this->set_cookie_consent($cookieName,
     'category' => 'preferences',
     'expires' => '90 days',
     'function' => 'eacDoojigger sets this cookie to assign a unique visitor ID to track preferences and activity.',
-    'collected_personal_data' => '',
-    'member_cookie' => false,
-    'administrator_cookie' => false,
+    'collectedPersonalData' => '',
+    'memberCookie' => false,
+    'administratorCookie' => false,
     'type' => 'HTTP',
     'domain' => 'eacdoojigger.earthasylum.net'
 */
@@ -574,7 +578,7 @@ public function get_cookie_consent($name = false): array
 
 >   `get_cookie()` 
 
-Returns a sanitized cookie value.
+Returns a sanitized cookie value or default value if the cookie is not set.
 
 ```php
 public function get_cookie(string $name, $default = null)
