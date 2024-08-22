@@ -435,35 +435,40 @@ __Method Parameters__
     +   `'secure'	    => is_ssl(),`
     +   `'httponly'	    => true,`
     +   `'samesite'	    => 'lax',`
-+   $consent - (as array) the WP Consent array defining the use of the cookie.
-    +   `'plugin_or_service'		=> $this->pluginName,`
-    +   `'category'					=> '',`
-    +   `'function'					=> '',		// describe cookie functionality`
-    +   `'collectedPersonalData' 	=> '',      // describe personal data collected`
-    +   `'memberCookie' 		    => false,`
-    +   `'administratorCookie' 	    => false,`
-    +   `'type' 					=> 'HTTP',`
-    +   `'domain' 				    => $options['domain'],`
-+   $consent - (as string) the WP Consent category.
-+   $consent - (as boolean) true, retrieve the consent array when previously registered with `set_cookie_consent()`.
++   $consent - defines the consent options and use of the cookie.
+    +   as an array :
+        +   `'plugin_or_service'		=> $this->pluginName,`
+        +   `'category'					=> '',`
+        +   `'function'					=> '',		// describe cookie functionality`
+        +   `'collectedPersonalData' 	=> '',      // describe personal data collected`
+        +   `'memberCookie' 		    => false,`
+        +   `'administratorCookie' 	    => false,`
+        +   `'type' 					=> 'HTTP',`
+        +   `'domain' 				    => $options['domain'],`
+    +   as a string :
+        +   the consent category.
+    +   as a boolean :
+        +   false, don't use WP Consent API.
+        +   true, retrieve the consent array when previously registered with `set_cookie_consent()`.
 
 __Categories__
 
 The WP Consent API defines the following cookie categories:
-+   functional
-+   preferences
-+   statistics
-+   statistics-anonymous
-+   marketing
+
++   `Functional`: Cookies used solely for transmitting communications over an electronic network. The technical storage or access is essential to enable the use of a specific service explicitly requested by the subscriber or user. If these cookies are disabled, the requested functionality will not be available, making them essential functional cookies.
++   `Preferences`: Cookies or other local storage that do not fall under statistics, anonymous statistics, marketing, or functional categories, but are necessary for storing user preferences.
++   `Statistics`: Cookies or other local storage used exclusively for statistical purposes, such as analytics.
++   `Statistics-anonymous`: Cookies or other local storage used exclusively for anonymous statistical purposes (Anonymous Analytics Cookies), placed on a first-party domain, and not used to identify individuals.
++   `Marketing`: Cookies or other local storage required to create user profiles, send advertising, or track users across websites for marketing purposes.
 
 Your Consent Management Package (CMP) must map its categories to these categories to properly support the WP Consent API.
 
 In addition, eacDoojigger adds:
-+   necessary
++   `necessary` : Cookies or other local storage used exclusively to enable the functionality of the website or application. These cookies must not allow or enable transmission of any information to 3rd-parties. Cookies used by the WP Consent API, E-Commerce Plugins, and payment gateways are typically necessary.
 
-which is always allowed, regardless of user preference.
+`necessary` cookies are always allowed, regardless of user preferences.
 
->   \* Instead of using the 'necessary' category, you could simply pass FALSE, an empty array, or omit the $consent argument.
+>   \* Instead of using the 'necessary' category, you could simply pass FALSE, an empty array, or omit the $consent argument to `set_cookie()`.
 
 __Examples__
 
@@ -480,7 +485,7 @@ $this->set_cookie($cookieName, $value, "90 Days", [/* default options */],
 $this->set_cookie($session_cookie, $session_id, 'session', ['samesite'=>'strict'], 'necessary');
 ```
 
->   \* If the `$consent` parameter is omitted, the WP Consent API methods are not used.  
+>   \* If the `$consent` parameter is omitted, empty, or false, the WP Consent API methods are not used.  
 >   \* If `function` is omitted, the cookie will be unidentified and not registered with `wp_add_cookie_info()`.  
 >   \* Use of `%s` within `function` will be replaced with the `plugin_or_service` value.  
 
@@ -491,7 +496,7 @@ There are numerous options for CMPs to be installed on your WordPress system. Ma
 A seemingly common issue is that the CMP does not set or update (in server-side PHP) the required `consent_type` within the WP Consent API.
 
 To resolve this, eacDoojigger:
-1.  Listens for a JavaScript event (`wp_consent_type_defined`) that is part of the API.
+1.  Listens for a JavaScript event (`wp_consent_type_defined`) that is part of the WP Consent API.
 2.  Sets a cookie (`wp_consent_consent_type`) when that event is fired.
 3.  Adds a WordPress filter (`wp_get_consent_type`) that reads the cookie to get the consent type.
 
@@ -570,7 +575,7 @@ $this->set_cookie_consent($cookieName,
 
 >   `get_cookie_consent()` 
 
-Returns the consent array for a specified cookie or an associative array for all cookies for cookies previously registered with `set_cookie_consent()` .
+Returns the consent array for a specified cookie, or an associative array for all cookies, for cookies previously registered with `set_cookie_consent()` .
 
 ```php
 public function get_cookie_consent($name = false): array
@@ -597,7 +602,7 @@ apply_filters( 'wp_setcookie_domain', $domain, $name, $value );
 apply_filters( 'wp_setcookie_category', $category, $name, $value );
 ```
 
-Super-set of (not included in) WP Consent API:
+Superset of (not included in) WP Consent API:
 
 ```php
 apply_filters( 'wp_setcookie_options', $options, $name );
