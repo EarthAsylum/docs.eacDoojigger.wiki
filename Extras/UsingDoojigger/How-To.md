@@ -677,23 +677,23 @@ And to always log, regardless of level
 public function logAlways($var, $message=null): bool
 ```
 
-Typically, eacDoojigger uses these methods to log some data structure and to indicate where the log statement originated:
-
-```php
-$this->logDebug($structure, __METHOD__);
-$this->logDebug($structure, current_action());
-```
-
 Lastly, the `logWrite` method allows you to set the logging level using PSR-3 LogLevel or PHP error level:
 
 ```php
 $this->logWrite('debug', $structure, __METHOD__);
 ```
 
->   Note: As with all eacDoojigger methods, when working within eacDoojigger, a derivative plugin, or an extension class, use `$this->` to call the method. When working from outside of the eacDoojigger environment (i.e. in `functions.php`) use `eacDoojigger()->`.  
+>   Note: As with all eacDoojigger methods, when working within eacDoojigger, a derivative plugin, or an extension class, use `$this->` or `$this->plugin->` to call the method. When working from outside of the eacDoojigger environment (i.e. in `functions.php`) use `eacDoojigger()->`.  
 
 ```php
 \eacDoojigger()->logDebug($structure, current_action());
+```
+
+Typically, eacDoojigger uses these methods to log some data structure and to indicate where the log statement originated:
+
+```php
+$this->logDebug($structure, __METHOD__);
+$this->logDebug($structure, current_action());
 ```
 
 
