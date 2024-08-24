@@ -636,36 +636,46 @@ First, the built in logger uses the [PSR-3: Logger Interface](https://www.php-fi
 
 `public function log($level, string|\Stringable $message, array $context = []): bool`
 
-$level can be a PSR-3 LogLevel string or a PHP error level integer.
+`$level` can be a PSR-3 LogLevel string or a PHP error level integer.
 
 ```php
 $this->log('error', 'This is a fatal error message');
 $this->log(E_USER_ERROR, 'This is a fatal error message');
 ```
 
-Additionally, there are logging methods that set the $level and fall into the above categories. These methods have a different signature and allow for logging any type of variable (strings, arrays, objects, etc.):
+Additionally, there are logging methods that set the `$level` and fall into the above categories. These methods have a different signature and allow for logging any type of variable (strings, arrays, objects, etc.):
 
 Notices & Information
 
-`public function logNotice($var, $message=null): bool`
-`public function logInfo($var, $message=null): bool`
+```php
+public function logNotice($var, $message=null): bool
+public function logInfo($var, $message=null): bool
+```
 
 Warnings & Details
 
-`public function logWarning($var, $message=null): bool`
-`public function logData($var, $message=null): bool`
+```php
+public function logWarning($var, $message=null): bool
+public function logData($var, $message=null): bool
+```
 
 Errors & Exceptions
 
-`public function logError($var, $message=null): bool`
+```php
+public function logError($var, $message=null): bool
+```
 
 Debugging Information
 
-`public function logDebug($var, $message=null): bool`
+```php
+public function logDebug($var, $message=null): bool
+```
 
 And to always log, regardless of level
 
-`public function logAlways($var, $message=null): bool`
+```php
+public function logAlways($var, $message=null): bool
+```
 
 Typically, eacDoojigger uses these methods to log some data structure and to indicate where the log statement originated:
 
@@ -682,7 +692,9 @@ $this->logWrite('debug', $structure, __METHOD__);
 
 >   Note: As with all eacDoojigger methods, when working within eacDoojigger, a derivative plugin, or an extension class, use `$this->` to call the method. When working from outside of the eacDoojigger environment (i.e. in `functions.php`) use `eacDoojigger()->`.  
 
->   `eacDoojigger()->logDebug($structure, current_action());`
+```php
+\eacDoojigger()->logDebug($structure, current_action());
+```
 
 
 - - -
