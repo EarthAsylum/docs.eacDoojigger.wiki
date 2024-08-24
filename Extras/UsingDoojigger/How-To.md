@@ -634,7 +634,9 @@ Also included are several logging methods that fall into these categories.
 
 First, the built in logger uses the [PSR-3: Logger Interface](https://www.php-fig.org/psr/psr-3/) and includes an easy to use `log` method:
 
-`public function log($level, string|\Stringable $message, array $context = []): bool`
+```php
+public function log($level = '', string|\Stringable $message = '', array $context = []): object
+```
 
 `$level` can be a PSR-3 LogLevel string or a PHP error level integer.
 
@@ -643,7 +645,15 @@ $this->log('error', 'This is a fatal error message');
 $this->log(E_USER_ERROR, 'This is a fatal error message');
 ```
 
-Additionally, there are logging methods that set the `$level` and fall into the above categories. These methods have a different signature and allow for logging any type of variable (strings, arrays, objects, etc.):
+The `log` method may also be used to retrieve an instance of the `Logger` object and to call PSR-3 logger methods:
+
+```php
+$this->log()->critical('This is a critical error message');
+$logger = $this->log();
+$logger->warning('This is a warning error message');
+```
+
+Additionally, there are logging methods that set the `$level` and fall into the above categories. These methods have a different signature and allow for *logging any type of variable* (strings, arrays, objects, etc.):
 
 Notices & Information
 
