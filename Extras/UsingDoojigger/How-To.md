@@ -33,7 +33,7 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 +   [Set Cookies Using The WP Consent API](#wp-consent-api-and-cookies)
     + {eac}Doojigger supports the _WP Consent API_ plugin with a `set_cookie()` method.
     
-    [Use Debugging Logger Methods](#use-debugging-logger-methods)
++   [Use Debugging Logger Methods](#use-debugging-logger-methods)
     +   Using the {eac}Doojigger debugging log methods.
     
 +   [Using Conditional Traits in PHP](#using-conditional-traits-in-php)
