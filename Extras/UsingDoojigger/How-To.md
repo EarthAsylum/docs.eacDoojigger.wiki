@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       22-Aug-2024  
+Last Updated:       24-Aug-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       2.6  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -32,6 +32,9 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 
 +   [Set Cookies Using The WP Consent API](#wp-consent-api-and-cookies)
     + {eac}Doojigger supports the _WP Consent API_ plugin with a `set_cookie()` method.
+    
+    [Use Debugging Logger Methods](#use-debugging-logger-methods)
+    +   Using the {eac}Doojigger debugging log methods.
     
 +   [Using Conditional Traits in PHP](#using-conditional-traits-in-php)
     +    Conditionally load backend (or frontend) code using traits.
@@ -617,6 +620,69 @@ Action fired after successfully setting a cookie:
 ```php
 do_action( 'wp_setcookie_success', $name, $value, $options, $consent );
 ```
+
+
+- - -
+- - -
+
+
+#### Use Debugging Logger Methods
+
+{eac}Doojigger has a built-in Debugging extension that allows several options, including what types of log entries are actually logged - Notices & Information, Warnings & Details, Errors & Exceptions, Debugging Information.
+
+Also included are several logging methods that fall into these categories.
+
+First, the built in logger uses the [PSR-3: Logger Interface](https://www.php-fig.org/psr/psr-3/) and includes an easy to use `log` method:
+
+`public function log($level, string|\Stringable $message, array $context = []): bool`
+
+$level can be a PSR-3 LogLevel string or a PHP error level integer.
+
+```php
+$this->log('error', 'This is a fatal error message');
+$this->log(E_USER_ERROR, 'This is a fatal error message');
+```
+
+Additionally, there are logging methods that set the $level and fall into the above categories. These methods have a different signature and allow for logging any type of variable (strings, arrays, objects, etc.):
+
+Notices & Information
+
+`public function logNotice($var, $message=null): bool`
+`public function logInfo($var, $message=null): bool`
+
+Warnings & Details
+
+`public function logWarning($var, $message=null): bool`
+`public function logData($var, $message=null): bool`
+
+Errors & Exceptions
+
+`public function logError($var, $message=null): bool`
+
+Debugging Information
+
+`public function logDebug($var, $message=null): bool`
+
+And to always log, regardless of level
+
+`public function logAlways($var, $message=null): bool`
+
+Typically, eacDoojigger uses these methods to log some data structure and to indicate where the log statement originated:
+
+```php
+$this->logDebug($structure, __METHOD__);
+$this->logDebug($structure, current_action());
+```
+
+Lastly, the `logWrite` method allows you to set the logging level using PSR-3 LogLevel or PHP error level:
+
+```php
+$this->logWrite('debug', $structure, __METHOD__);
+```
+
+>   Note: As with all eacDoojigger methods, when working within eacDoojigger, a derivative plugin, or an extension class, use `$this->` to call the method. When working from outside of the eacDoojigger environment (i.e. in `functions.php`) use `eacDoojigger()->`.  
+
+>   `eacDoojigger()->logDebug($structure, current_action());`
 
 
 - - -
