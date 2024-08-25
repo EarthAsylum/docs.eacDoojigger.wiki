@@ -632,17 +632,31 @@ do_action( 'wp_setcookie_success', $name, $value, $options, $consent );
 
 Also included are several logging methods that fall into these categories.
 
+__PSR-3 Logging Method__
+
 First, the built in logger uses the [PSR-3: Logger Interface](https://www.php-fig.org/psr/psr-3/) and includes an easy to use `log` method:
 
 ```php
-public function log($level = '', string|\Stringable $message = '', array $context = []): object
+public function log($level = '', string|\Stringable $message = '', array $context = [])
 ```
 
-`$level` can be a PSR-3 LogLevel string or a PHP error level integer.
++   `$level`    - a PSR-3 LogLevel string or a PHP ErrorLevel integer.
++   `$message`  - the message to be logged
++   `$context`  - an optional `key=>value` array used to interpolate `$message`
 
 ```php
 $this->log('error', 'This is a fatal error message');
 $this->log(E_USER_ERROR, 'This is a fatal error message');
+
+$message = 'Account {account} has been deleted';
+$context = ['account' => $account_num];
+$this->log('notice', $message, $context);
+```
+
+>   `$context` MAY contain `@source` (max 20 characters) to indicate the source identifier of the message. eacDoojigger uses the short class name by default.
+
+```php
+$context['@source'] = basename(str_replace('\\', '/', get_class($this)));
 ```
 
 The `log` method may also be used to retrieve an instance of the `Logger` object and to call PSR-3 logger methods:
@@ -653,44 +667,46 @@ $logger = $this->log();
 $logger->warning('This is a warning error message');
 ```
 
-Additionally, there are logging methods that set the `$level` and fall into the above categories. These methods have a different signature and allow for *logging any type of variable* (strings, arrays, objects, etc.):
+__Preferred Logging Methods__
+
+Additionally, there are preferred logging methods (with a different signature) that set `$level` and allow for *logging of any type of variable* (strings, arrays, objects, etc.):
 
 Notices & Information
 
 ```php
-public function logNotice($var, $message=null): bool
-public function logInfo($var, $message=null): bool
+public function logNotice($variable, $message=null, array $context = []): bool
+public function logInfo($variable, $message=null, array $context = []): bool
 ```
 
 Warnings & Details
 
 ```php
-public function logWarning($var, $message=null): bool
-public function logData($var, $message=null): bool
+public function logWarning($variable, $message=null, array $context = []): bool
+public function logData($variable, $message=null, array $context = []): bool
 ```
 
 Errors & Exceptions
 
 ```php
-public function logError($var, $message=null): bool
+public function logError($variable, $message=null, array $context = []): bool
 ```
 
 Debugging Information
 
 ```php
-public function logDebug($var, $message=null): bool
+public function logDebug($variable, $message=null, array $context = []): bool
 ```
 
-And to always log, regardless of level
+And to always log, regardless of selected levels
 
 ```php
-public function logAlways($var, $message=null): bool
+public function logAlways($variable, $message=null, array $context = []): bool
 ```
 
-Lastly, the `logWrite` method allows you to set the logging level using PSR-3 LogLevel or PHP error level:
+Lastly, the `logWrite` method allows you to set the logging level using PSR-3 LogLevel or PHP ErrorLevel:
 
 ```php
-$this->logWrite('debug', $structure, __METHOD__);
+public function logWrite($level, $variable, $message=null, array $context = []): bool
 ```
 
 >   Note: As with all eacDoojigger methods, when working within eacDoojigger, a derivative plugin, or an extension class, use `$this->` or `$this->plugin->` to call the method. When working from outside of the eacDoojigger environment (i.e. in `functions.php`) use `eacDoojigger()->`.  
@@ -705,6 +721,37 @@ Typically, eacDoojigger uses these methods to log some data structure and to ind
 $this->logDebug($structure, __METHOD__);
 $this->logDebug($structure, current_action());
 ```
+
+__Accessing Log Data__
+
+eacDoojigger's logging object doesn't actually write any log files, that is handled by the debugging extension which 'subscribes' to the logging data.
+
+You can write your own method or function to access this data.
+
+1.  Subscribe to the logger (in a `plugins_loaded` action):
+
+```php
+$this->Log()->subscribe( [ $this, 'my_log_data' ] );
+```
+or
+```php
+eacDoojigger()->Log()->subscribe( [ $this, 'my_log_data' ] );
+```
+
+2.  Define your method to receive the data:
+
+```php
+public function my_log_data( $data ) {...}
+```
+
+`$data` is an array:
+
++   `level` 	- LogLevel::LOG_ERROR/LOG_WARNING/LOG_NOTICE/LOG_DEBUG/LOG_ALWAYS
++   `message`	- the log message
++   `context`	- the context array
++   `code`	    - original PHP ErrorLevel or PSR-3 LogLevel
+
+The `context` array MAY contain a `@variable` element holding _any_ type of variable associated with this log entry.
 
 
 - - -
