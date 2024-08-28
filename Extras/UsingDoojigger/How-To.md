@@ -447,7 +447,7 @@ __Method Parameters__
         +   `'memberCookie' 		    => false,`
         +   `'administratorCookie' 	    => false,`
         +   `'type' 					=> 'HTTP',`
-        +   `'domain' 				    => $options['domain'],`
+        +   `'domain' 				    => ''`
     +   as a string :
         +   the consent category.
     +   as a boolean :
@@ -653,7 +653,7 @@ $context = ['account' => $account_num];
 $this->log('notice', $message, $context);
 ```
 
->   `$context` MAY contain `@source` (max 20 characters) to indicate the source identifier of the message. eacDoojigger uses the short class name by default.
+>   `$context` MAY contain `@source` (max 20 characters) to indicate the source identifier of the message (eacDoojigger uses the short class name by default).
 
 ```php
 $context['@source'] = basename(str_replace('\\', '/', get_class($this)));
@@ -671,71 +671,61 @@ __Preferred Logging Methods__
 
 Additionally, there are preferred logging methods (with a different signature) that set `$level` and allow for *logging of any type of variable* (strings, arrays, objects, etc.):
 
-Notices & Information
+*Notices & Information*
 
 ```php
-public function logNotice($variable, $message=null, array $context = []): bool
-public function logInfo($variable, $message=null, array $context = []): bool
+public function logNotice($variable, $message=null, array $context = []): void
+public function logInfo($variable, $message=null, array $context = []): void
 ```
 
-Warnings & Details
+*Warnings & Details*
 
 ```php
-public function logWarning($variable, $message=null, array $context = []): bool
-public function logData($variable, $message=null, array $context = []): bool
+public function logWarning($variable, $message=null, array $context = []): void
+public function logData($variable, $message=null, array $context = []): void
 ```
 
-Errors & Exceptions
+*Errors & Exceptions*
 
 ```php
-public function logError($variable, $message=null, array $context = []): bool
+public function logError($variable, $message=null, array $context = []): void
 ```
 
-Debugging Information
+*Debugging Information*
 
 ```php
-public function logDebug($variable, $message=null, array $context = []): bool
+public function logDebug($variable, $message=null, array $context = []): void
 ```
 
 And to always log, regardless of selected levels
 
 ```php
-public function logAlways($variable, $message=null, array $context = []): bool
+public function logAlways($variable, $message=null, array $context = []): void
 ```
 
 Lastly, the `logWrite` method allows you to set the logging level using PSR-3 LogLevel or PHP ErrorLevel:
 
 ```php
-public function logWrite($level, $variable, $message=null, array $context = []): bool
+public function logWrite($level, $variable, $message=null, array $context = []): void
 ```
 
->   Note: As with all eacDoojigger methods, when working within eacDoojigger, a derivative plugin, or an extension class, use `$this->` or `$this->plugin->` to call the method. When working from outside of the eacDoojigger environment (i.e. in `functions.php`) use `eacDoojigger()->`.  
+Typically, eacDoojigger uses these methods to log a data structure and to indicate where the log statement originated:
 
 ```php
-\eacDoojigger()->logDebug($structure, current_action());
-```
-
-Typically, eacDoojigger uses these methods to log some data structure and to indicate where the log statement originated:
-
-```php
-$this->logDebug($structure, __METHOD__);
-$this->logDebug($structure, current_action());
+$this->logDebug($data, __METHOD__);
+$this->logDebug($data, current_action());
 ```
 
 __Accessing Log Data__
 
 eacDoojigger's logging object doesn't actually write any log files, that is handled by the debugging extension which 'subscribes' to the logging data.
 
-You can write your own method or function to access this data.
+You can write your own method or function to access this data...
 
 1.  Subscribe to the logger (in a `plugins_loaded` action):
 
 ```php
-$this->Log()->subscribe( [ $this, 'my_log_data' ] );
-```
-or
-```php
-eacDoojigger()->Log()->subscribe( [ $this, 'my_log_data' ] );
+$this->log()->subscribe( [ $this, 'my_log_data' ] );
 ```
 
 2.  Define your method to receive the data:
@@ -746,12 +736,65 @@ public function my_log_data( $data ) {...}
 
 `$data` is an array:
 
-+   `level` 	- LogLevel::LOG_ERROR/LOG_WARNING/LOG_NOTICE/LOG_DEBUG/LOG_ALWAYS
-+   `message`	- the log message
-+   `context`	- the context array
-+   `code`	    - original PHP ErrorLevel or PSR-3 LogLevel
++   `level` 	    - LogLevel::LOG_ERROR/LOG_WARNING/LOG_NOTICE/LOG_DEBUG/LOG_ALWAYS
++   `message`	    - the message to be logged
++   `context`	    - the context array
++   `error_code`    - PHP ErrorLevel or PSR-3 LogLevel
++   `print_code`    - textual error code
 
-The `context` array MAY contain a `@variable` element holding _any_ type of variable associated with this log entry.
+The `context` array MAY contain:
++   a `@variable` element holding _any_ type of variable passed with this log entry.
++   a `wp_error` element if the log() call passed a WP_ERROR object.
++   a `exception` element if the log() call passed a throwable object.
+
+Here is a very simple example that displays the print_code and message:
+
+```php
+eacDoojigger()->Log()->subscribe(function($data)
+    {
+        $message = sprintf('%s: %s',$data['print_code'],$data['message']);
+        echo "<div class='notice'>".$message."</div>";
+    }
+);
+```
+
+__Notice__
+
++   As with all eacDoojigger methods, when working within eacDoojigger, a derivative plugin, or an extension class, use `$this->` or `$this->plugin->` to call the method. When working from outside of the eacDoojigger environment (i.e. in `functions.php`) use `eacDoojigger()->`.  
+
+```php
+\eacDoojigger()->logDebug($structure, current_action());
+```
+
++   The debugging extension creates log files in either the same place as the WP `debug.log` (if WP_DEBUG_LOG is set to a pathname), the WP uploads folder, or the WP content folder.
+
++   Enabling the debugging extension and using the logger will *add some overhead* to your site.
+
++   Enabling the debugging extension and using the logger may *add some security risks* to your site.
+    +   If possible, set WP_DEBUG_LOG to a path outside of your web space.
+
++   Debugging and logging should only be used on staging sites and/or only when necessary.
+
+__Example Debugging Output__
+
+<pre>
+--- Wed Aug 28 2024 EDT  via https  [19:28:56.7008] - HTTP/1.1 POST https://dev.earthasylum.net/wp-login.php
+--- eacDoojigger         -----      [19:28:56.7364] - EarthAsylumConsulting\Plugin\eacDoojigger: version 2.6.1 2024-07-14 09:46:50
+--- eacDoojigger         critical   [19:28:56.7714] - This is a critical message
+--- eacDoojigger         emergency  [19:28:56.7714] - This is an emergency message
+--- eacDoojigger         notice     [19:28:56.7714] - This is a notice message
+--- eacDoojigger         debug      [19:28:56.7714] - This is a debug message with an empty array: array (
+)
+--- eacDoojigger         error      [19:28:56.7717] - wp_error object: array (
+  'WP_Error' => 
+  array (
+    'code' => 'error_code',
+    'message' => 'WP_ERROR passed as $variable',
+    'data' => NULL,
+  ),
+)
+--- exit https                      [19:28:57.0860] - Duration: 0.3852 Seconds, Peak Memory Used: 16M of 192M
+</pre>
 
 
 - - -
