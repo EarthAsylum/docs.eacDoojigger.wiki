@@ -262,23 +262,23 @@ How the toggle is set (or even if it is supported) as well as the ability to use
 
 {eac}Doojigger provides an array for a "global" setting and a "settings" setting, the latter pertaining to administrator options seen on the plugin's options page. 
 
-	public $advanced_mode	= array(
-		'global'		=> array(
-			'default'	=> false,
-		),
-		'settings'		=> array(
-			'default'	=> false,
-		),
-	);
+    public $advanced_mode   = array(
+        'global'        => array(
+            'default'   => false,
+        ),
+        'settings'      => array(
+            'default'   => false,
+        ),
+    );
 
 Derivative plugins may extend this array as needed to provide *Advanced Mode* settings for any number of features or simply use the array as-is.
 
 The `settings` array is used when an administrator option field includes the `advanced` meta attribute:
 
     // only available when advanced mode is enabled
-    'myTextField' 	=> array(
-        'type'		=>	'textarea',
-        'label'		=>	'A text field',
+    'myTextField'   => array(
+        'type'      =>  'textarea',
+        'label'     =>  'A text field',
         'advanced'  =>  true,
     );
 
@@ -286,11 +286,11 @@ __Methods__
 
 There are 3 methods available to support *Advanced Mode*...
 
-	public function allowAdvancedMode(bool $allow = null): bool
+    public function allowAdvancedMode(bool $allow = null): bool
 
-	public function setAdvancedMode( $is = true, string $what = null,string $level = null): void
+    public function setAdvancedMode( $is = true, string $what = null,string $level = null): void
 
-	public function isAdvancedMode(string $what = null, string $level = null): bool
+    public function isAdvancedMode(string $what = null, string $level = null): bool
 
 To enable support for *Advanced Mode*, a plugin first calls `allowAdvancedMode()`:
 
@@ -339,13 +339,13 @@ __Filters__
 
 The `allow_advanced_mode` filter can be used to control *Advanced Mode* from a higher level. This filter may be used to enable or disable *Advanced Mode* as a whole based on the criteria necessary for your plugin. The `allow_advanced_mode` filter is triggered by the `allowAdvancedMode()` method.
 
-	$this->add_filter('allow_advanced_mode', array( $this, 'allow_advanced_mode'));
+    $this->add_filter('allow_advanced_mode', array( $this, 'allow_advanced_mode'));
     $this->allowAdvancedMode( true );
 
-	public function allow_advanced_mode(bool $allow): bool
-	{
-		return $allow && $this->isProfessionalLicense();
-	}
+    public function allow_advanced_mode(bool $allow): bool
+    {
+        return $allow && $this->isProfessionalLicense();
+    }
 
 The `is_advanced_mode` filter can be used like the `isAdvancedMode()` method.
 
@@ -356,16 +356,16 @@ __Constants__
 
 {eac}Doojigger, in its abstract class, checks for a `{pluginName}_ADVANCED_MODE` constant set in wp-config.php. If set to true, `['global']['default']` and `['settings']['default']` are set to true. Any additional settings must be handled by the derivative plugin. The easiest way to do this is by overloading the `setAdvancedMode()` method:
 
-	public function setAdvancedMode( $is = true, string $what = null,string $level = null): void
-	{
-		if ($is === true && $what == 'settings')
-		{
-			$this->advanced_mode['settings']['standard'] 		= $this->isStandardLicense();
-			$this->advanced_mode['settings']['professional']	= $this->isProfessionalLicense();
-			$this->advanced_mode['settings']['enterprise'] 		= $this->isEnterpriseLicense();
-		}
-		parent::setAdvancedMode($is,$what,$level);
-	}
+    public function setAdvancedMode( $is = true, string $what = null,string $level = null): void
+    {
+        if ($is === true && $what == 'settings')
+        {
+            $this->advanced_mode['settings']['standard']        = $this->isStandardLicense();
+            $this->advanced_mode['settings']['professional']    = $this->isProfessionalLicense();
+            $this->advanced_mode['settings']['enterprise']      = $this->isEnterpriseLicense();
+        }
+        parent::setAdvancedMode($is,$what,$level);
+    }
 
 __Toggling Advanced Mode__
 
@@ -392,9 +392,9 @@ If calling `$this->isAdvancedMode('MyFeature','MyLevel')` and `['MyFeature']['My
 
 This means, for example, if checking a field attribute for a custom mode...
 
-    'myTextField' 	=> array(
-        'type'		=>	'textarea',
-        'label'		=>	'A text field',
+    'myTextField'   => array(
+        'type'      =>  'textarea',
+        'label'     =>  'A text field',
         'advanced'  =>  'professional',
     );
 
@@ -433,21 +433,21 @@ __Method Parameters__
     +   as a timestamp :
         +   `time() + (MONTH_IN_SECONDS * 3)` - expires in 90 days.
 +   $options - the PHP cookie options as an array.
-    +   `'path'		    => COOKIEPATH,`
-    +   `'domain'	    => COOKIE_DOMAIN,`
-    +   `'secure'	    => is_ssl(),`
-    +   `'httponly'	    => true,`
-    +   `'samesite'	    => 'lax',`
+    +   `'path'         => COOKIEPATH,`
+    +   `'domain'       => COOKIE_DOMAIN,`
+    +   `'secure'       => is_ssl(),`
+    +   `'httponly'     => true,`
+    +   `'samesite'     => 'lax',`
 +   $consent - defines the consent options and use of the cookie.
     +   as an array :
-        +   `'plugin_or_service'		=> $this->pluginName,`
-        +   `'category'					=> '',`
-        +   `'function'					=> '',		// describe cookie functionality`
-        +   `'collectedPersonalData' 	=> '',      // describe personal data collected`
-        +   `'memberCookie' 		    => false,`
-        +   `'administratorCookie' 	    => false,`
-        +   `'type' 					=> 'HTTP',`
-        +   `'domain' 				    => ''`
+        +   `'plugin_or_service'        => $this->pluginName,`
+        +   `'category'                 => '',`
+        +   `'function'                 => '',      // describe cookie functionality`
+        +   `'collectedPersonalData'    => '',      // describe personal data collected`
+        +   `'memberCookie'             => false,`
+        +   `'administratorCookie'      => false,`
+        +   `'type'                     => 'HTTP',`
+        +   `'domain'                   => ''`
     +   as a string :
         +   the consent category.
     +   as a boolean :
@@ -736,9 +736,9 @@ public function my_log_data( $data ) {...}
 
 `$data` is an array:
 
-+   `level` 	    - LogLevel::LOG_ERROR/LOG_WARNING/LOG_NOTICE/LOG_DEBUG/LOG_ALWAYS
-+   `message`	    - the message to be logged
-+   `context`	    - the context array
++   `level`         - LogLevel::LOG_ERROR/LOG_WARNING/LOG_NOTICE/LOG_DEBUG/LOG_ALWAYS
++   `message`       - the message to be logged
++   `context`       - the context array
 +   `error_code`    - PHP ErrorLevel or PSR-3 LogLevel
 +   `print_code`    - textual error code
 
