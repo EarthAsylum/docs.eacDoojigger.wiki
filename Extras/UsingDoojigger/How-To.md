@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       24-Aug-2024  
+Last Updated:       29-Aug-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       2.6  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -572,7 +572,7 @@ $this->set_cookie_consent($cookieName,
     'memberCookie' => false,
     'administratorCookie' => false,
     'type' => 'HTTP',
-    'domain' => 'eacdoojigger.earthasylum.net'
+    'domain' => 'eacdoojigger.earthasylum.com'
 */
 ```
 
@@ -664,7 +664,7 @@ The `log` method may also be used to retrieve an instance of the `Logger` object
 ```php
 $this->log()->critical('This is a critical error message');
 $logger = $this->log();
-$logger->warning('This is a warning error message');
+$logger->warning('This is a warning message');
 ```
 
 __Preferred Logging Methods__
@@ -745,7 +745,8 @@ public function my_log_data( $data ) {...}
 The `context` array MAY contain:
 +   a `@variable` element holding _any_ type of variable passed with this log entry.
 +   a `wp_error` element if the log() call passed a WP_ERROR object.
-+   a `exception` element if the log() call passed a throwable object.
++   a `php_error` element if the log() call passed a PHP error.
++   a `exception` element if the log() call passed a throwable/exception object.
 
 Here is a very simple example that displays the print_code and message:
 
@@ -768,17 +769,17 @@ __Notice__
 
 +   The debugging extension creates log files in either the same place as the WP `debug.log` (if WP_DEBUG_LOG is set to a pathname), the WP uploads folder, or the WP content folder.
 
++   Debugging and logging should only be used on staging sites and/or only when necessary.
+
 +   Enabling the debugging extension and using the logger will *add some overhead* to your site.
 
 +   Enabling the debugging extension and using the logger may *add some security risks* to your site.
     +   If possible, set WP_DEBUG_LOG to a path outside of your web space.
 
-+   Debugging and logging should only be used on staging sites and/or only when necessary.
-
 __Example Debugging Output__
 
 <pre>
---- Wed Aug 28 2024 EDT  via https  [19:28:56.7008] - HTTP/1.1 POST https://dev.earthasylum.net/wp-login.php
+--- Wed Aug 28 2024 EDT  via https  [19:28:56.7008] - HTTP/1.1 POST https://earthasylum.com/wp-login.php
 --- eacDoojigger         -----      [19:28:56.7364] - EarthAsylumConsulting\Plugin\eacDoojigger: version 2.6.1 2024-07-14 09:46:50
 --- eacDoojigger         critical   [19:28:56.7714] - This is a critical message
 --- eacDoojigger         emergency  [19:28:56.7714] - This is an emergency message
@@ -792,6 +793,12 @@ __Example Debugging Output__
     'message' => 'WP_ERROR passed as $variable',
     'data' => NULL,
   ),
+)
+--- phpErrorHandler      warning    [19:28:56.7718] - ltrim(): Passing null to parameter #1 ($string) of type string is deprecated: array (
+  'type' => 'E_DEPRECATED',
+  'message' => 'ltrim(): Passing null to parameter #1 ($string) of type string is deprecated',
+  'file' => 'wp-includes/formatting.php',
+  'line' => 4482,
 )
 --- exit https                      [19:28:57.0860] - Duration: 0.3852 Seconds, Peak Memory Used: 16M of 192M
 </pre>
