@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       29-Aug-2024  
+Last Updated:       30-Aug-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       2.6  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -628,7 +628,7 @@ do_action( 'wp_setcookie_success', $name, $value, $options, $consent );
 
 #### Use Debugging Logger Methods
 
-{eac}Doojigger has a built-in Debugging extension that allows several options, including what types of log entries are actually logged - Notices & Information, Warnings & Details, Errors & Exceptions, Debugging Information.
+{eac}Doojigger has a built-in Debugging extension that allows several options, including what types of log entries are actually logged - Information, Notices, Warnings, Errors & Exceptions, Debugging.
 
 Also included are several logging methods that fall into these categories.
 
@@ -653,7 +653,7 @@ $context = ['account' => $account_num];
 $this->log('notice', $message, $context);
 ```
 
->   `$context` MAY contain `@source` (max 20 characters) to indicate the source identifier of the message (eacDoojigger uses the short class name by default).
+>   `$context` MAY contain `@source` (max 20 characters) to indicate the source identifier (the calling class or function) of the message (eacDoojigger uses the short class name by default).
 
 ```php
 $context['@source'] = basename(str_replace('\\', '/', get_class($this)));
@@ -671,18 +671,22 @@ __Preferred Logging Methods__
 
 Additionally, there are preferred logging methods (with a different signature) that set `$level` and allow for *logging of any type of variable* (strings, arrays, objects, etc.):
 
-*Notices & Information*
+*Information*
 
 ```php
-public function logNotice($variable, $message=null, array $context = []): void
 public function logInfo($variable, $message=null, array $context = []): void
 ```
 
-*Warnings & Details*
+*Notices*
+
+```php
+public function logNotice($variable, $message=null, array $context = []): void
+```
+
+*Warnings*
 
 ```php
 public function logWarning($variable, $message=null, array $context = []): void
-public function logData($variable, $message=null, array $context = []): void
 ```
 
 *Errors & Exceptions*
@@ -691,7 +695,7 @@ public function logData($variable, $message=null, array $context = []): void
 public function logError($variable, $message=null, array $context = []): void
 ```
 
-*Debugging Information*
+*Debugging*
 
 ```php
 public function logDebug($variable, $message=null, array $context = []): void
@@ -795,10 +799,10 @@ __Example Debugging Output__
   ),
 )
 --- phpErrorHandler      warning    [19:28:56.7718] - ltrim(): Passing null to parameter #1 ($string) of type string is deprecated: array (
-  'type' => 'E_DEPRECATED',
-  'message' => 'ltrim(): Passing null to parameter #1 ($string) of type string is deprecated',
-  'file' => 'wp-includes/formatting.php',
-  'line' => 4482,
+    [type] => Deprecated
+    [message] => ltrim(): Passing null to parameter #1 ($string) of type string is deprecated
+    [file] => wp-includes/formatting.php
+    [line] => 4482
 )
 --- exit https                      [19:28:57.0860] - Duration: 0.3852 Seconds, Peak Memory Used: 16M of 192M
 </pre>
