@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       30-Aug-2024  
+Last Updated:       05-Sep-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       2.6  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -783,7 +783,7 @@ __Notice__
 __Example Debugging Output__
 
 <pre>
---- Wed Aug 28 2024 EDT  via https  [19:28:56.7008] - HTTP/1.1 POST https://earthasylum.com/wp-login.php
+--- Wed Aug 28 2024 EDT  via https  [19:28:56.7008] - IP:n.n.n.n HTTP/1.1 POST https://earthasylum.com/wp-login.php
 --- eacDoojigger         -----      [19:28:56.7364] - EarthAsylumConsulting\Plugin\eacDoojigger: version 2.6.1 2024-07-14 09:46:50
 --- eacDoojigger         critical   [19:28:56.7714] - This is a critical message
 --- eacDoojigger         emergency  [19:28:56.7714] - This is an emergency message
