@@ -7,9 +7,9 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       05-Sep-2024  
+Last Updated:       15-Nov-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
-Requires EAC:       2.6  
+Requires EAC:       3.0  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
@@ -273,6 +273,8 @@ How the toggle is set (or even if it is supported) as well as the ability to use
 
 Derivative plugins may extend this array as needed to provide *Advanced Mode* settings for any number of features or simply use the array as-is.
 
+Since version 3 of {eac}Doojigger, the user roles are included in the `global` and `settings` arrays. For example, when an administrator is logged in, `$advanced_mode['global']['administrator']` will be true;
+
 The `settings` array is used when an administrator option field includes the `advanced` meta attribute:
 
     // only available when advanced mode is enabled
@@ -369,7 +371,7 @@ __Constants__
 
 __Toggling Advanced Mode__
 
-If/when `$this->allowAdvancedMode()` returns true, a not-so-obvious clickable link is added to the plugin settings page (the settings icon next to the plugin name/version title) so that *Advanced Mode* can be enabled or disabled from the page. 
+If/when `$this->allowAdvancedMode()` returns true, a clickable link is added to the plugin settings page so that *Advanced Mode* can be enabled (Advanced) or disabled (Essentials) from the page. 
 
 <img alt="Advanced Mode Toggle" width="350" src="https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/advanced-toggle.png" />
 
@@ -378,7 +380,7 @@ A similar link can be added elseware, such as a menu or button action, by using 
     $href = $this->add_admin_action_link( 'enable_advanced_mode' );
     $href = $this->add_admin_action_link( 'disable_advanced_mode' );
 
-This `add_admin_action_link()` url is handled by the {eac}Doojigger abstract class.
+This `add_admin_action_link()` url is handled by the {eac}Doojigger abstract class by triggering the action passed to it (`enable_advanced_mode` / `disable_advanced_mode`).
 
 __Important Notes__
 
