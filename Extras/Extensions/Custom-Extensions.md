@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       02-Dec-2024  
+Last Updated:       03-Dec-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       3.0  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -15,13 +15,13 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 
 </details>
 
-> Doolollys - Custom extensions to {eac}Doojigger or derivatives - Add easy-to-code extensions to {eac}Doojigger or your own derivative plugins using the extension framework.
+> 'Doolollys' - Custom extensions to {eac}Doojigger or 'Doojigger' derivatives - Add easy-to-code extensions to {eac}Doojigger or your own derivative plugins using the extension framework.
 
 ### Description
 
 #### Summary
 
-*Doololly* extensions are, relatively, small PHP classes that extend the main plugin. Typically they are created to address specific requirements for your website or business. An extension focuses on your requirements while having available the full plugin functionality of {eac}Doojigger.
+'Doololly' extensions are, relatively, small PHP classes that extend the main plugin. Typically they are created to address specific requirements for your website or business. An extension focuses on your requirements while having available the full plugin functionality of {eac}Doojigger.
 
 +   [Naming Conventions](#naming-conventions)
 +   [Define The Extension Class](#define-the-extension-class)
@@ -127,7 +127,7 @@ The main plugin will then:
 +   Call the `addShortcodes()` method.
 +   Fire the `eacDoojigger_ready` action.
 
-\* *For Doojigger plugin derivatives, the action names use the derivative plugin name (e.g. myAwesomePlugin_extensions_loaded instead of eacDoojigger_extensions_loaded)*.
+\* *For 'Doojigger' plugin derivatives, the action names use the derivative plugin name (e.g. myAwesomePlugin_extensions_loaded instead of eacDoojigger_extensions_loaded)*.
 
 #### Registering The Extension
 
