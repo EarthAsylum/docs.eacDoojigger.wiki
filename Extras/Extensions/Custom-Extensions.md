@@ -7,21 +7,21 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       2-Mar-2024  
+Last Updated:       02-Dec-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
-Requires EAC:       2.5  
+Requires EAC:       3.0  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
 </details>
 
-> Custom extensions to {eac}Doojigger or derivatives - Add easy-to-code extensions to {eac}Doojigger or your own derivative plugins using the extension framework.
+> Doolollys - Custom extensions to {eac}Doojigger or derivatives - Add easy-to-code extensions to {eac}Doojigger or your own derivative plugins using the extension framework.
 
 ### Description
 
 #### Summary
 
-{eac}Doojigger extensions are, relatively, small PHP classes that extend the main plugin. Typically they are created to address specific requirements for your website or business. An extension focuses on your requirements while having available the full plugin functionality of {eac}Doojigger.
+*Doololly* extensions are, relatively, small PHP classes that extend the main plugin. Typically they are created to address specific requirements for your website or business. An extension focuses on your requirements while having available the full plugin functionality of {eac}Doojigger.
 
 +   [Naming Conventions](#naming-conventions)
 +   [Define The Extension Class](#define-the-extension-class)
@@ -32,13 +32,13 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 
 #### Naming Conventions
 
-The name of the extension file *must* end with `.extension.php`.
+The name of the extension file *must* end with `.extension.php` or `.doololly.php`.
 
 Required file name :
-+   `{something}.extension.php`  
-    +   e.g. myAwesomeExtension.extension.php
-+   `class.{something}.extension.php`
-    +   e.g. class.myAwesomeExtension.extension.php
++   `{something}.extension.php` or `{something}.doololly.php`  
+    +   e.g. myAwesomeExtension.extension.php or myAwesomeExtension.doololly.php
++   `class.{something}.extension.php` or `class.{something}.doololly.php`
+    +   e.g. class.myAwesomeExtension.extension.php or class.myAwesomeExtension.doololly.php
 
 Using `{something}.{someother}.extension.php` will use `{someother}_extension_enabled` as the 'Enabled' option for the {something} extension (assuming class names match file names).
 +   `myAwesomeExtension.extension.php` and `myAwesomeAddons.myAwesomeExtension.extension.php` both use `myAwesomeExtension_extension_enabled`.
@@ -51,13 +51,17 @@ Recommended class name :
     +   e.g. myAwesomeExtension
 +   `{something}_extension`
     +   e.g. myAwesomeExtension_extension
++   `{something}_doololly`
+    +   e.g. myAwesomeExtension_doololly
 
 
 #### Define The Extension Class
 
-The first executable line in your extension class must define the namespace as '{namespace}\Extensions'...
+The first executable line in your extension class must define the namespace as ...
 
     namespace myAwesomeNamespace\Extensions;
+Or
+    namespace myAwesomeNamespace\Doolollys;
 
 Then declare your extension class by extending `\EarthAsylumConsulting\abstract_extension`...
 
@@ -69,15 +73,21 @@ Then declare your extension class by extending `\EarthAsylumConsulting\abstract_
         {
             parent::__construct($plugin, self::ALLOW_ALL);
 
-            if ($this->plugin->isSettingsPage())
+            if ($this->is_admin())
             {
-                $this->registerExtension( [$this->className, {admin_tab_name}],
-                    [
-                        ...option meta data...
-                    ]
-                );
+                $this->registerExtension( $this->className );
+                // Register plugin options when needed
+                $this->add_action( "options_settings_page", array($this, 'admin_options_settings') );
             }
         }
+    	public function admin_options_settings()
+	    {
+            $this->registerExtension( $this->className,
+                [
+                    ...option meta data...
+                ]
+            );
+	    }
         public function initialize()
         {
         }
@@ -117,7 +127,7 @@ The main plugin will then:
 +   Call the `addShortcodes()` method.
 +   Fire the `eacDoojigger_ready` action.
 
-\* *For plugin derivatives, the action names are the derivative plugin name (e.g. myAwesomePlugin_extensions_loaded instead of eacDoojigger_extensions_loaded)*.
+\* *For Doojigger plugin derivatives, the action names use the derivative plugin name (e.g. myAwesomePlugin_extensions_loaded instead of eacDoojigger_extensions_loaded)*.
 
 #### Registering The Extension
 
@@ -125,7 +135,7 @@ The extension must register itself in the constructor with:
 
     $this->registerExtension( [$this->className, {admin_tab_name}], [option meta data] );
 
-+   Registers '{classname}_extension_enabled' option for this extension.
++   Registers '{classname}\_extension\_enabled' option for this extension.
 +   Registers extension options with 'Enabled' checkbox option.
 +   Adds options to the {admin_tab_name} tab on the settings page.
 
@@ -154,6 +164,11 @@ if the extension has options/settings to register BUT wants no 'Enabled' option:
     $this->enable_option = false; // <- before registerExtension();
     $this->registerExtension( [$this->className, {admin_tab_name}], [option meta data] );
 
+Since version 3.0, both the tab name and the 'Enabled' option may be coded as a constants:
+
+	const TAB_NAME		= 'General';
+	const ENABLE_OPTION	= false;
+
 It is rare that extension options are needed anywhere but within the plugin's administrator settings page. It is both optimal and good practice to register your settings within a test for the page using `$this->plugin->isSettingsPage()`...
 
     if ($this->plugin->isSettingsPage())
@@ -161,7 +176,7 @@ It is rare that extension options are needed anywhere but within the plugin's ad
         $this->registerExtension( [$this->className, {admin_tab_name}], [option meta data] );
     }
 
-Or you may use the just-in-time `options_settings_page` *action* that is fired right before rendering the settings html page.
+Or, *preferably*, use the just-in-time `options_settings_page` *action* that is fired right before rendering the settings html page.
 
     public function __construct(array $header)
     {
@@ -182,13 +197,14 @@ Or you may use the just-in-time `options_settings_page` *action* that is fired r
 
 The {option_flags} passed to the parent constructor may included any of the abstract_extension constants shown here.
 
-    const ALLOW_ADMIN       = 0b00000001;       // enabled on admin pages (default is disabled)
-    const ONLY_ADMIN        = 0b00000010;       // enabled only on admin pages, not front-end
-    const ALLOW_NETWORK     = 0b00000100;       // enabled for network admin in multisite (uses network options)
-    const ALLOW_CRON        = 0b00001000;       // enabled for cron requests
-    const ALLOW_CLI         = 0b00010000;       // enabled for wp-cli requests
-    const DEFAULT_DISABLED  = 0b00100000;       // force {classname}_enabled' option to default to not enabled
-    const ALLOW_ALL         = self::ALLOW_ADMIN|self::ALLOW_NETWORK|self::ALLOW_CRON|self::ALLOW_CLI;
+	const ALLOW_ADMIN		= 0b00000001;		// enabled on admin pages (default is disabled)
+	const ONLY_ADMIN		= 0b00000010;		// enabled only on admin pages, not front-end
+	const ALLOW_NETWORK		= 0b00000100;		// enabled for network admin in multisite (uses network options)
+	const ALLOW_CRON		= 0b00001000;		// enabled for cron requests
+	const ALLOW_CLI			= 0b00010000;		// enabled for wp-cli requests
+	const ALLOW_ALL			= self::ALLOW_ADMIN|self::ALLOW_NETWORK|self::ALLOW_CRON|self::ALLOW_CLI;
+	const ALLOW_NON_PHP		= 0b00100000;		// enabled when loaded for a url not ending in .php
+	const DEFAULT_DISABLED	= 0b01000000;		// force {classname}_enabled' option to default to not enabled
 
 Multiple options are logically OR'd together:
 
@@ -385,7 +401,7 @@ Extensions may implement a debugging filter to provide debugging/state informati
     }
 
 
-#### Extension Plugin
+#### Extension Plugins (Doohickeys)
 
 A simple plugin can be created to add extensions to an existing plugin (eacDoojigger or myAwesomePlugin) that are outside of the plugin folder. This new plugin answers a filter to point to a separate `Extensions` directory and exist in its own plugin folder with no risk of being overwritten.
 
@@ -409,7 +425,7 @@ A simple plugin can be created to add extensions to an existing plugin (eacDooji
     }
     new \myAwesomeNamespace\myAwesomeExtension();
 
-Extensions are then placed in the '.../myAwesomeExtension/Extensions' folder.
+Doololly extensions are then placed in the '.../myAwesomeExtension/Extensions' folder.
 
 This extension can also provide automatic updating.
 
@@ -433,7 +449,7 @@ There is also a fully functional *myFunctions* extension plugin in the *Extras/E
 
 #### Additional Information
 
-+   Extensions in the plugin 'Extensions' folder are automatically loaded.
++   Extensions in the plugin 'Extensions' or 'Doolollys' folder are automatically loaded.
 +   Extensions in the plugin '{namespace}/Extensions' folder are automatically loaded.
 +   Extensions in a 'admin' or 'backend' folder are only loaded for admin requests.
 +   Extensions in a 'network' folder are only loaded for network admin requests.
@@ -442,5 +458,5 @@ There is also a fully functional *myFunctions* extension plugin in the *Extras/E
 +   Directory or extension names beginning with '-', '_' or '.' are ignored (disabled).
 +   New extensions can be added by placing them in one of the plugin 'Extensions' folders.
     *However, when the plugin is updated, those extensions will be lost and must be re-installed.*
-    A better alternative is to create an extension plugin to add new extensions.
+    A better alternative is to create an extension plugin (doohickey) to add new extensions.
 

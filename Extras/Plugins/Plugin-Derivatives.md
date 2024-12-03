@@ -7,21 +7,21 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       18-Aug-2024  
+Last Updated:       02-Dec-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
-Requires EAC:       2.6  
+Requires EAC:       3.0  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
 </details>
 
-> Custom plugin derivatives of {eac}Doojigger - Build your own plugin using a robust, efficient, and clean, foundation.
+> Doojiggers - Custom plugin derivatives of {eac}Doojigger - Build your own plugin using a robust, efficient, and clean, foundation.
 
 ### Description
 
 #### Summary
 
-{eac}Doojigger derivatives are easy to create, custom WordPress plugins built from the {eac}Doojigger abstract classes and traits.
+{eac}Doojigger derivatives (*Doojiggers*) are easy to create, custom WordPress plugins built from the {eac}Doojigger abstract classes and traits.
 
 +   [Your directory structure](#your-directory-structure) (/myAwesomePlugin/)
 +   [Create your custom plugin loader](#create-your-custom-plugin-loader) (myAwesomePlugin.php)
@@ -32,7 +32,7 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 +   [Option Meta Data](#plugin-option-meta-data)
 +   [Using Your Plugin](#using-your-plugin)
 
->    When creating an {eac}Doojigger derivative plugin, you will be creating three classes (the loader, the uninstaller, and the plugin class), all three will use the same *class name* but they will be in different *namespaces*.
+>    When creating an Doojigger derivative plugin, you will be creating three classes (the loader, the uninstaller, and the plugin class), all three will use the same *class name* but they will be in different *namespaces*.
 
 
 #### Your directory structure
@@ -113,16 +113,16 @@ In addition, you may optionally include environment checking with...
 
 and add the `$plugin_detail` options to check...
 
-    'RequiresWP'        => '6.1',           // WordPress version
-    'RequiresPHP'       => '7.2',           // PHP version
-    'RequiresEAC'       => '2.3',           // eacDoojigger version
-    'RequiresWC'        => '7.0',           // WooCommerce version
+    'RequiresWP'        => '6.7',           // WordPress version
+    'RequiresPHP'       => '8.1',           // PHP version
+    'RequiresEAC'       => '3.0',           // eacDoojigger version
+    'RequiresWC'        => '9.0',           // WooCommerce version
     'NetworkActivate'   =>  false,          // require (or forbid) network activation
 
 If any of the checks fail, a notice is presented on the administrator screen:
 ```txt
  Error from myAwesomePlugin/myAwesomePlugin.php:
- This plugin requires WordPress version 6.1 or greater, your server is running version 6.0.2.
+ This plugin requires WordPress version 6.7 or greater, your server is running version 6.0.2.
 
  Plugin deactivated.
 ```
@@ -180,7 +180,7 @@ Then declare your class...
 
     class myAwesomePlugin extends \EarthAsylumConsulting\abstract_context
 
-\* note: *use of abstract_context_self and abstract_context_wp has been depreciated in version 2.0 in lieu of the `AutoUpdate` option in the plugin loader.*
+\* note: *use of abstract_context_self and abstract_context_wp has been depreciated in version 2.0 and removed in version 3.0 in lieu of the `AutoUpdate` option in the plugin loader.*
 
 To incorporate any of the {eac}Doojigger traits, simply use them next...
 
@@ -207,7 +207,7 @@ It is rare that plugin options are needed anywhere but within the plugin's admin
         $this->registerPluginOptions('plugin_settings', [ {option meta data} ]);
     }
 
-Or, preferably, you may use the just-in-time `options_settings_page` *action* that is fired right before rendering the settings html page.
+Or, *preferably*, you may use the just-in-time `options_settings_page` *action* that is fired right before rendering the settings html page.
 
     public function __construct(array $header)
     {
@@ -235,7 +235,7 @@ Once all plugins are loaded (when WordPress triggers the `plugins_loaded` action
 
 Your plugin may define any methods or actions to respond to these.
 
-If your plugin class implements the `initialize()`, the `addActionsAndFilters()`, the `addShortcodes()`, and/or the `__destruct()` methods, it must call the corresponding parent method.
+If your plugin class implements the `initialize()`, the `addActionsAndFilters()`, the `addShortcodes()`, and/or the `__destruct()` methods, it *must* call the corresponding parent method.
 
 
 #### Example plugin class
@@ -394,5 +394,5 @@ There is also a fully functional *myFunctions* extension plugin in the *Extras/E
 
 +   When installed and registered, {eac}Doojigger installs an autoloader in the 'mu_plugins' folder.
     This autoloader manages the loading of all abstract classes, traits, interfaces, and extensions.
-    There should never be a need to copy a .php file from {eac}Doojigger.
+    There should never be a need to copy any file from {eac}Doojigger.
 

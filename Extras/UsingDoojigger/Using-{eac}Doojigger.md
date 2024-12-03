@@ -7,9 +7,9 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       2-Mar-2024  
+Last Updated:       02-Dec-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
-Requires EAC:       2.5  
+Requires EAC:       3.0  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
@@ -27,7 +27,7 @@ Public methods in eacDoojigger.class.php (including abstract classes) may be acc
 
     eacDoojigger()->{methodName}(...$arguments);
 
-From within your derivative plugin, simply use `$this` and from within your extensions, you may use `$this` or `$this->plugin` *.
+From within your Doojigger derivative plugin, simply use `$this` and from within your Doololly extensions, you may use `$this` or `$this->plugin` *.
 
     $this->{methodName}(...$arguments);
     $this->plugin->{methodName}(...$arguments);
@@ -50,7 +50,7 @@ To invoke a plugin action...
     $this->do_action( 'my_action_name', $arg1, $arg2, ... );
     $this->plugin->do_action( 'my_action_name', $arg1, $arg2, ... );
 
-To invoke a method in a plugin extension, use `callMethod()`...
+To invoke a method in a Doololly extension, use `callMethod()`...
 
     eacDoojigger()->callMethod( [ {extensionName}, {extensionMethodName} ], ...$arguments )
     $this->callMethod( [ {extensionName}, {extensionMethodName} ], ...$arguments )
@@ -58,13 +58,9 @@ To invoke a method in a plugin extension, use `callMethod()`...
 
 >   \* Version 2.0.1 of {eac}Doojigger...
 
-+   Removed some method calling restrictions in extensions so that `$this->plugin` is no longer
-    necessary as long as the method name is unique. Extensions can now simply use `$this->{methodName}(...$arguments);` to access
-    eacDoojigger.class.php methods.
++   Removed some method calling restrictions in extensions so that `$this->plugin` is no longer necessary as long as the method name is unique. Extensions can now simply use `$this->{methodName}(...$arguments);` to access eacDoojigger.class.php methods.
 
-+   Invoking methods in extensions may be done by accessing the extension directly (by class name) via
-    `$this->{extension_name}->{methodName}(...$arguments);`. For example, if you have an extension class named 'myAwesomeExtension',
-    you may invoke its public methods using:
++   Invoking methods in extensions may be done by accessing the extension directly (by class name) via `$this->{extension_name}->{methodName}(...$arguments);`. For example, if you have an extension class named 'myAwesomeExtension', you may invoke its public methods using:
 
         $this->myAwesomeExtension->{methodName}(...$arguments);
 
@@ -84,7 +80,7 @@ To invoke a method in a plugin extension, use `callMethod()`...
 
 #### Filters and Shortcodes
 
-{eac}Doojigger (and derivatives) provides a front-end filter and a shortcode that gives access to (nearly) all public methods in the plugin and extensions, WordPress options, and blog info.
+{eac}Doojigger (and Doojigger derivatives) provides a front-end filter and a shortcode that gives access to (nearly) all public methods in the plugin and extensions, WordPress options, and blog info.
 
 The filter and shortcode name is the plugin class name ('eacDoojigger').
 Arguments include:
@@ -100,8 +96,8 @@ Filter Examples:
 
     \apply_filters('eacDoojigger', null, [ method='getVariable' args='session_manager' ]);  //  expecting session manager stored variable
     \apply_filters('eacDoojigger', null, [ method='session.sessionId' ]);                   //  expecting session id from session extension
-    \apply_filters('eacDoojigger', null, [ method='_SERVER' args='server_name' ]);          //  expecting server name from $_SERVER
-    \apply_filters('eacDoojigger', null, [ method='getPluginValue' args='PluginSlug' ]);    //  expecting plugin slug
+    \apply_filters('eacDoojigger', null, [ method='varServer' args='server_name' ]);        //  expecting server name from $_SERVER
+    \apply_filters('eacDoojigger', null, [ method='pluginHeader' args='PluginSlug' ]);      //  expecting plugin slug
     \apply_filters('eacDoojigger', null, [ option='siteEnvironment' ]);                     //  expecting siteEnvironment
     \apply_filters('eacDoojigger', null, [ option='blogdescription' ]);                     //  expecting WordPress blogdescription
     \apply_filters('eacDoojigger', null, [ option='woocommerce_cybersource_credit_card_settings' index='description' default='not installed' ]);    //  expecting cybersource description
@@ -111,8 +107,8 @@ Shortcode Examples:
 
     ['eacDoojigger' method='getVariable' args='session_manager']    //  expecting session manager stored variable
     ['eacDoojigger' method='session.sessionId']                     //  expecting session id from session extension
-    ['eacDoojigger' method='_SERVER' args='server_name']            //  expecting server name from $_SERVER
-    ['eacDoojigger' method='getPluginValue' args='PluginSlug']      //  expecting plugin slug
+    ['eacDoojigger' method='varServer' args='server_name']          //  expecting server name from $_SERVER
+    ['eacDoojigger' method='pluginHeader' args='PluginSlug']        //  expecting plugin slug
     ['eacDoojigger' option='siteEnvironment']                       //  expecting siteEnvironment
     ['eacDoojigger' option='blogdescription']                       //  expecting WordPress blogdescription
     ['eacDoojigger' option='woocommerce_cybersource_credit_card_settings' index='description' default='not installed']  //  expecting cybersource description
