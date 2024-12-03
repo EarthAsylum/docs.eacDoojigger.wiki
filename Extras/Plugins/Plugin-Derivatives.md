@@ -32,7 +32,7 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 +   [Option Meta Data](#plugin-option-meta-data)
 +   [Using Your Plugin](#using-your-plugin)
 
->    When creating an Doojigger derivative plugin, you will be creating three classes (the loader, the uninstaller, and the plugin class), all three will use the same *class name* but they will be in different *namespaces*.
+>    When creating a Doojigger derivative plugin, you will be creating three classes (the loader, the uninstaller, and the plugin class), all three will use the same *class name* but they will be in different *namespaces*.
 
 
 #### Your directory structure
