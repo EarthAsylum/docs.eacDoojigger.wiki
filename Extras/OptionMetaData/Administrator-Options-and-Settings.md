@@ -7,9 +7,9 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       05-Jun-2024  
+Last Updated:       19-Dec-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
-Requires EAC:       2.6  
+Requires EAC:       3.0  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
@@ -37,7 +37,7 @@ Options are an important part of any plugin or extension when you need to provid
 
 First, when defining options, they must be registered with the base plugin.
 
-For a __derivative plugin__, this is done with:
+For a 'Doojigger' (derivative) plugin, this is done with:
 
     $this->registerPluginOptions( {option_group}, {option_meta} );
 
@@ -60,7 +60,7 @@ You may use `$this->get_network_option()` or `$this->is_network_option()` to acc
 *{option_meta}* is an array of options to be added/registered (see below).
 
 
-For a __plugin extension__, the following methods may be used, using the same format as above.
+For a 'Doololly' (extension), the following methods may be used, using the same format as above.
 
 In the extension's `__construct()` method, the extension must register itself with the base plugin. In doing so, it can also register options using:
 
@@ -76,16 +76,7 @@ This can be done in the `__construct()`, the `initialize()`, or the `addActionsA
 
 __Optimizing Option Registration__
 
-It is rare that plugin or extension options are needed anywhere but within the plugin's administrator settings page. It is both optimal and good practice to register your settings within a test for the page using `$this->isSettingsPage()`...
-
-    if ($this->isSettingsPage())
-    {
-        $this->registerPluginOptions( [ 'plugin_settings' , 'general' ], {option_meta} );
-    }
-
-*Since version 2.0+*
-
-The now preferred method is to use the just-in-time `options_settings_page` *action* that is fired right before rendering the settings html page.
+It is rare that plugin or extension options are needed anywhere but within the plugin's administrator settings page. The preferred method to register your settings is to use the just-in-time `options_settings_page` *action* that is fired right before rendering the settings html page.
 
     public function __construct(array $header)
     {
@@ -125,27 +116,27 @@ The {option_meta} array mentioned above is an array of arrays defining options/s
 
 An option is defined as:
 ```txt  
-    'my_option_name'   => array(
-                'type'          =>  'type: {input type}'
-                'label'         =>  'label: {field label}'
-                'title'         =>  'title: information text/html to be displayed'
-                'before'        =>  'before: text/html to be displayed before field'
-                'options'       =>  array({option,...})
-                'default'       =>  'default: {default option or value}'
-                'after'         =>  'after: text/html to be displayed after field'
-                'info'          =>  'info: Information/instructions',
-                'tooltip'       =>  Information/instructions provided as tooltip popup
-                'help'          =>  contextual help
-                'attributes'    =>  html attributes array ['name="value", name="value"']
-                'class'         =>  css class name(s) (added to attributes)
-                'style'         =>  css style declaration(s) (added to attributes)
-                'encrypt'       =>  true
-                'sanitize'      =>  callable function to override internal sanitization
-                'validate'      =>  callable function to validate after sanitizing
-                'filter'        =>  array passed to PHP filter_var [filter_type, options]
-                'script'        =>  inline javascript added after field.
-                'advanced'      =>  true - limit access only when in advanced mode.
-        ),
+'my_option_name'   => array(
+            'type'          =>  'type: {input type}'
+            'label'         =>  'label: {field label}'
+            'title'         =>  'title: information text/html to be displayed'
+            'before'        =>  'before: text/html to be displayed before field'
+            'options'       =>  array({option,...})
+            'default'       =>  'default: {default option or value}'
+            'after'         =>  'after: text/html to be displayed after field'
+            'info'          =>  'info: Information/instructions',
+            'tooltip'       =>  Information/instructions provided as tooltip popup
+            'help'          =>  contextual help
+            'attributes'    =>  html attributes array ['name="value", name="value"']
+            'class'         =>  css class name(s) (added to attributes)
+            'style'         =>  css style declaration(s) (added to attributes)
+            'encrypt'       =>  true
+            'sanitize'      =>  callable function to override internal sanitization
+            'validate'      =>  callable function to validate after sanitizing
+            'filter'        =>  array passed to PHP filter_var [filter_type, options]
+            'script'        =>  inline javascript added after field.
+            'advanced'      =>  true - limit access only when in advanced mode.
+    ),
 ```
 
 The option array is registered as:
@@ -291,14 +282,14 @@ __Other Values__
 
 __File Upload__
 
-> When using `'type' => 'file'` to upload a file, the default sanitation method uploads the file and processes it through `wp_handle_upload()`, placing the file in your `uploads` folder and returning the array from wp_handle_upload() as the option value. You may further process the file via the `options_form_post_{option_name}` filter.
+> When using `'type' => 'file'` to upload a file, the default sanitation method uploads the file and processes it through `wp_handle_upload()`, placing the file in your `uploads` folder and returning the array from [wp_handle_upload](https://developer.wordpress.org/reference/functions/wp_handle_upload/) as the option value. You may further process the file via the `options_form_post_{option_name}` filter.
 
 *See the 'myOptionsTest' plugin included in the 'Extras' folder for a complete example of all input types.*
 
 
 ### Filters and Actions
 
-Three __filters__ are available for all option fields.
+Three *filters* are available for all option fields.
 
 1) The first, to process the input field meta data.
 
@@ -356,7 +347,7 @@ Your filter must return the value of the field.
 >   +   The third, `options_form_post_{option_name}` filter is useful for other field types, such as buttons, to perform an action when submitted.
 >   +   See also [Option Validation](#option-validation) (`sanitize_option` filter)
 
-One __action__ is available when the options form is posted. This action is fired after all posted fields have been processed and updated.
+One *action* is available when the options form is posted. This action is fired after all posted fields have been processed and updated.
 
 The action name is `options_form_post`. It takes one argument:
 +   $postArray - an associative array with the keys being the names of the field/option and the array being the option meta data. Two elements are added to that array:
