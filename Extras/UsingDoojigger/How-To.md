@@ -7,9 +7,9 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       15-Nov-2024  
+Last Updated:       16-Dec-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
-Requires EAC:       3.0  
+Requires EAC:       3.0.1  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
@@ -356,7 +356,11 @@ The `is_advanced_mode` filter can be used like the `isAdvancedMode()` method.
 
 __Constants__
 
-{eac}Doojigger, in its abstract class, checks for a `{pluginName}_ADVANCED_MODE` constant set in wp-config.php. If set to true, `['global']['default']` and `['settings']['default']` are set to true. Any additional settings must be handled by the derivative plugin. The easiest way to do this is by overloading the `setAdvancedMode()` method:
+{eac}Doojigger, in its abstract class, checks for a `{pluginName}_ADVANCED_MODE` constant set in wp-config.php. If set to true, `['global']['default']` and `['settings']['default']` are set to true. 
+
+__Custom Settings__
+
+Any additional settings must be handled by the derivative plugin. The easiest way to do this is by overloading the `setAdvancedMode()` method:
 
     public function setAdvancedMode( $is = true, string $what = null,string $level = null): void
     {
@@ -368,6 +372,15 @@ __Constants__
         }
         parent::setAdvancedMode($is,$what,$level);
     }
+    
+When custom settings liike this are used, rather than removing the setting when `setAdvancedMode()` returns false, the setting field is replaced with a display field indicating that the setting is not available.
+
+    +   The default display is "{level} Level Feature" (e.g. "Professional Level Feature").
+    +   If the level starts with "-" (e.g. "-professional") the field is removed, not displayed.
+    +   If the level has more than one word (e.g. "Professional License Required") the value is displayed as-is.
+    +   In these examples:
+        +   "professional", "Professional", and "-professional" are the same.
+        +   "Professional License Required" is unique.
 
 __Toggling Advanced Mode__
 
