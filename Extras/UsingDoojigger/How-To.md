@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       16-Dec-2024  
+Last Updated:       21-Dec-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       3.0.1  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -636,6 +636,9 @@ Action fired after successfully setting a cookie:
 do_action( 'wp_setcookie_success', $name, $value, $options, $consent );
 ```
 
+__Code Snippet__
+
+See the [cookie_consent.trait.php](https://github.com/EarthAsylum/docs.eacDoojigger/blob/main/doodads/cookie_consent.trait.php) in the [{eac}Doojigger Doodads](https://github.com/EarthAsylum/docs.eacDoojigger/tree/main/doodads) github folder.
 
 - - -
 - - -
