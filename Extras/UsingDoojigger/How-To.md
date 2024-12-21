@@ -638,7 +638,7 @@ do_action( 'wp_setcookie_success', $name, $value, $options, $consent );
 
 __Code Snippet__
 
-See the [cookie_consent.trait.php](https://github.com/EarthAsylum/docs.eacDoojigger/blob/main/doodads/cookie_consent.trait.php) in the [{eac}Doojigger Doodads](https://github.com/EarthAsylum/docs.eacDoojigger/tree/main/doodads) github folder.
+See the [cookie_consent.trait.php](https://github.com/EarthAsylum/docs.eacDoojigger/blob/main/Doodads/cookie_consent.trait.php) in the [{eac}Doojigger Doodads](https://github.com/EarthAsylum/docs.eacDoojigger/tree/main/Doodads) github folder.
 
 - - -
 - - -
