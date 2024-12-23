@@ -21,6 +21,9 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 
 #### Table of Contents
 
++   [Doojigger Definitions](#definitions)
+    +   Doojiggers, Doolollys, Doohickeys, and Doodads
+
 +   [About the {eac}Doojigger File System Extension](#about-the-eacdoojigger-file-system-extension)
     +   Access the WordPress file system via FTP/SSH with secure, compatible file permissions.
 
@@ -47,6 +50,25 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 
 +   [Using administrator contextual help methods](#using-administrator-contextual-help-methods)
     +   Add contextual help to your custom screens.
+
+
+#### Definitions
+
+_doojigger_ (n)
+1. Something unspecified whose name is either forgotten or not known.
+2. *A Wordpress Plugin built with {eac}Doojigger.*
+
+_doololly_ (n)
+1. Any nameless small object, typically some form of gadget.
+2. *An extension to a Doojigger plugin.*
+
+_doohickey_ (n)
+1. A thing (used in a vague way to refer to something whose name one does not know or cannot recall).
+2. *A plugin used to load a Doololly extension.*
+
+_doodad_ (n)
+1. Something, especially a small device or part, whose name is unknown or forgotten.
+2. *A helper or trait included with a Doojigger plugin.*
 
 
 #### About the {eac}Doojigger File System Extension
@@ -148,7 +170,7 @@ There are shortcuts for the first parameter:
     $this->installer->uninstall(...);
     $this->installer->delete(...);
 
-&bull; The second parameter ($installMethod) is used to pass an installer function used only if we must redirect to the file system "Connection Information" form. On return, this method will be called (and must be callable as a static method or an extension method). It is usually the method that originally invoked the installer, so if needed, it should be `__METHOD__` or `[__CLASS__,__FUNCTION__]`.
+&bull; The second parameter ($installMethod) is used to pass an installer function used only if we must redirect to the file system "Connection Information" form. On return, this method will be called (and must be callable as a static method or a 'Doololly' extension method). It is usually the method that originally invoked the installer, so if needed, it should be `__METHOD__` or `[__CLASS__,__FUNCTION__]`.
 
 The only time this is needed is if you're doing some pre or post processing around the installer.
 
@@ -256,7 +278,7 @@ The first action enqueues the install of a sub-folder (eacDoojiggerEnvironment) 
 
 #### Implementing and Using Advanced Mode
 
-{eac}Doojigger's *Advanced Mode* is a small set of tools that can be used by derivative plugins to control or limit acces to options and/or features. In it's simplest form, *Advanced Mode* is a toggle, either on or off, and options or features may be made available or not based on that toggle.
+{eac}Doojigger's *Advanced Mode* is a small set of tools that can be used by 'Doojigger' (derivative) plugins to control or limit acces to options and/or features. In it's simplest form, *Advanced Mode* is a toggle, either on or off, and options or features may be made available or not based on that toggle.
 
 How the toggle is set (or even if it is supported) as well as the ability to use multiple toggles or levels is much up to the developer.
 
@@ -646,7 +668,7 @@ See the [cookie_consent.trait.php](https://github.com/EarthAsylum/docs.eacDoojig
 
 #### Use Debugging Logger Methods
 
-{eac}Doojigger has a built-in Debugging extension that allows several options, including what types of log entries are actually logged - Information, Notices, Warnings, Errors & Exceptions, Debugging.
+{eac}Doojigger has a built-in Debugging 'Doololly' extension that allows several options, including what types of log entries are actually logged - Information, Notices, Warnings, Errors & Exceptions, Debugging.
 
 Also included are several logging methods that fall into these categories.
 
@@ -783,7 +805,7 @@ eacDoojigger()->Log()->subscribe(function($data)
 
 __Notice__
 
-+   As with all eacDoojigger methods, when working within eacDoojigger, a derivative plugin, or an extension class, use `$this->` or `$this->plugin->` to call the method. When working from outside of the eacDoojigger environment (i.e. in `functions.php`) use `eacDoojigger()->`.  
++   As with all eacDoojigger methods, when working within a 'Doojigger' plugin, or a 'Doololly' extension class, use `$this->` or `$this->plugin->` to call the method. When working from outside of the eacDoojigger environment (i.e. in `functions.php`) use `eacDoojigger()->`.  
 
 ```php
 \eacDoojigger()->logDebug($structure, current_action());
@@ -882,7 +904,7 @@ Using this method you can control what code gets loaded for backend (or frontend
 - - -
 
 
-#### Clone an {eac}Doojigger Extension
+#### Clone an {eac}Doojigger 'Doololly' Extension
 
 Let's say you want to use the session manager included with {eac}Doojigger as an extension to your own plugin (myAwesomePlugin).
 
