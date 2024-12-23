@@ -50,13 +50,13 @@ To invoke a plugin action...
     $this->do_action( 'my_action_name', $arg1, $arg2, ... );
     $this->plugin->do_action( 'my_action_name', $arg1, $arg2, ... );
 
-To invoke a method in a 'Doololly' extension, ~~use `callMethod()`~~...
+To invoke a method in a 'Doololly' extension, ~~use callMethod()~~...
 
     eacDoojigger()->callMethod( [ {extensionName}, {extensionMethodName} ], ...$arguments )
     $this->callMethod( [ {extensionName}, {extensionMethodName} ], ...$arguments )
     $this->plugin->callMethod( [ {extensionName}, {extensionMethodName} ], ...$arguments )
 
-__ \* Version 2.0.1 of {eac}Doojigger... __
+*Version 2.0.1 of {eac}Doojigger...*
 
 +   Removed some method calling restrictions in extensions so that `$this->plugin` is no longer necessary as long as the method name is unique. Extensions can now simply use `$this->{methodName}(...$arguments);` to access eacDoojigger.class.php methods.
 
