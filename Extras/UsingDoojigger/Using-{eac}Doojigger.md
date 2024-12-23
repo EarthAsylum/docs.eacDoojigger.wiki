@@ -52,11 +52,9 @@ To invoke a plugin action...
 
 To invoke a method in a 'Doololly' extension, ~~use `callMethod()`~~...
 
-~~
-    eacDoojigger()->callMethod( [ {extensionName}, {extensionMethodName} ], ...$arguments )
-    $this->callMethod( [ {extensionName}, {extensionMethodName} ], ...$arguments )
-    $this->plugin->callMethod( [ {extensionName}, {extensionMethodName} ], ...$arguments )
-~~
+    ~~eacDoojigger()->callMethod( [ {extensionName}, {extensionMethodName} ], ...$arguments )~~
+    ~~$this->callMethod( [ {extensionName}, {extensionMethodName} ], ...$arguments )~~
+    ~~$this->plugin->callMethod( [ {extensionName}, {extensionMethodName} ], ...$arguments )~~
 
 >   \* Version 2.0.1 of {eac}Doojigger...
 
