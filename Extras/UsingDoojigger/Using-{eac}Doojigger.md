@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       02-Dec-2024  
+Last Updated:       23-Dec-2024  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       3.0  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -19,7 +19,7 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 
 ### Description
 
-{eac}Doojigger provides many useful methods and hooks which can be accessed from your custom plugins or extensions, as well as from your theme functions or any code in WordPress.
+{eac}Doojigger provides many useful methods and hooks which can be accessed from your custom plugins ('Doojigger') or extensions ('Doololly'), as well as from your theme functions or any code in WordPress.
 
 #### Method Access
 
@@ -27,7 +27,7 @@ Public methods in eacDoojigger.class.php (including abstract classes) may be acc
 
     eacDoojigger()->{methodName}(...$arguments);
 
-From within your Doojigger derivative plugin, simply use `$this` and from within your Doololly extensions, you may use `$this` or `$this->plugin` *.
+From within your 'Doojigger' derivative plugin, simply use `$this` and from within your 'Doololly' extensions, you may use `$this` or `$this->plugin` *.
 
     $this->{methodName}(...$arguments);
     $this->plugin->{methodName}(...$arguments);
@@ -50,17 +50,19 @@ To invoke a plugin action...
     $this->do_action( 'my_action_name', $arg1, $arg2, ... );
     $this->plugin->do_action( 'my_action_name', $arg1, $arg2, ... );
 
-To invoke a method in a Doololly extension, use `callMethod()`...
+To invoke a method in a 'Doololly' extension, ~~use `callMethod()`~~...
 
+~~
     eacDoojigger()->callMethod( [ {extensionName}, {extensionMethodName} ], ...$arguments )
     $this->callMethod( [ {extensionName}, {extensionMethodName} ], ...$arguments )
     $this->plugin->callMethod( [ {extensionName}, {extensionMethodName} ], ...$arguments )
+~~
 
 >   \* Version 2.0.1 of {eac}Doojigger...
 
 +   Removed some method calling restrictions in extensions so that `$this->plugin` is no longer necessary as long as the method name is unique. Extensions can now simply use `$this->{methodName}(...$arguments);` to access eacDoojigger.class.php methods.
 
-+   Invoking methods in extensions may be done by accessing the extension directly (by class name) via `$this->{extension_name}->{methodName}(...$arguments);`. For example, if you have an extension class named 'myAwesomeExtension', you may invoke its public methods using:
++   Invoking methods in 'Doololly' extensions may be done by accessing the extension directly (by class name) via `$this->{extension_name}->{methodName}(...$arguments);`. For example, if you have a 'Doololly' class named 'myAwesomeExtension', you may invoke its public methods using:
 
         $this->myAwesomeExtension->{methodName}(...$arguments);
 
