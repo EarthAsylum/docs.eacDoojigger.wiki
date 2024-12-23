@@ -52,11 +52,11 @@ To invoke a plugin action...
 
 To invoke a method in a 'Doololly' extension, ~~use `callMethod()`~~...
 
-    ~~eacDoojigger()->callMethod( [ {extensionName}, {extensionMethodName} ], ...$arguments )~~
-    ~~$this->callMethod( [ {extensionName}, {extensionMethodName} ], ...$arguments )~~
-    ~~$this->plugin->callMethod( [ {extensionName}, {extensionMethodName} ], ...$arguments )~~
+    eacDoojigger()->callMethod( [ {extensionName}, {extensionMethodName} ], ...$arguments )
+    $this->callMethod( [ {extensionName}, {extensionMethodName} ], ...$arguments )
+    $this->plugin->callMethod( [ {extensionName}, {extensionMethodName} ], ...$arguments )
 
->   \* Version 2.0.1 of {eac}Doojigger...
+__ \* Version 2.0.1 of {eac}Doojigger... __
 
 +   Removed some method calling restrictions in extensions so that `$this->plugin` is no longer necessary as long as the method name is unique. Extensions can now simply use `$this->{methodName}(...$arguments);` to access eacDoojigger.class.php methods.
 
@@ -69,13 +69,13 @@ To invoke a method in a 'Doololly' extension, ~~use `callMethod()`~~...
 
 +   You may also test for and retrieve an extension object using `$this->isExtension(extension_name)`:
 
-    if ($myExtension = $this->isExtension('myAwesomeExtension')) {
-        $myExtension->{methodName}(...$arguments);
-    }
-
-    if ($myExtension = eacDoojigger()->isExtension('myAwesomeExtension')) {
-        $myExtension->{methodName}(...$arguments);
-    }
+        if ($myExtension = $this->isExtension('myAwesomeExtension')) {
+            $myExtension->{methodName}(...$arguments);
+        }
+    
+        if ($myExtension = eacDoojigger()->isExtension('myAwesomeExtension')) {
+            $myExtension->{methodName}(...$arguments);
+        }
 
 
 #### Filters and Shortcodes
