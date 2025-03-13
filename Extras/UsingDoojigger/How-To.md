@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       23-Dec-2024  
+Last Updated:       13-Mar-2025  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       3.0.1  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -1155,7 +1155,7 @@ Additionally, you can pass an element selector which will have its visibility st
 __*Screen Shot*__
 - - -
 
->   These examples where derived from the [Software taxonomy](https://swregistry.earthasylum.com/software-taxonomy/) custom taxonomy extension used by [{eac}SoftwareRegistry](https://swregistry.earthasylum.com/).
+>   These examples were derived from the [Software taxonomy](https://swregistry.earthasylum.com/software-taxonomy/) custom taxonomy extension used by [{eac}SoftwareRegistry](https://swregistry.earthasylum.com/).
 
 ![{eac}SoftwareRegistry Software Product](https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/software-taxonomy.png)
 
