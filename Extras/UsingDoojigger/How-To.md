@@ -874,7 +874,7 @@ The {eac}Doojigger `Recurring Events` extension can't do much to make this any m
 
 2. Automatically check (and reschedule) that a recurring event is actually scheduled and not inadvertently removed.
 
-3. Adds several methods to ease the creation and deletion of custom intervals, events, and tasks. Methods may be called via the extension alias... `eacDoojigger()->recurringEvent->*methodName(...)*`
+3. Adds several methods to ease the creation and deletion of custom intervals, events, and tasks. Methods may be called via the extension alias... `eacDoojigger()->recurringEvent->methodName(...)`
 
 +   A custom *interval* is a named object defining a time period (in seconds) and a short description. Custom intervals are prefixed with the plugin name: `eacDoojigger_intervalName`.
 ```php
@@ -920,9 +920,9 @@ The {eac}Doojigger `Recurring Events` extension can't do much to make this any m
 
 4.  Defines actions to trigger the above methods from outside code.
 ```php
-    $this->do_action('add_cron_interval',	'every_8_hours', 8*HOUR_IN_SECONDS, 'Every 8 Hours');
-    $this->do_action('add_cron_event',		'every_8_hours', '8pm');
-    $this->do_action('add_cron_task',		'every_8_hours', '__return_false');
+    eacDoojigger()->do_action('add_cron_interval',	'every_8_hours', 8*HOUR_IN_SECONDS, 'Every 8 Hours');
+    eacDoojigger()->do_action('add_cron_event',		'every_8_hours', '8pm');
+    eacDoojigger()->do_action('add_cron_task',		'every_8_hours', '__return_false');
 ```
 
 
