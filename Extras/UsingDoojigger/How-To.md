@@ -861,20 +861,21 @@ Wordpress includes a few intervals, or schedules (hourly, twicedaily, daily, wee
 For example, "Hourly" defines 3600 seconds as the interval between executions of an event that uses the "hourly" interval. To schedule an hourly event, you first create an event using `wp_schedule_event()`, then hook an action to that event using `add_action()`. When done properly, your action should be executed every hour.
 
 Here is a simple example, setting a 'Daily' event...
+```php
+    $scheduledTime = new \DateTime( 'tomorrow 1am', wp_timezone() );
+    wp_schedule_event( $scheduledTime->getTimestamp(), 'daily', 'my_custom_daily_event' );
+    add_action('my_custom_daily_event', 'my_custom_daily_function');
+```
 
-	$scheduledTime = new \DateTime( 'tomorrow 1am', wp_timezone() );
-	wp_schedule_event( $scheduledTime->getTimestamp(), 'daily', 'my_custom_daily_event' );
-	add_action('my_custom_daily_event', 'my_custom_daily_function');
-
-The {eac}Doojigger `Event Scheduler` a.k.a. `cron` extension can't do much to make this any more simple, but it does add some nice shortcuts and features...
+The {eac}Doojigger `Event Scheduler` (a.k.a. `cron`) extension can't do much to make this any more simple, but it does add some nice shortcuts and features...
 
 1.  Adds a "Monthly" event that calculates the interval based on the number of days in the current month. When scheduling an event using "monthly", it should run on the sane day every month.
 
 2.  The ability to set or change the start time of any WP interval from the settings page, creating and scheduling a named event (prefixed with the plugin name).
 
-<img alt="Recurring Events" width="400" src="https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/recurring-events.png" />
+<img alt="Recurring Events" width="600" src="https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/recurring-events.png" />
 
-3. Automatically check that a recurring event is actually scheduled and not inadvertently removed. Adds events when the plugin is (re)activated, and removes events when the plugin is deactivated, 
+3. Automatically check that a recurring event is actually scheduled and not inadvertently removed. Adds events when the plugin is (re)activated, and removes events when the plugin is deactivated.
 
 4. Adds several methods to ease the creation and deletion of custom intervals, events, and tasks. Methods may be called via the extension alias... `eacDoojigger()->cron->{methodName}(...)`
 
@@ -925,13 +926,13 @@ The {eac}Doojigger `Event Scheduler` a.k.a. `cron` extension can't do much to ma
 
 5.  Defines actions to trigger the above methods from outside code.
 ```php
-    eacDoojigger()->do_action('add_cron_interval',	    'every_8_hours', 8*HOUR_IN_SECONDS, 'Every 8 Hours');
-    eacDoojigger()->do_action('add_cron_event',		    'every_8_hours', '8pm');
-    eacDoojigger()->do_action('add_cron_task',		    'every_8_hours', 'my_custom_function');
+    eacDoojigger()->do_action('add_cron_interval',      'every_8_hours', 8*HOUR_IN_SECONDS, 'Every 8 Hours');
+    eacDoojigger()->do_action('add_cron_event',         'every_8_hours', '8pm');
+    eacDoojigger()->do_action('add_cron_task',          'every_8_hours', 'my_custom_function');
 
-    eacDoojigger()->do_action('delete_cron_task',		'every_8_hours', 'my_custom_function');
-    eacDoojigger()->do_action('delete_cron_event',	    'every_8_hours');
-    eacDoojigger()->do_action('delete_cron_interval',	'every_8_hours');
+    eacDoojigger()->do_action('delete_cron_task',       'every_8_hours', 'my_custom_function');
+    eacDoojigger()->do_action('delete_cron_event',      'every_8_hours');
+    eacDoojigger()->do_action('delete_cron_interval',   'every_8_hours');
 ```
 
 
