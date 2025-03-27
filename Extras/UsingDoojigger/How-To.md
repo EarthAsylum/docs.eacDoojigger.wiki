@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       25-Mar-2025  
+Last Updated:       27-Mar-2025  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       3.0.3  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -39,7 +39,7 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 +   [Use Debugging Logger Methods](#use-debugging-logger-methods)
     +   Using the {eac}Doojigger debugging log methods.
 
-+   [Recurring Events](recurring-events)
++   [Recurring Events](#recurring-events) used with WP-CRON
     +   Defining intervals, scheduling events, triggering tasks.
 
 +   [Using Conditional Traits in PHP](#using-conditional-traits-in-php)
@@ -866,63 +866,72 @@ Here is a simple example, setting a 'Daily' event...
 	wp_schedule_event( $scheduledTime->getTimestamp(), 'daily', 'my_custom_daily_event' );
 	add_action('my_custom_daily_event', 'my_custom_daily_function');
 
-The {eac}Doojigger `Recurring Events` extension can't do much to make this any more simple, but it does add some nice features...
+The {eac}Doojigger `Event Scheduler` a.k.a. `cron` extension can't do much to make this any more simple, but it does add some nice shortcuts and features...
 
-1.  The ability to set or change the start time of any WP interval from the settings page, creating and scheduling a named event (prefixed with the plugin name).
+1.  Adds a "Monthly" event that calculates the interval based on the number of days in the current month. When scheduling an event using "monthly", it should run on the sane day every month.
+
+2.  The ability to set or change the start time of any WP interval from the settings page, creating and scheduling a named event (prefixed with the plugin name).
 
 <img alt="Recurring Events" width="400" src="https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/recurring-events.png" />
 
-2. Automatically check (and reschedule) that a recurring event is actually scheduled and not inadvertently removed.
+3. Automatically check that a recurring event is actually scheduled and not inadvertently removed. Adds events when the plugin is (re)activated, and removes events when the plugin is deactivated, 
 
-3. Adds several methods to ease the creation and deletion of custom intervals, events, and tasks. Methods may be called via the extension alias... `eacDoojigger()->recurringEvent->methodName(...)`
+4. Adds several methods to ease the creation and deletion of custom intervals, events, and tasks. Methods may be called via the extension alias... `eacDoojigger()->cron->{methodName}(...)`
 
-+   A custom *interval* is a named object defining a time period (in seconds) and a short description. Custom intervals are prefixed with the plugin name: `eacDoojigger_intervalName`.
++   A custom *interval* is a named object defining a time period (in seconds) and a short description. Custom intervals are prefixed with the plugin name: `eacDoojigger_{intervalName}`.
 ```php
-    public function isInterval(string $name, int $interval = 0, string $display = ''): bool
-    public function getInterval(string $name, int $interval = 0, string $display = ''): array|bool
-    public function setInterval(string $name, int $interval, string $display): array
-    public function unsetInterval(string $name): array
+    public function isInterval(string $name, int $interval = 0, string $display = ''): bool {...}
+    public function getInterval(string $name, int $interval = 0, string $display = ''): array|bool {...}
+    public function setInterval(string $name, int $interval, string $display): array {...}
+    // unsetInterval() also removes any events that use this interval
+    public function unsetInterval(string $name): array {...}
 ```
     
-+   A custom *event* is a scheduled event executed by the WP-CRON system at specific times/intervals. If no *interval* name is given, the interval name is assumed to be the same as the event name. Custom events are prefixed with the plugin name and suffixed with '\_event': `eacDoojigger_eventName_event`.
++   A custom *event* is a scheduled event executed by the WP-CRON system at specific times/intervals. If no *interval* name is given, the interval name is assumed to be the same as the event name. Custom events are prefixed with the plugin name and suffixed with '\_event': `eacDoojigger_{eventName}_event`.
 ```php
-    public function isEvent(string $name): bool
-    public function getEvent(string $name): object|bool
-    public function setEvent(string $name, \DateTime|int|string $scheduledTime = null, string $interval = null, array $args = []): int|bool
-    public function unsetEvent(string $name): int|bool
+    public function isEvent(string $name): bool {...}
+    public function getEvent(string $name): object|bool {...}
+    public function setEvent(string $name, \DateTime|int|string $scheduledTime = null, string $interval = null, array $args = []): int|bool {...}
+    public function unsetEvent(string $name): int|bool {...}
 ```
 
-+   A custom *task* is a callback method assigned to run from a scheduled event (equivalent to a WordPress *action*). Custom task event names are prefixed with the plugin name and suffixed with '\_event': `eacDoojigger\_eventName\_event`.
++   A custom *task* is a callback method assigned to run from a scheduled event (equivalent to a WordPress *action*). Custom task event names are prefixed with the plugin name and suffixed with '\_event': `eacDoojigger_{eventName}_event`.
 ```php
-    public function isTask(string $eventName, callable $callback = false): bool
-    public function setTask(string $eventName, callable $callback, int $priority = 10, int $accepted_args = 1): bool
-    public function unsetTask(string $eventName,  callable $callback, int $priority = 10): bool
+    public function isTask(string $eventName, callable $callback = false): bool {...}
+    public function setTask(string $eventName, callable $callback, int $priority = 10, int $accepted_args = 1): bool {...}
+    public function unsetTask(string $eventName,  callable $callback, int $priority = 10): bool {...}
+    // schedule the event (if not already) and hook a task to the event.
+    public function addEventTask(string $eventName, callable $callback, int $priority = 10, int $accepted_args = 1): bool {...}
 ```
 
 +   Examples
 ```php
     // Define our custom interval '{pluginname}_every_8_hours'.
-    if (! eacDoojigger()->recurringEvent->isInterval('every_8_hours')) {
-        eacDoojigger()->recurringEvent->setInterval('every_8_hours', 8*HOUR_IN_SECONDS, 'Every 8 Hours');
+    if (! eacDoojigger()->cron->isInterval('every_8_hours')) {
+        eacDoojigger()->cron->setInterval('every_8_hours', 8*HOUR_IN_SECONDS, 'Every 8 Hours');
     }
     
     // run '{pluginname}_every_8_hours_event' based on the 'every_8_hours' interval 
     // starting at 8pm this evening. if it is passed 8pm, calculate the next interval time.
-    if (! eacDoojigger()->recurringEvent->isEvent('every_8_hours')) {
-        eacDoojigger()->recurringEvent->setEvent('every_8_hours', '8pm');
+    if (! eacDoojigger()->cron->isEvent('every_8_hours')) {
+        eacDoojigger()->cron->setEvent('every_8_hours', '8pm');
     }
     
-    // attach an action/task to the 'every_8_hours' event.
-    if (! eacDoojigger()->recurringEvent->isTask('every_8_hours')) {
-        eacDoojigger()->recurringEvent->setTask('every_8_hours', __return_false);
+    // attach an action/task to the '{pluginname}_every_8_hours_event' event.
+    if (! eacDoojigger()->cron->isTask('every_8_hours')) {
+        eacDoojigger()->cron->setTask('every_8_hours', 'my_custom_function');
     }
 ```
 
-4.  Defines actions to trigger the above methods from outside code.
+5.  Defines actions to trigger the above methods from outside code.
 ```php
-    eacDoojigger()->do_action('add_cron_interval',	'every_8_hours', 8*HOUR_IN_SECONDS, 'Every 8 Hours');
-    eacDoojigger()->do_action('add_cron_event',		'every_8_hours', '8pm');
-    eacDoojigger()->do_action('add_cron_task',		'every_8_hours', '__return_false');
+    eacDoojigger()->do_action('add_cron_interval',	    'every_8_hours', 8*HOUR_IN_SECONDS, 'Every 8 Hours');
+    eacDoojigger()->do_action('add_cron_event',		    'every_8_hours', '8pm');
+    eacDoojigger()->do_action('add_cron_task',		    'every_8_hours', 'my_custom_function');
+
+    eacDoojigger()->do_action('delete_cron_task',		'every_8_hours', 'my_custom_function');
+    eacDoojigger()->do_action('delete_cron_event',	    'every_8_hours');
+    eacDoojigger()->do_action('delete_cron_interval',	'every_8_hours');
 ```
 
 
