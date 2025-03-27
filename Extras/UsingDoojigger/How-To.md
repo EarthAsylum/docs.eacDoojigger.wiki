@@ -39,7 +39,7 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 +   [Use Debugging Logger Methods](#use-debugging-logger-methods)
     +   Using the {eac}Doojigger debugging log methods.
 
-+   [Recurring Events](#recurring-events) used with WP-CRON
++   [Manage Recurring Events](#recurring-events) used with WP-CRON
     +   Defining intervals, scheduling events, triggering tasks.
 
 +   [Using Conditional Traits in PHP](#using-conditional-traits-in-php)
