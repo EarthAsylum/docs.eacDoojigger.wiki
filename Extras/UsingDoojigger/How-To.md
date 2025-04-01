@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       27-Mar-2025  
+Last Updated:       30-Mar-2025  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       3.0.3  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -933,6 +933,18 @@ The {eac}Doojigger `Event Scheduler` (a.k.a. `cron`) extension can't do much to 
     eacDoojigger()->do_action('delete_cron_task',       'every_8_hours', 'my_custom_function');
     eacDoojigger()->do_action('delete_cron_event',      'every_8_hours');
     eacDoojigger()->do_action('delete_cron_interval',   'every_8_hours');
+
+    eacDoojigger()->do_action('add_event_task',         'daily', 'my_daily_function');
+```
+
+6.  Adds a filter to limit the available/useable schedules.
+```php
+	eacDoojigger()->add_filter('allowed_schedules', function($schedules)
+		{
+			unset($schedules['twicedaily'],$schedules['weekly'],$schedules['monthly']);
+			return $schedules;
+		}
+	);
 ```
 
 
