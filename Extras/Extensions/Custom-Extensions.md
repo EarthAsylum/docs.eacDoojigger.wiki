@@ -7,9 +7,9 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       03-Dec-2024  
+Last Updated:       19-Apr-2025  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
-Requires EAC:       3.0  
+Requires EAC:       3.1  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
@@ -73,21 +73,21 @@ Then declare your extension class by extending `\EarthAsylumConsulting\abstract_
         {
             parent::__construct($plugin, self::ALLOW_ALL);
 
-            if ($this->is_admin())
+            add_action('admin_init', function()
             {
                 $this->registerExtension( $this->className );
                 // Register plugin options when needed
                 $this->add_action( "options_settings_page", array($this, 'admin_options_settings') );
-            }
+            });
         }
-    	public function admin_options_settings()
-	    {
-            $this->registerExtension( $this->className,
+        public function admin_options_settings()
+        {
+            $this->registerExtensionOptions( $this->className,
                 [
                     ...option meta data...
                 ]
             );
-	    }
+        }
         public function initialize()
         {
         }
@@ -135,13 +135,15 @@ The extension must register itself in the constructor with:
 
     $this->registerExtension( [$this->className, {admin_tab_name}], [option meta data] );
 
-+   Registers '{classname}\_extension\_enabled' option for this extension.
++   Registers `{classname}_extension_enabled` option for this extension.
 +   Registers extension options with 'Enabled' checkbox option.
 +   Adds options to the {admin_tab_name} tab on the settings page.
 
-If the 1st argument is a string (not an array and not another extension name), the options will be added to the 'General' tab:
+If the 1st argument is a string or 'true' (not an array and not another extension name), the options will be added to the 'General' tab:
 
     $this->registerExtension( $this->className, [option meta data] );
+    /* or true is equivalent to $this->className */
+    $this->registerExtension( true, [option meta data] );
 
 Equivalent to:
 
@@ -166,8 +168,8 @@ if the extension has options/settings to register BUT wants no 'Enabled' option:
 
 Since version 3.0, both the tab name and the 'Enabled' option may be coded as a constants:
 
-	const TAB_NAME		= 'General';
-	const ENABLE_OPTION	= false;
+    const TAB_NAME      = 'General';
+    const ENABLE_OPTION = false;
 
 It is rare that extension options are needed anywhere but within the plugin's administrator settings page. It is both optimal and good practice to register your settings within a test for the page using `$this->plugin->isSettingsPage()`...
 
@@ -176,15 +178,14 @@ It is rare that extension options are needed anywhere but within the plugin's ad
         $this->registerExtension( [$this->className, {admin_tab_name}], [option meta data] );
     }
 
-Or, *preferably*, use the just-in-time `options_settings_page` *action* that is fired right before rendering the settings html page.
+**Preferably**, use the just-in-time `options_settings_page` *action* that is fired right before rendering the settings html page.
 
     public function __construct(array $header)
     {
-        if ($this->is_admin())
-        {
-            $this->registerExtension( [$this->className, {admin_tab_name}] );
-            $this->add_action( "options_settings_page", array($this, 'admin_options_settings') );
-        }
+        // register the extension
+        $this->registerExtension( [$this->className, {admin_tab_name}] );
+        // add extension options when needed
+        $this->add_action( "options_settings_page", array($this, 'admin_options_settings') );
     }
 
     public function admin_options_settings()
@@ -197,14 +198,14 @@ Or, *preferably*, use the just-in-time `options_settings_page` *action* that is 
 
 The {option_flags} passed to the parent constructor may included any of the abstract_extension constants shown here.
 
-	const ALLOW_ADMIN		= 0b00000001;		// enabled on admin pages (default is disabled)
-	const ONLY_ADMIN		= 0b00000010;		// enabled only on admin pages, not front-end
-	const ALLOW_NETWORK		= 0b00000100;		// enabled for network admin in multisite (uses network options)
-	const ALLOW_CRON		= 0b00001000;		// enabled for cron requests
-	const ALLOW_CLI			= 0b00010000;		// enabled for wp-cli requests
-	const ALLOW_ALL			= self::ALLOW_ADMIN|self::ALLOW_NETWORK|self::ALLOW_CRON|self::ALLOW_CLI;
-	const ALLOW_NON_PHP		= 0b00100000;		// enabled when loaded for a url not ending in .php
-	const DEFAULT_DISABLED	= 0b01000000;		// force {classname}_enabled' option to default to not enabled
+    const ALLOW_ADMIN       = 0b00000001;       // enabled on admin pages (default is disabled)
+    const ONLY_ADMIN        = 0b00000010;       // enabled only on admin pages, not front-end
+    const ALLOW_NETWORK     = 0b00000100;       // enabled for network admin in multisite (uses network options)
+    const ALLOW_CRON        = 0b00001000;       // enabled for cron requests
+    const ALLOW_CLI         = 0b00010000;       // enabled for wp-cli requests
+    const ALLOW_ALL         = self::ALLOW_ADMIN|self::ALLOW_NETWORK|self::ALLOW_CRON|self::ALLOW_CLI;
+    const ALLOW_NON_PHP     = 0b00100000;       // enabled when loaded for a url not ending in .php
+    const DEFAULT_DISABLED  = 0b01000000;       // force {classname}_enabled' option to default to not enabled
 
 Multiple options are logically OR'd together:
 
@@ -417,7 +418,7 @@ A simple plugin can be created to add extensions to an existing plugin (eacDooji
         {
             add_filter( 'eacDoojigger_load_extensions', function($extensionDirectories)
                 {
-                    $extensionDirectories[ plugin_basename( __FILE__ ) ] = [ plugin_dir_path( __FILE__ ).'/Extensions' ];
+                    $extensionDirectories[ plugin_basename( __FILE__ ) ] = [ plugin_dir_path( __FILE__ ) ];
                     return $extensionDirectories;
                 }
             );

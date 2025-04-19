@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       19-Dec-2024  
+Last Updated:       17-Apr-2025  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       3.0  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -74,16 +74,20 @@ If, after registering, the extension needs to add additional options, it can do 
 
 This can be done in the `__construct()`, the `initialize()`, or the `addActionsAndFilters()` method.
 
+
+**Version 6.7+ of WordPress**
+
+WordPress version 6.7 introduced an integrity check on language translations that emitted a notice if a translation is attempted too early in the load process (`Function _load_textdomain_just_in_time was called incorrectly`). The above `register` methods attempt to translate some of the parameters passed and would thus trigger the WordPress translation notice.
+
+To avoid this, the extension abstract (part of eacDoojigger) automatically delays registration until `admin_init`.
+
 __Optimizing Option Registration__
 
 It is rare that plugin or extension options are needed anywhere but within the plugin's administrator settings page. The preferred method to register your settings is to use the just-in-time `options_settings_page` *action* that is fired right before rendering the settings html page.
 
     public function __construct(array $header)
     {
-        if ($this->is_admin())
-        {
-            $this->add_action( "options_settings_page", array($this, 'admin_settings_page') );
-        }
+        $this->add_action( "options_settings_page", array($this, 'admin_settings_page') );
     }
 
     public function admin_settings_page()
@@ -95,11 +99,8 @@ Extensions may still register in their constructor, then add options later...
 
     public function __construct(array $header)
     {
-        if ($this->is_admin())
-        {
-            $this->registerExtension( ['my_extension', 'my_tab_name'] );
-            $this->add_action( "options_settings_page", array($this, 'admin_settings_page') );
-        }
+        $this->registerExtension( ['my_extension', 'my_tab_name'] );
+        $this->add_action( "options_settings_page", array($this, 'admin_settings_page') );
     }
 
     public function admin_settings_page()
@@ -446,10 +447,7 @@ These methods use a short-lived transient so that messages may survive a page re
 
     public function __construct(array $header)
     {
-        if ($this->is_admin())
-        {
-            $this->add_action( "options_settings_page", array($this, 'admin_settings_page') );
-        }
+        $this->add_action( "options_settings_page", array($this, 'admin_settings_page') );
     }
 
     public function admin_settings_page()
@@ -471,34 +469,19 @@ These methods use a short-lived transient so that messages may survive a page re
 
 **Extensions must register with:**
 
-    $this->registerExtension( [ $this->className  , 'my_tab_name' ],
-        [
-            'my_option_name'   => array(
-                            'type'          =>  'type: {input type}',
-                            'label'         =>  'label: {field label}',
-                            'title'         =>  'title: information text/html to be displayed',
-                            'options'       =>  array({option,...}),
-                            'default'       =>  'default: {default option or value}',
-                            'info'          =>  'info: Information/instructions',
-                            'attributes'    =>  html attributes array ['name="value", name="value"']
-                    ),
-        ]
-    );
+    $this->registerExtension( [ $this->className  , 'my_tab_name' ] );
 
 **Extensions should use the `options_settings_page` action**
 
     public function __construct(array $header)
     {
-        if ($this->is_admin())
-        {
-            $this->registerExtension( [ $this->className  , 'my_tab_name' ] );
-            $this->add_action( "options_settings_page", array($this, 'admin_settings_page') );
-        }
+        $this->registerExtension( [ $this->className  , 'my_tab_name' ] );
+        $this->add_action( "options_settings_page", array($this, 'admin_settings_page') );
     }
 
     public function admin_settings_page()
     {
-        $this->registerExtension( [ $this->className  , 'my_tab_name' ],
+        $this->registerExtensionOptions( [ $this->className  , 'my_tab_name' ],
             [
                 'my_option_name'   => array(
                                 'type'          =>  'type: {input type}',
@@ -529,7 +512,7 @@ These methods use a short-lived transient so that messages may survive a page re
 
 **Example (myAwesomeExtension):**
 
-    $this->registerExtension( [ $this->className, 'Awesome Examples' ],
+    $this->registerExtensionOptions( [ $this->className, 'Awesome Examples' ],
         [
             'my_option_name'    => array(
                                     'type'          =>  'type: {input type}',

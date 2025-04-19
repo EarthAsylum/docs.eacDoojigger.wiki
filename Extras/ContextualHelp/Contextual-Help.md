@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       05-Jun-2024  
+Last Updated:       19-Apr-2025  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       2.5  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -39,14 +39,14 @@ Second, in your class _constructor method, add the action to call your rendering
     {
         parent::__construct($header);
 
-        if ($this->is_admin())
+    	add_action('admin_init', function()
         {
             // Register plugin options
             $this->add_action( "options_settings_page",         array($this, 'admin_options_settings') );
 
             // Add contextual help
             $this->add_action( 'options_settings_help',         array($this, 'admin_options_help') );
-        }
+        });
     }
 
 >   In your plugin extensions, you use the same `options_settings_help` action but omit the plugin help trait (only the plugin should enable the help system).
