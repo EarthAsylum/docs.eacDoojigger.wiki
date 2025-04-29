@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       19-Apr-2025  
+Last Updated:       29-Apr-2025  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       3.1  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -168,24 +168,29 @@ if the extension has options/settings to register BUT wants no 'Enabled' option:
 
 Since version 3.0, both the tab name and the 'Enabled' option may be coded as a constants:
 
+	/**
+	 * @var string to set default tab name
+	 */
     const TAB_NAME      = 'General';
+	/**
+	 * @var string|array|bool to set (or disable) default group display/switch
+	 * 		false 		disable the 'Enabled'' option for this group
+	 * 		string 		the label for the 'Enabled' option
+	 * 		array 		override options for the 'Enabled' option (label,help,title,info, etc.)
+	 */
     const ENABLE_OPTION = false;
 
-It is rare that extension options are needed anywhere but within the plugin's administrator settings page. It is both optimal and good practice to register your settings within a test for the page using `$this->plugin->isSettingsPage()`...
-
-    if ($this->plugin->isSettingsPage())
-    {
-        $this->registerExtension( [$this->className, {admin_tab_name}], [option meta data] );
-    }
-
-**Preferably**, use the just-in-time `options_settings_page` *action* that is fired right before rendering the settings html page.
+It is rare that extension options are needed anywhere but within the plugin's administrator settings page. It is optimal, **preferable**, and just good practice to use the just-in-time `options_settings_page` *action*, within the `admin_init` *action*, that is fired right before rendering the settings html page.
 
     public function __construct(array $header)
     {
-        // register the extension
-        $this->registerExtension( [$this->className, {admin_tab_name}] );
-        // add extension options when needed
-        $this->add_action( "options_settings_page", array($this, 'admin_options_settings') );
+        add_action('admin_init', function()
+        {
+            // register the extension
+            $this->registerExtension( [$this->className, {admin_tab_name}] );
+            // add extension options when needed
+            $this->add_action( "options_settings_page", array($this, 'admin_options_settings') );
+        });
     }
 
     public function admin_options_settings()
