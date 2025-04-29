@@ -7,9 +7,9 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       17-Apr-2025  
+Last Updated:       29-Apr-2025  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
-Requires EAC:       3.0  
+Requires EAC:       3.1  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
@@ -77,17 +77,21 @@ This can be done in the `__construct()`, the `initialize()`, or the `addActionsA
 
 **Version 6.7+ of WordPress**
 
-WordPress version 6.7 introduced an integrity check on language translations that emitted a notice if a translation is attempted too early in the load process (`Function _load_textdomain_just_in_time was called incorrectly`). The above `register` methods attempt to translate some of the parameters passed and would thus trigger the WordPress translation notice.
-
-To avoid this, the extension abstract (part of eacDoojigger) automatically delays registration until `admin_init`.
+WordPress version 6.7 introduced an integrity check on language translations that emitted a notice if a translation is attempted too early in the load process (`Function_load_textdomain_just_in_time was called incorrectly`). The above `register` methods attempt to translate some of the parameters passed and would thus trigger the WordPress translation notice.
 
 __Optimizing Option Registration__
 
-It is rare that plugin or extension options are needed anywhere but within the plugin's administrator settings page. The preferred method to register your settings is to use the just-in-time `options_settings_page` *action* that is fired right before rendering the settings html page.
+It is rare that plugin or extension options are needed anywhere but within the plugin's administrator settings page. The preferred method to register your settings is to use the just-in-time `options_settings_page` *action*, within the `admin_init` *action*, that is fired right before rendering the settings html page.
 
     public function __construct(array $header)
     {
-        $this->add_action( "options_settings_page", array($this, 'admin_settings_page') );
+        add_action('admin_init', function()
+        {
+            // register the extension
+            $this->registerExtension( [$this->className, {admin_tab_name}] );
+            // add extension options when needed
+            $this->add_action( "options_settings_page", array($this, 'admin_options_settings') );
+        });
     }
 
     public function admin_settings_page()
