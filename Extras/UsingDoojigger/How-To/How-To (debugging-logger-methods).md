@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       08-May-2025  
+Last Updated:       09-May-2025  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       3.1.2  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  

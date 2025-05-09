@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       08-May-2025  
+Last Updated:       09-May-2025  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       3.1.2  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -18,7 +18,9 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 >   Add input fields and contextual help to your custom screens (custom post types or taxonomies).
 
 
-### Using administrator option field methods
+### Administrator Option Fields and Contextual Help
+
+#### Option Field Methods
 
 Creating custom post types or taxonomies?
 
@@ -235,7 +237,7 @@ __*Screen Shot*__
 
 - - -
 
-### Using administrator contextual help methods
+#### Contextual Help Methods
 
 Taking the examples above and adding contextual help when adding fields is very simple.
 

@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       08-May-2025  
+Last Updated:       09-May-2025  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       3.1.2  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -18,7 +18,7 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 >   Use an {eac}Doojigger extension in your derivative plugin (myAwesomPlugin).
 
 
-### Clone an eacDoojigger 'Doololly' Extension
+### Clone an eacDoojigger Doololly Extension
 
 Let's say you want to use the session manager included with {eac}Doojigger as an extension to your own plugin (myAwesomePlugin).
 

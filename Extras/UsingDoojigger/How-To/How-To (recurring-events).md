@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       08-May-2025  
+Last Updated:       09-May-2025  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Requires EAC:       3.1.2  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
@@ -18,7 +18,7 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 >   Defining intervals, scheduling events, triggering tasks.
 
 
-### Recurring Events
+### Managing Recurring Events
 
 Wordpress includes a few intervals, or schedules (hourly, twicedaily, daily, weekly), used to add timed, recurring events that get executed via the [WordPress CRON](https://developer.wordpress.org/plugins/cron/) system. These intervals, by themselves, don't do anything other than define an amount of time between the executions of a scheduled event. 
 
