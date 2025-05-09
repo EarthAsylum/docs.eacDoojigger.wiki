@@ -7,9 +7,9 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       30-Mar-2025  
+Last Updated:       08-May-2025  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
-Requires EAC:       3.0.3  
+Requires EAC:       3.1.2  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
@@ -24,7 +24,7 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 +   [Doojigger Definitions](#definitions)
     +   Doojiggers, Doolollys, Doohickeys, and Doodads
 
-+   [About the {eac}Doojigger File System Extension](#about-the-eacdoojigger-file-system-extension)
++   [About the {eac}Doojigger File System Extension](How-To/file-system-extension)
     +   Access the WordPress file system via FTP/SSH with secure, compatible file permissions.
 
 +   [Using the {eac}Doojigger Installer](#using-the-eacdoojigger-installer)
@@ -72,77 +72,6 @@ _doohickey_ (n)
 _doodad_ (n)
 1. Something, especially a small device or part, whose name is unknown or forgotten.
 2. *A helper or trait included with a Doojigger plugin.*
-
-
-#### About the {eac}Doojigger File System Extension
-
-To properly install extensions and create folders & files, {eac}Doojigger uses the WordPress file access sub-system - [WP_Filesystem](https://developer.wordpress.org/reference/functions/wp_filesystem/). This system provides access to the web server files using FTP (file transfer protocol), FTPS (FTP over ssl), or SSH (secure shell or SFTP).
-
-These protocols create files and folders using your ftp user name rather than the default web server user name (e.g. "www"", "www-data", "nobody", "apache") which should maintain proper and secure file permissions.
-
-WordPress uses the WP_Filesystem when installing updates, plugins, and themes. You have probably seen the "Connection Information" form when applying updates. Unlike WordPress, {eac}Doojigger retains your connection information, in a secure, encrypted state, to be used when needed. Your secure credentials will be used by WordPress so you never see the "Connection Information" form again.
-
-{eac}Doojigger provides two methods for accessing the WP_Filesystem:
-
-The first (load_wp_filesystem), will initiate the "Connection Information" form (if $useform is not false) when required and either return the file system object or false.
-
-    public function load_wp_filesystem($useForm = false, string $notice = '', array $args = [])
-
-+   $useForm (false) when truthy, prompt for credentials if needed
-+   $notice ('') display an 'admin notice' message before the form
-+   $args ([]) [request_filesystem_credential](https://developer.wordpress.org/reference/functions/request_filesystem_credentials/) arguments (override defaults)
-
-The second (link_wp_filesystem), provides a standard WordPress administrator notice, if the "Connection Information" form is required, with a link to access that form. This is less intrusive then load_wp_filesystem() and always returns false unless and until the user clicks the link.
-
-    public function link_wp_filesystem($useForm = true, string $notice = '', array $args = [])
-
-+   $useForm (true) when truthy, display notice with link
-+   $notice ('') display an 'admin notice' message before the form
-+   $args ([]) [request_filesystem_credential](https://developer.wordpress.org/reference/functions/request_filesystem_credentials/) arguments (override defaults)
-
-
-Examples:
-
-Redirects to the "Connection  Information" form so the user can enter their FTP credentials. If credentials are already available, returns the WP_Filesystem object in $fs.
-
-    $fs = $this->fs->load_wp_filesystem(true,
-        '{...something...} requires WordPress file system access.'
-    );
-
-Displays an admin notice at the top of an administrator page providing a link to the  "Connection  Information" form. If credentials are already available, returns the WP_Filesystem object in $fs.
-
-    $fs = $this->fs->link_wp_filesystem(true,
-        '{...something...} requires WordPress file system access.'
-    );
-
-Returns either false (we don't have FTP credentials), or the WP_Filesystem object.
-
-    $fs = $this->fs->load_wp_filesystem();
-
-In all cases, $fs will either be false or the WP_Filesystem object...
-
-    if ($fs) {
-        // we can now use WP_Filesystem methods
-        $fs->copy('thisfile','thatfile');
-    }
-
-In addition to the above methods, there are 2 corresponding filters that work essentially the same way...
-
-load_wp_filesystem()
-
-    global $wp_filesystem;
-    $fs = $this->apply_filters('load_filesystem'($wp_filesystem, true,
-        '{...something...} requires WordPress file system access.'
-    );
-
-link_wp_filesystem()
-
-    global $wp_filesystem;
-    $fs = $this->apply_filters('link_filesystem'($wp_filesystem, true,
-        '{...something...} requires WordPress file system access.'
-    );
-
-Note that once FTP credentials are entered via the "Connection  Information" form, {eac}Doojigger saves them (encrypted) so the form is never needed again. FTP credentials can also be added to wp-config.php so that the "Connection  Information" form is not required.
 
 
 - - -
@@ -888,7 +817,7 @@ The {eac}Doojigger `Event Scheduler` (a.k.a. `cron`) extension can't do much to 
     public function unsetInterval(string $name): array {...}
 ```
     
-+   A custom *event* is a scheduled event executed by the WP-CRON system at specific times/intervals. If no *interval* name is given, the interval name is assumed to be the same as the event name. Custom events are prefixed with the plugin name and suffixed with '\_event': `eacDoojigger_{eventName}_event`.
++   A custom *event* is a scheduled event executed by the WP-Cron system at specific times/intervals. If no *interval* name is given, the interval name is assumed to be the same as the event name. Custom events are prefixed with the plugin name and suffixed with '\_event': `eacDoojigger_{eventName}_event`.
 ```php
     public function isEvent(string $name): bool {...}
     public function getEvent(string $name): object|bool {...}
@@ -924,7 +853,12 @@ The {eac}Doojigger `Event Scheduler` (a.k.a. `cron`) extension can't do much to 
     }
 ```
 
-5.  Defines actions to trigger the above methods from outside code.
+5.  Adds a method to run (do) a single, non-recurring task either immediately or at a specified time. This method uses WP-Cron but spawns the request immediately, limiting WP-Cron to the single task.
+```php
+	public function doTask(string $hook, array $args=[], \DateTime|int|string $scheduledTime = 'now'): bool
+```
+
+6.  Defines actions to trigger the above methods from outside code.
 ```php
     eacDoojigger()->do_action('add_cron_interval',      'every_8_hours', 8*HOUR_IN_SECONDS, 'Every 8 Hours');
     eacDoojigger()->do_action('add_cron_event',         'every_8_hours', '8pm');
@@ -935,9 +869,11 @@ The {eac}Doojigger `Event Scheduler` (a.k.a. `cron`) extension can't do much to 
     eacDoojigger()->do_action('delete_cron_interval',   'every_8_hours');
 
     eacDoojigger()->do_action('add_event_task',         'daily', 'my_daily_function');
+
+    eacDoojigger()->do_action('do_cron_task',           'my_custom_action',[...]);
 ```
 
-6.  Adds a filter to limit the available/useable schedules.
+7.  Adds a filter to limit the available/useable schedules.
 ```php
 	eacDoojigger()->add_filter('allowed_schedules', function($schedules)
 		{
