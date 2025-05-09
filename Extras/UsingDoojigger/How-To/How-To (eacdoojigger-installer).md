@@ -18,7 +18,7 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 >   Install a Must-Use plugin file, theme file, or other file using the WP_Filesystem API.
 
 
-### Using the {eac}Doojigger Installer
+### Using the eacDoojigger Installer
 
 The installer extension is primarily intended to install a PHP script into the WordPress "must use plugins" folder (WPMU_PLUGIN_DIR), however, it may be used to install files in any folder within the WordPress directory structure.
 

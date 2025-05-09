@@ -15,7 +15,7 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 
 </details>
 
->   {eac}Doojigger supports the _WP Consent API_ plugin with a `set_cookie()` method.
+>   {eac}Doojigger supports the WP Consent API plugin with a `set_cookie()` method.
 
 
 ### WP Consent API and Cookies
