@@ -88,6 +88,4 @@ link_wp_filesystem()
 
 Note that once FTP credentials are entered via the "Connection  Information" form, {eac}Doojigger saves them (encrypted) so the form is never needed again. FTP credentials can also be added to wp-config.php so that the "Connection  Information" form is not required.
 
-
-- - -
 - - -
