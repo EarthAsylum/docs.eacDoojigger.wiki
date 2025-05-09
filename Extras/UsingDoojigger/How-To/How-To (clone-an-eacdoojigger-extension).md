@@ -18,7 +18,7 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 >   Use an {eac}Doojigger extension in your derivative plugin (myAwesomPlugin).
 
 
-#### Clone an {eac}Doojigger 'Doololly' Extension
+### Clone an {eac}Doojigger 'Doololly' Extension
 
 Let's say you want to use the session manager included with {eac}Doojigger as an extension to your own plugin (myAwesomePlugin).
 

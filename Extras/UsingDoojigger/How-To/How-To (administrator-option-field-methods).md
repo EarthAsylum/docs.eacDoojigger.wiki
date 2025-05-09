@@ -18,7 +18,7 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 >   Add input fields and contextual help to your custom screens (custom post types or taxonomies).
 
 
-#### Using administrator option field methods
+### Using administrator option field methods
 
 Creating custom post types or taxonomies?
 
@@ -235,7 +235,7 @@ __*Screen Shot*__
 
 - - -
 
-#### Using administrator contextual help methods
+### Using administrator contextual help methods
 
 Taking the examples above and adding contextual help when adding fields is very simple.
 

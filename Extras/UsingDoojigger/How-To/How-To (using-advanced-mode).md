@@ -18,7 +18,7 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 >   Using {eac}Doojigger's "Advanced Mode" to control options and features.
 
 
-#### Implementing and Using Advanced Mode
+### Implementing and Using Advanced Mode
 
 {eac}Doojigger's *Advanced Mode* is a small set of tools that can be used by 'Doojigger' (derivative) plugins to control or limit acces to options and/or features. In it's simplest form, *Advanced Mode* is a toggle, either on or off, and options or features may be made available or not based on that toggle.
 

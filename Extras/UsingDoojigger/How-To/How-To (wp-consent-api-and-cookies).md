@@ -18,169 +18,220 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 >   {eac}Doojigger supports the _WP Consent API_ plugin with a `set_cookie()` method.
 
 
-#### Implementing and Using Advanced Mode
+### WP Consent API and Cookies
 
-{eac}Doojigger's *Advanced Mode* is a small set of tools that can be used by 'Doojigger' (derivative) plugins to control or limit acces to options and/or features. In it's simplest form, *Advanced Mode* is a toggle, either on or off, and options or features may be made available or not based on that toggle.
+{eac}Doojigger supports the [WP Consent API](https://wordpress.org/plugins/wp-consent-api/) plugin with an enhanced `set_cookie()` method. Developers may safely use the `set_cookie()` method regardless of the presence of the API plugin.
 
-How the toggle is set (or even if it is supported) as well as the ability to use multiple toggles or levels is much up to the developer.
+```php
+public function set_cookie(string $name, string $value, $expires=0, array $options=[], $consent=[]): bool
+```
 
-{eac}Doojigger provides an array for a "global" setting and a "settings" setting, the latter pertaining to administrator options seen on the plugin's options page. 
+__Method Parameters__
 
-    public $advanced_mode   = array(
-        'global'        => array(
-            'default'   => false,
-        ),
-        'settings'      => array(
-            'default'   => false,
-        ),
-    );
++   $name - the cookie name
++   $value - the cookie value
++   $expires - when the cookie should expire.
+    +   as a string (preferred) :
+        +   `'90 days'` - expires in 90 days.
+        +   `'3 months'` - expires in 3 months.
+        +   `'1 year'` - expires in 1 year.
+        +   `'session'` - expires at the end of the browser session.
+        +   `'delete'` or `'expired'` - removes the cookie.
+    +   as a time offset :
+        +   `90 * (24 * 60 * 60)` - expires in 90 days.
+    +   as a timestamp :
+        +   `time() + (MONTH_IN_SECONDS * 3)` - expires in 90 days.
++   $options - the PHP cookie options as an array.
+    +   `'path'         => COOKIEPATH,`
+    +   `'domain'       => COOKIE_DOMAIN,`
+    +   `'secure'       => is_ssl(),`
+    +   `'httponly'     => true,`
+    +   `'samesite'     => 'lax',`
++   $consent - defines the consent options and use of the cookie.
+    +   as an array :
+        +   `'plugin_or_service'        => $this->pluginName,`
+        +   `'category'                 => '',`
+        +   `'function'                 => '',      // describe cookie functionality`
+        +   `'collectedPersonalData'    => '',      // describe personal data collected`
+        +   `'memberCookie'             => false,`
+        +   `'administratorCookie'      => false,`
+        +   `'type'                     => 'HTTP',`
+        +   `'domain'                   => ''`
+    +   as a string :
+        +   the consent category.
+    +   as a boolean :
+        +   false, don't use WP Consent API.
+        +   true, retrieve the consent array when previously registered with `set_cookie_consent()`.
 
-Derivative plugins may extend this array as needed to provide *Advanced Mode* settings for any number of features or simply use the array as-is.
+__Categories__
 
-Since version 3 of {eac}Doojigger, the user roles are included in the `global` and `settings` arrays. For example, when an administrator is logged in, `$advanced_mode['global']['administrator']` will be true;
+The WP Consent API defines the following cookie categories:
 
-The `settings` array is used when an administrator option field includes the `advanced` meta attribute:
++   `Functional`: Cookies used solely for transmitting communications over an electronic network. The technical storage or access is essential to enable the use of a specific service explicitly requested by the subscriber or user. If these cookies are disabled, the requested functionality will not be available, making them essential functional cookies.
++   `Preferences`: Cookies or other local storage that do not fall under statistics, anonymous statistics, marketing, or functional categories, but are necessary for storing user preferences.
++   `Statistics`: Cookies or other local storage used exclusively for statistical purposes, such as analytics.
++   `Statistics-anonymous`: Cookies or other local storage used exclusively for anonymous statistical purposes (Anonymous Analytics Cookies), placed on a first-party domain, and not used to identify individuals.
++   `Marketing`: Cookies or other local storage required to create user profiles, send advertising, or track users across websites for marketing purposes.
 
-    // only available when advanced mode is enabled
-    'myTextField'   => array(
-        'type'      =>  'textarea',
-        'label'     =>  'A text field',
-        'advanced'  =>  true,
-    );
+Your Consent Management Package (CMP) must map its categories to these categories to properly support the WP Consent API.
 
-__Methods__
+In addition, eacDoojigger adds:
++   `necessary` : Cookies or other local storage used exclusively to enable the functionality of the website or application. These cookies must not allow or enable transmission of any information to 3rd-parties. Cookies used by the WP Consent API, E-Commerce Plugins, and payment gateways are typically necessary.
 
-There are 3 methods available to support *Advanced Mode*...
+`necessary` cookies are always allowed, regardless of user preferences.
 
-    public function allowAdvancedMode(bool $allow = null): bool
+>   \* Instead of using the 'necessary' category, you could simply pass FALSE, an empty array, or omit the $consent argument to `set_cookie()`.
 
-    public function setAdvancedMode( $is = true, string $what = null, string $level = null): void
+__Examples__
 
-    public function isAdvancedMode(string $what = null, string $level = null): bool
+```php
+// set a unique preference cookie for 90 days
+$this->set_cookie($cookieName, $value, "90 Days", [/* default options */],
+    [
+        'category' => 'preferences',
+        'function' => __( '%s sets this cookie to assign a unique visitor ID to track preferences and activity.', $this->PLUGIN_TEXTDOMAIN )
+    ]
+);
 
-To enable support for *Advanced Mode*, a plugin first calls `allowAdvancedMode()`:
+// set a necessary session cookie for the current browser session
+$this->set_cookie($session_cookie, $session_id, 'session', ['samesite'=>'strict'], 'necessary');
+```
 
-    $this->allowAdvancedMode( true );
+>   \* If the `$consent` parameter is omitted, empty, or false, the WP Consent API methods are not used.  
+>   \* If `function` is omitted, the cookie will be unidentified and not registered with `wp_add_cookie_info()`.  
+>   \* Use of `%s` within `function` will be replaced with the `plugin_or_service` value.  
 
-This enables support but does not enable *Advanced Mode*. 
+__Consent Management Packages__
 
-- - -
+There are numerous options for CMPs to be installed on your WordPress system. Many have no support at all for the WP Consent API, some have only limited support. 
 
-To turn the *Advanced Mode* toggle on, use `setAdvancedMode()`:
+A seemingly common issue is that the CMP does not set or update (in server-side PHP) the required `consent_type` within the WP Consent API.
 
-    $this->setAdvancedMode( true );
-    $this->setAdvancedMode( true, 'global' );
-    $this->setAdvancedMode( true, 'global', 'default' );
+To resolve this, eacDoojigger:
+1.  Listens for a JavaScript event (`wp_consent_type_defined`) that is part of the WP Consent API.
+2.  Sets a cookie (`wp_consent_consent_type`) when that event is fired.
+3.  Adds a WordPress filter (`wp_get_consent_type`) that reads the cookie to get the consent type.
 
-The above 3 statements all do the same thing, turn the default global toggle on. To enable *Advanced Mode* for settings:
+If this still does not resolve the issue with your CMP, you can try adding this code snippet to your theme's `functions.php` (or elsewere) that will set a default `consent_type` if no other process sets a value. You may set this default to 'optout' (as shown) or 'optin' depending on your requirements or CMP plugin.
 
-    $this->setAdvancedMode( true, 'settings' );
-    $this->setAdvancedMode( true, 'settings', 'default' );
-
-To extend options, say, for `settings` based on a license level:
-
-    $this->setAdvancedMode( true, 'settings', 'professional' );
-
-Then we can use "professional" with the "advanced" field meta attribute
-
-    'advanced'  =>  'professional',
-
-so that a field is only accessable when `['settings']['professional']` is true.
-
-- - -
-
-The third method, `isAdvancedMode()`, is used to check for *Advanced Mode*:
-
-    if ( $this->isAdvancedMode() ) {...}
-    if ( $this->isAdvancedMode( 'global' ) ) {...}
-    if ( $this->isAdvancedMode( 'global', 'default' ) ) {...}
-
-As with `setAdvancedMode()`, these 3 statements do the same thing... check the `['global']['default']` value. To check a `settings` value:
-
-    if ( $this->isAdvancedMode( 'settings' ) ) {...}
-    if ( $this->isAdvancedMode( 'settings', 'default' ) ) {...}
-    if ( $this->isAdvancedMode( 'settings', 'professional' ) ) {...}
-
-__Filters__
-
-The `allow_advanced_mode` filter can be used to control *Advanced Mode* from a higher level. This filter may be used to enable or disable *Advanced Mode* as a whole based on the criteria necessary for your plugin. The `allow_advanced_mode` filter is triggered by the `allowAdvancedMode()` method.
-
-    $this->add_filter('allow_advanced_mode', array( $this, 'allow_advanced_mode'));
-    $this->allowAdvancedMode( true );
-
-    public function allow_advanced_mode(bool $allow): bool
+```php
+// set wp_consent_type if not set by a Consent Management Platform
+add_filter('wp_get_consent_type',function($type)
     {
-        return $allow && $this->isProfessionalLicense();
+        return (empty($type)) ? 'optout' : $type;
     }
+);
+```
 
-The `is_advanced_mode` filter can be used like the `isAdvancedMode()` method.
+Additionally, you may want to change the default ('allow') consent for the `necessary` category with this filter:
 
-    $advancedMode = $this->apply_filters('is_advanced_mode',false,'settings');
+```php
+// treat the 'necessary' category the same as 'functional'
+add_filter('wp_has_consent', function($has_consent, $category, $requested_by) {
+    return ($category == 'necessary') ? wp_has_consent('functional') : $has_consent;
+},10,3);
+```
 
+__Companion Methods__
 
-__Constants__
+>   `set_cookie_expiration()` 
 
-{eac}Doojigger, in its abstract class, checks for a `{pluginName}_ADVANCED_MODE` constant set in wp-config.php. If set to true, `['global']['default']` and `['settings']['default']` are set to true. 
+Returns an array containing the expiration as an integer and as a string.
 
-__Custom Settings__
+```php
+public function set_cookie_expiration($expires, bool $getString = true): array
+```
 
-Any additional settings must be handled by the derivative plugin. The easiest way to do this is by overloading the `setAdvancedMode()` method:
+```php
+$this->set_cookie_expiration('90 days');
+// array( 1731896992, '90 days' )
 
-    public function setAdvancedMode( $is = true, string $what = null,string $level = null): void
-    {
-        if ($is === true && $what == 'settings')
-        {
-            $this->advanced_mode['settings']['standard']        = $this->isStandardLicense();
-            $this->advanced_mode['settings']['professional']    = $this->isProfessionalLicense();
-            $this->advanced_mode['settings']['enterprise']      = $this->isEnterpriseLicense();
-        }
-        parent::setAdvancedMode($is,$what,$level);
-    }
-    
-When custom settings liike this are used, rather than removing the setting when `setAdvancedMode()` returns false, the setting field is replaced with a display field indicating that the setting is not available.
+$this->set_cookie_expiration(MONTH_IN_SECONDS * 3);
+// array( 1731897402, '2 months 29 days' )
+```
 
-+   The default display is "{level} Level Feature" (e.g. "Professional Level Feature").
-+   If the level starts with "-" (e.g. "-professional") the field is removed, not displayed.
-+   If the level has more than one word (e.g. "Professional License Required") the value is displayed as-is.
-+   In these examples:
-    +   "professional", "Professional", and "-professional" are the same.
-    +   "Professional License Required" is unique.
+>   `set_cookie_consent()` 
 
-__Toggling Advanced Mode__
+Parses the above `$consent` array (with 'expires' included in either the `$consent` array or the `$defaults` array) and registers the cookie with `wp_add_cookie_info()`.
 
-If/when `$this->allowAdvancedMode()` returns true, a clickable link is added to the plugin settings page so that *Advanced Mode* can be enabled (Advanced) or disabled (Essentials) from the page. 
+```php
+public function set_cookie_consent(string $name, $consent, bool $register = true, array $defaults = []): array
+```
 
-<img alt="Advanced Mode Toggle" width="400" src="https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/advanced-toggle.png" />
+This may be used ...
++   To pre-define your cookie's consent parameters prior to setting your cookie.
++   If your CMP requires cookie information to be registered at a specific time or through a specific process (not when the cookie is set).
 
-A similar link can be added elseware, such as a menu or button action, by using the `add_admin_action_link()` method:
+You can then use `get_cookie_consent()` to retrieve previously registered consent array(s).
 
-    $href = $this->add_admin_action_link( 'enable_advanced_mode' );
-    $href = $this->add_admin_action_link( 'disable_advanced_mode' );
+```php
+$this->set_cookie_consent($cookieName,
+    [
+        'expires'   => '90 days'
+        'category'  => 'preferences',
+        'function'  => __( '%s sets this cookie to assign a unique visitor ID to track preferences and activity.', $this->PLUGIN_TEXTDOMAIN )
+    ]
+);
+/*
+    'plugin_or_service' => 'eacDoojigger',
+    'category' => 'preferences',
+    'expires' => '90 days',
+    'function' => 'eacDoojigger sets this cookie to assign a unique visitor ID to track preferences and activity.',
+    'collectedPersonalData' => '',
+    'memberCookie' => false,
+    'administratorCookie' => false,
+    'type' => 'HTTP',
+    'domain' => 'eacdoojigger.earthasylum.com'
+*/
+```
 
-This `add_admin_action_link()` url is handled by the {eac}Doojigger abstract class by triggering the action passed to it (`enable_advanced_mode` / `disable_advanced_mode`).
+>   `get_cookie_consent()` 
 
-__Important Notes__
+Returns the consent array for a specified cookie, or an associative array for all cookies, for cookies previously registered with `set_cookie_consent()` .
 
-*Advanced Mode* is a user preference enabled or disabled on a per-user basis. The `{pluginName}_ADVANCED_MODE` constant set in wp-config.php overrides the user preference.
+```php
+public function get_cookie_consent($name = false): array
+```
 
-- - -
+>   `get_cookie()` 
 
-`isAdvancedMode()` bubbles up when checking for a true|false value.
+Returns a sanitized cookie value or default value if the cookie is not set.
 
-If calling `$this->isAdvancedMode('MyFeature','MyLevel')` and `['MyFeature']['MyLevel']` is not set, `['MyFeature']['default']` is checked. If `['MyFeature']['default']` is not set, `['global']['MyLevel']` or `['global']['default']` is checked.
+```php
+public function get_cookie(string $name, $default = null)
+```
 
-This means, for example, if checking a field attribute for a custom mode...
+__Filters and Actions__
 
-    'myTextField'   => array(
-        'type'      =>  'textarea',
-        'label'     =>  'A text field',
-        'advanced'  =>  'professional',
-    );
+Filters applied prior to calling  PHP `setcookie()`.
 
-... and `['settings']['professional']` has not been set, the result will be that of `['settings']['default']`.
+Compatible with WP Consent API:
 
-- - -
+```php
+apply_filters( 'wp_setcookie_expires', $expires, $name, $value );
+apply_filters( 'wp_setcookie_path', $path, $name, $value );
+apply_filters( 'wp_setcookie_domain', $domain, $name, $value );
+apply_filters( 'wp_setcookie_category', $category, $name, $value );
+```
 
-If setting a custom mode with `$this->setAdvancedMode(bool,'MyFeature','MyLevel')`, and `['MyFeature']['default']` is not set, `['MyFeature']['default']` will be set to the opposite of `['MyFeature']['MyLevel']`.
+Superset of (not included in) WP Consent API:
+
+```php
+apply_filters( 'wp_setcookie_options', $options, $name );
+apply_filters( 'wp_setcookie_consent', $consent, $name );
+apply_filters( 'wp_setcookie_secure', $secure, $name, $value );
+apply_filters( 'wp_setcookie_httponly', $httponly, $name, $value );
+apply_filters( 'wp_setcookie_samesite', $samesite, $name, $value );
+```
+
+Action fired after successfully setting a cookie:
+
+```php
+do_action( 'wp_setcookie_success', $name, $value, $options, $consent );
+```
+
+__Code Snippet__
+
+See the [cookie_consent.trait.php](https://github.com/EarthAsylum/docs.eacDoojigger/blob/main/Doodads/cookie_consent.trait.php) in the [{eac}Doojigger Doodads](https://github.com/EarthAsylum/docs.eacDoojigger/tree/main/Doodads) github folder.
 
 - - -

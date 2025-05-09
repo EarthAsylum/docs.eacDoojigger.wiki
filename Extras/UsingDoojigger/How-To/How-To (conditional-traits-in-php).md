@@ -18,7 +18,7 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 >   Conditionally load backend (or frontend) code using traits.
 
 
-#### Using Conditional Traits in PHP
+### Using Conditional Traits in PHP
 
 I've found that within {eac}Doojigger, extensions, and any plugin, that a substantial amount of code is dedicated to backend or administrator functions. This doesn't bode well on the frontend as all of this unneeded code is loaded.
 

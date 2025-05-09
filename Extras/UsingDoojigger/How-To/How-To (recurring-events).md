@@ -18,7 +18,7 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 >   Defining intervals, scheduling events, triggering tasks.
 
 
-#### Recurring Events
+### Recurring Events
 
 Wordpress includes a few intervals, or schedules (hourly, twicedaily, daily, weekly), used to add timed, recurring events that get executed via the [WordPress CRON](https://developer.wordpress.org/plugins/cron/) system. These intervals, by themselves, don't do anything other than define an amount of time between the executions of a scheduled event. 
 

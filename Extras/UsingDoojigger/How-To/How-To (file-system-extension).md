@@ -18,7 +18,7 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 >   Access the WordPress file system via FTP/SSH with secure, compatible file permissions.
 
 
-#### About the {eac}Doojigger File System Extension
+### About the {eac}Doojigger File System Extension
 
 To properly install extensions and create folders & files, {eac}Doojigger uses the WordPress file access sub-system - [WP_Filesystem](https://developer.wordpress.org/reference/functions/wp_filesystem/). This system provides access to the web server files using FTP (file transfer protocol), FTPS (FTP over ssl), or SSH (secure shell or SFTP).
 

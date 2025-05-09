@@ -18,7 +18,7 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 >   Using the {eac}Doojigger debugging log methods.
 
 
-#### Use Debugging Logger Methods
+### Use Debugging Logger Methods
 
 {eac}Doojigger has a built-in Debugging 'Doololly' extension that allows several options, including what types of log entries are actually logged - Information, Notices, Warnings, Errors & Exceptions, Debugging.
 
