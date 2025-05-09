@@ -24,31 +24,31 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 +   [Doojigger Definitions](#definitions)
     +   Doojiggers, Doolollys, Doohickeys, and Doodads
 
-+   [About the {eac}Doojigger File System Extension](How-To/file-system-extension.md)
++   [About the {eac}Doojigger File System Extension](How-To+-+file-system-extension.md)
     +   Access the WordPress file system via FTP/SSH with secure, compatible file permissions.
 
-+   [Using the {eac}Doojigger Installer](How-To/eacdoojigger-installer.md)
++   [Using the {eac}Doojigger Installer](How-To+-+eacdoojigger-installer.md)
     +   Install a Must-Use plugin file, theme file, or other file using the WP_Filesystem API.
 
-+   [Implementing and Using Advanced Mode](How-To/using-advanced-mode.md)
++   [Implementing and Using Advanced Mode](How-To+-+using-advanced-mode.md)
     +   Using {eac}Doojigger's "Advanced Mode" to control options and features.
 
-+   [Set Cookies Using The WP Consent API](How-To/wp-consent-api-and-cookies.md)
++   [Set Cookies Using The WP Consent API](How-To+-+wp-consent-api-and-cookies.md)
     + {eac}Doojigger supports the _WP Consent API_ plugin with a `set_cookie()` method.
     
-+   [Use Debugging Logger Methods](How-To/debugging-logger-methods)
++   [Use Debugging Logger Methods](How-To+-+debugging-logger-methods)
     +   Using the {eac}Doojigger debugging log methods.
 
-+   [Manage Recurring Events](How-To/recurring-events) used with WP-CRON
++   [Manage Recurring Events](How-To+-+recurring-events) used with WP-CRON
     +   Defining intervals, scheduling events, triggering tasks.
 
-+   [Using administrator option field methods](How-To/administrator-option-field-methods)
++   [Using administrator option field methods](How-To+-+administrator-option-field-methods)
     +   Add input fields and contextual help to your custom screens.
 
-+   [Clone an {eac}Doojigger Extension](How-To/clone-an-eacdoojigger-extension)
++   [Clone an {eac}Doojigger Extension](How-To+-+clone-an-eacdoojigger-extension)
     +   Use an {eac}Doojigger extension in your derivative plugin (myAwesomPlugin).
 
-+   [Using Conditional Traits in PHP](How-To/conditional-traits-in-php)
++   [Using Conditional Traits in PHP](How-To+-+conditional-traits-in-php)
     +    Conditionally load backend (or frontend) code using traits.
 
 
