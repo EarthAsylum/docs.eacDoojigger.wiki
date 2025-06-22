@@ -75,15 +75,11 @@ public function addEventTask(string $eventName, callable $callback, int $priorit
 if (! eacDoojigger()->cron->isInterval('every_8_hours')) {
     eacDoojigger()->cron->setInterval('every_8_hours', 8*HOUR_IN_SECONDS, 'Every 8 Hours');
 }
-```
-```php
 // run '{pluginname}_every_8_hours_event' based on the 'every_8_hours' interval 
 // starting at 8pm this evening. if it is passed 8pm, calculate the next interval time.
 if (! eacDoojigger()->cron->isEvent('every_8_hours')) {
     eacDoojigger()->cron->setEvent('every_8_hours', '8pm');
 }
-```
-```php
 // attach an action/task to the '{pluginname}_every_8_hours_event' event.
 if (! eacDoojigger()->cron->isTask('every_8_hours')) {
     eacDoojigger()->cron->setTask('every_8_hours', 'my_custom_function');
@@ -100,13 +96,10 @@ public function doTask(string $hook, array $args=[], \DateTime|int|string $sched
 eacDoojigger()->do_action('add_cron_interval',      'every_8_hours', 8*HOUR_IN_SECONDS, 'Every 8 Hours');
 eacDoojigger()->do_action('add_cron_event',         'every_8_hours', '8pm');
 eacDoojigger()->do_action('add_cron_task',          'every_8_hours', 'my_custom_function');
-
 eacDoojigger()->do_action('delete_cron_task',       'every_8_hours', 'my_custom_function');
 eacDoojigger()->do_action('delete_cron_event',      'every_8_hours');
 eacDoojigger()->do_action('delete_cron_interval',   'every_8_hours');
-
 eacDoojigger()->do_action('add_event_task',         'daily', 'my_daily_function');
-
 eacDoojigger()->do_action('do_cron_task',           'my_custom_action',[...]);
 ```
 
