@@ -33,7 +33,7 @@ add_action('my_custom_daily_event', 'my_custom_daily_function');
 
 The {eac}Doojigger `Event Scheduler` (a.k.a. `cron`) extension can't do much to make this any more simple, but it does add some nice shortcuts and features...
 
-1.  Adds a "Monthly" event that calculates the interval based on the number of days in the current month. When scheduling an event using "monthly", it should run on the sane day every month.
+1.  Adds a "Monthly" event that calculates the interval based on the number of days in the current month. When scheduling an event using "monthly", it should run on the same day every month.
 
 2.  The ability to set or change the start time of any WP interval from the settings page, creating and scheduling a named event (prefixed with the plugin name).
 
@@ -75,13 +75,17 @@ public function addEventTask(string $eventName, callable $callback, int $priorit
 if (! eacDoojigger()->cron->isInterval('every_8_hours')) {
     eacDoojigger()->cron->setInterval('every_8_hours', 8*HOUR_IN_SECONDS, 'Every 8 Hours');
 }
+```
 
+```php
 // run '{pluginname}_every_8_hours_event' based on the 'every_8_hours' interval 
 // starting at 8pm this evening. if it is passed 8pm, calculate the next interval time.
 if (! eacDoojigger()->cron->isEvent('every_8_hours')) {
     eacDoojigger()->cron->setEvent('every_8_hours', '8pm');
 }
+```
 
+```php
 // attach an action/task to the '{pluginname}_every_8_hours_event' event.
 if (! eacDoojigger()->cron->isTask('every_8_hours')) {
     eacDoojigger()->cron->setTask('every_8_hours', 'my_custom_function');
