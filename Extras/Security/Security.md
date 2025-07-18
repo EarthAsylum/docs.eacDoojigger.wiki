@@ -20,7 +20,8 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 
 ### Description
 
-The Security Extension of {eac}Doojigger enables general security options, Server-Side CORS (Cross-Origin Resource Sharing), and Risk Assessment tools providing a general-purpose and easy to use "fire-wall" to your WordPress site.
+The Security Extension of {eac}Doojigger enables general security options, Server-Side CORS (Cross-Origin Resource Sharing), and Risk Assessment tools providing a general-purpose and easy to use "firewall" to your WordPress site.
+
 - - -
 
 #### Security Settings
