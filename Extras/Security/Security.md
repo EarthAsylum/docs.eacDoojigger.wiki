@@ -60,12 +60,15 @@ Many bots or suspicious browsers include detectable http headers. Use this list 
 Certain site URIs should be unavailable or may present a security concern. This option allows you to block access to those URIs. Enter URIs, 1 per line, starting with '/'. For example '/category/name/' or just '/category'
 
 `Block IP Addresses`
-Block specific IP addresses or host/referrer names. Enter addresses or subnets 1 per line. For example:
-192.168.100.1 or 192.168.100.0/16  
-2001:0db8:85a3:08d3:1319:8a2e:0370:7334  
-maliciousdomain.com  
+Block specific IP addresses or host/referrer names. Enter addresses or subnets 1 per line.
 
-`Global Cookie Flags`
+    192.168.100.1 or 192.168.100.0/16  
+    2001:0db8:85a3:08d3:1319:8a2e:0370:7334  
+    maliciousdomain.com  
+
+`Global Cookie Flags`  
+| Cookie Flag | Description |
+| ----------- | ----------- |
 | HTTP Only | Refuses access to cookies from JavaScript. This setting prevents cookies snatched by a JavaScript injection. |
 | Secure (SSL) | Allows access to cookies only when using HTTPS. If the website is only accessible via HTTPS, this should be enabled. |
 | SameSite (strict) | Cookies will only be sent in a first-party context and not be sent along with requests initiated by third party websites. |
@@ -108,6 +111,7 @@ These options assist in building aCSP by adding a common, request-specific secur
 
 `CSP Action`
 Use the 'eacDoojigger_content_security_policy' action to apply the "Content-Security-Policy" header or the 'eacDoojigger_security_nonce' filter to retreive the security nonce value.
+
     add_action('eacDoojigger_content_security_policy',function($nonce) {  
         header("Content-Security-Policy: script-src 'nonce-{$nonce}';");  
     });  
@@ -126,17 +130,18 @@ Block access to the web site based on a risk assessment level of 80 or higher.
 `Risk Assignment Threshold`
 Block access (and report) after an IP address has been tagged (internally) at least 5 times in a 24 hour period.
 
-`Multiple RA Providers`
+`Multiple RA Providers`  
 Divergent: Check each RA until a risk assessment score is found, regardless of what that score is.  
 Convergent: Check each RA until and unless the risk assessment score reaches or exceeds the risk assessment limit.  
 Average: Sum the resulting scores of each RA and calculate the average of the scores.  
 
 `Register Risk API`
-This API may be used to (externally) redirect high-risk requests to be blocked and reported.  
-→ /wp-json/eacDoojigger/v1/register_fraud?score=nn  
-→ /wp-json/eacDoojigger/v1/register_threat?score=nn  
-→ /wp-json/eacDoojigger/v1/register_abuse?score=nn  
-→ /wp-json/eacDoojigger/v1/register_risk?score=nn  
+This API may be used to (externally) redirect high-risk requests to be blocked and reported.
+
+    /wp-json/eacDoojigger/v1/register_fraud?score=nn  
+    /wp-json/eacDoojigger/v1/register_threat?score=nn  
+    /wp-json/eacDoojigger/v1/register_abuse?score=nn  
+    /wp-json/eacDoojigger/v1/register_risk?score=nn  
 
 `IP Block List`
 When an IP address is blocked, save it to a block list file (ip_block_list.conf) in your WordPress root folder. This file may be used by your server or router to block requests before reaching WordPress.
@@ -149,6 +154,8 @@ Clear/reset risk tracking for this IP address.
 
 ##### RA (AbuseIPDB)
 
+A project dedicated to helping combat abusive activity on the internet. This API utilizes the  AbuseIPDB database to block access based on the *abuse confidence level*.
+
 `API Key`
 Your AbuseIPDB API Key enables IP abuse detection and reporting.
 
@@ -156,6 +163,8 @@ Your AbuseIPDB API Key enables IP abuse detection and reporting.
 Report abuse attempts. File : create a CSV file that can be manually reviewed and uploaded. API : automatically transmit abuses through the AbuseIPDB API.
 
 ##### RA (FraudGuard)
+
+A service designed to provide an easy way to validate usage by continuously collecting and analyzing real-time internet traffic. This API utilizes the FraudGuard database to block access based on the *fraud risk level*.
 
 `API Username`
 Your FraudGuard username & password enables IP fraud detection.
@@ -167,6 +176,8 @@ Your FraudGuard username & password enables IP fraud detection.
 Your plan information is used to determine the API version & features and to guide the rate limiting rules.
 
 ##### RA (IpGeoLocation)
+
+IpGeoLocation provides geographical information about website visitors with any IPv4 or IPv6 address as well as a threat score with all paid plans. This API utilizes the IpGeoLocation database to block access based on the *threat score*.
 
 `API Key`
 Your IpGeoLocation API Key enables IP threat detection.
