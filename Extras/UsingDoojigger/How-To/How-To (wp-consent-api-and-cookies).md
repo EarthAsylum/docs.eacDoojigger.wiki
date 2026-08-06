@@ -7,10 +7,10 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       09-May-2025  
+Last Updated:       05-Aug-2026  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
-Requires EAC:       3.1.2  
+Requires EAC:       3.2.5  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
@@ -100,7 +100,7 @@ $this->set_cookie($session_cookie, $session_id, 'session', ['samesite'=>'strict'
 
 >   \* If the `$consent` parameter is omitted, empty, or false, the WP Consent API methods are not used.  
 >   \* If `function` is omitted, the cookie will be unidentified and not registered with `wp_add_cookie_info()`.  
->   \* Use of `%s` within `function` will be replaced with the `plugin_or_service` value.  
+>   \* Use of `%s` within `function` will be replaced with the `plugin_or_service`, `category`, and `type` values.  
 
 __Consent Management Packages__
 
@@ -202,6 +202,33 @@ Returns a sanitized cookie value or default value if the cookie is not set.
 public function get_cookie(string $name, $default = null)
 ```
 
+>   `has_cookie_consent()` 
+
+Checks for consent (granted) by category or service name. 
+
+```php
+has_cookie_consent(?string $category = null, ?string $service = null): bool
+```
+
+Returns true if the WP Consent API is loaded...
+
+```php
+$this->has_cookie_consent();
+```
+
+Returns true if the "marketing" category has been granted...
+
+```php
+$this->has_cookie_consent('marketing');
+```
+
+Returns true if the "marketing" category has been granted OR the 'facebook-pixel' service has been explicitly allowed, false if the 'facebook-pixel' service has been explicitly denied...
+
+```php
+$this->has_cookie_consent('marketing','facebook-pixel');
+```
+
+
 __Filters and Actions__
 
 Filters applied prior to calling  PHP `setcookie()`.
@@ -218,8 +245,9 @@ apply_filters( 'wp_setcookie_category', $category, $name, $value );
 Superset of (not included in) WP Consent API:
 
 ```php
-apply_filters( 'wp_setcookie_options', $options, $name );
 apply_filters( 'wp_setcookie_consent', $consent, $name );
+apply_filters( 'wp_setcookie_service', $service, $name, $value );
+apply_filters( 'wp_setcookie_options', $options, $name, $value );
 apply_filters( 'wp_setcookie_secure', $secure, $name, $value );
 apply_filters( 'wp_setcookie_httponly', $httponly, $name, $value );
 apply_filters( 'wp_setcookie_samesite', $samesite, $name, $value );
