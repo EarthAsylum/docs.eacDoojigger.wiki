@@ -7,51 +7,34 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       09-May-2025  
+Last Updated:       01-Sep-2065  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
-Requires EAC:       3.1.2  
+Requires EAC:       3.3.0  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
 </details>
 
->   Use an {eac}Doojigger extension in your derivative plugin (myAwesomPlugin).
+>   Provides the ability to re-install {eac}Doojigger from the `Tools` tab or any/all plugins from the `Plugins` page.
 
 
-### Clone an eacDoojigger Doololly Extension
+### Plugin Reinstall
 
-Let's say you want to use the session manager included with {eac}Doojigger as an extension to your own plugin (myAwesomePlugin).
+This extension provides the ability to reinstall a plugin by using the last update results provided by WordPress and changing it from "no updates" to "new update" so that the installation can be run again from the Plugins or Updates page.
 
-Create `session_manager.extension.class.php` in your myAwesomePlugin `Extensions` folder:
+For the average WordPress administrator this isn't of much use, but for developers and experimenters, this becomes a very useful tool.
 
-    namespace myAwesomeNamespace\Extensions;
+With the typical WordPress hosted plugins, activating a re-install will most assuredly re-install the same version of the plugin from the same repository source.
 
-    if ( class_exists('\EarthAsylumConsulting\Extensions\session_extension') )
-    {
-        return new \EarthAsylumConsulting\Extensions\session_extension($this);
-    }
+However, with plugins hosted external to the WordPress repository, there is no assurance. The installation will be invoked using the same source url as the original install but the plugin at that source may have been changed or may not even exist anymore. More than likely, vendors retain their releases as they were at release time and the re-install should be fine, but be cautious.
 
-This works for extensions included with {eac}Doojiger but what about extension plugins?
-Let's try eacMetaPixel to add Facebook tracking to your plugin...
+Where you see the `Trigger Reinstall` link, the icon before it will be a lighter blue for external sources, a darker blue for the WP repository. Pointing to the icon should reveal 'From WP Repository' or 'From External Source'.
 
-(*almost the same but the auto-loader may not know where to find the extension if it hasn't been loaded yet.*)
+### {eac}Doojigger -> Tools
 
-Create `metapixel.extension.php` in your myAwesomePlugin `Extensions` folder:
+This functionality came from my frequent need, while developing plugins and extensions, to re-install from my Github repository. So, the first button/link we see in the `Reinstall Plugin(s)` section, is the `Trigger Reinstall`. Clicking this button will set the "new update" for {eac}Doojigger and take you to the WordPress Updates page, where you should see the option to update {eac}Doojigger.
 
-    namespace myAwesomeNamespace\Extensions;
-
-    if ( class_exists('\EarthAsylumConsulting\Extensions\metapixel_extension') )
-    {
-        return new metapixel_extension($this);
-    }
-    if ( file_exists(WP_PLUGIN_DIR.'/eacmetapixel/Extensions/metapixel.extension.php') )
-    {
-        return require(WP_PLUGIN_DIR.'/eacmetapixel/Extensions/metapixel.extension.php');
-    }
-
-This will load the metapixel extension, if it is installed, whether or not it is activated.
-
-In both, the extension will be loaded by and will extend your plugin. Extension settings will be added to your options page and those settings will be stored with your plugin settings, prefixed with your plugin name.
+The second button, `Enable for All Plugins`, adds a `Trigger Reinstall` link on the Plugins page (beneath the `Enable auto-updates` link) to all eligible plugins listed on the page. Clicking the link sets the "new update" for the given plugin and reloads the Plugins page, where you should see the option to update the given plugin.
 
 - - -
