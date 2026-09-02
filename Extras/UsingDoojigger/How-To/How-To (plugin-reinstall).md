@@ -31,11 +31,11 @@ However, with plugins hosted external to the WordPress repository, there is no a
 
 Where you see the `Trigger Reinstall` link, the icon before it will be a lighter blue for external sources, a darker blue for the WP repository. Pointing to the icon should reveal 'From WP Repository' or 'From External Source'.
 
-### {eac}Doojigger &rarr; Tools
+#### {eac}Doojigger &rarr; Tools  
 
 ![{eac}Doojigger -> Tools](https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/screenshot-2.png)
 
-This functionality came from my frequent need, while developing plugins and extensions, to re-install from my Github repository. So, the first button/link we see in the `Reinstall Plugin(s)` section, is the `Trigger Reinstall`. 
+This functionality came from my frequent need, while developing plugins and extensions, to re-install from my Github repository. So, the first button/link we see in the "Reinstall Plugin(s)" section, is the `Trigger Reinstall`. 
 
 ![Reinstall Plugins](https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/reinstall_plugins.png)
 
