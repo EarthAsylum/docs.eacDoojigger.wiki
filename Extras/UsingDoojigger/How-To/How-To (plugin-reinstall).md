@@ -31,10 +31,24 @@ However, with plugins hosted external to the WordPress repository, there is no a
 
 Where you see the `Trigger Reinstall` link, the icon before it will be a lighter blue for external sources, a darker blue for the WP repository. Pointing to the icon should reveal 'From WP Repository' or 'From External Source'.
 
-### {eac}Doojigger -> Tools
+### {eac}Doojigger &rarr; Tools
 
-This functionality came from my frequent need, while developing plugins and extensions, to re-install from my Github repository. So, the first button/link we see in the `Reinstall Plugin(s)` section, is the `Trigger Reinstall`. Clicking this button will set the "new update" for {eac}Doojigger and take you to the WordPress Updates page, where you should see the option to update {eac}Doojigger.
+![{eac}Doojigger -> Tools](https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/screenshot-2.png)
 
-The second button, `Enable for All Plugins`, adds a `Trigger Reinstall` link on the Plugins page (beneath the `Enable auto-updates` link) to all eligible plugins listed on the page. Clicking the link sets the "new update" for the given plugin and reloads the Plugins page, where you should see the option to update the given plugin.
+This functionality came from my frequent need, while developing plugins and extensions, to re-install from my Github repository. So, the first button/link we see in the `Reinstall Plugin(s)` section, is the `Trigger Reinstall`. 
+
+![Reinstall Plugins](https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/reinstall_plugins.png)
+
+Clicking this button will set the "new update" for {eac}Doojigger and take you to the WordPress Updates page, where you should see the option to update {eac}Doojigger.
+
+![Update Plugins](https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/update_plugins.png)
+
+The second button, `Enable for All Plugins`, adds a `Trigger Reinstall` link on the Plugins page (beneath the `Enable auto-updates` link) to all eligible plugins listed on the page. 
+
+![Plugins Trigger](https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/plugins_trigger.png)
+
+Clicking the link sets the "new update" for the given plugin and reloads the Plugins page, where you should see the option to update the given plugin.
+
+![Plugins Update](https://swregistry.earthasylum.com/software-updates/eacdoojigger/assets/plugins_update.png)
 
 - - -
