@@ -1,13 +1,14 @@
-## {eac}Doojigger, Security  
+## {eac}Doojigger - Site Security  
 [![EarthAsylum Consulting](https://img.shields.io/badge/EarthAsylum-Consulting-0?&labelColor=6e9882&color=707070)](https://earthasylum.com/)
 [![WordPress](https://img.shields.io/badge/WordPress-Plugins-grey?logo=wordpress&labelColor=blue)](https://wordpress.org/plugins/search/EarthAsylum/)
 [![eacDoojigger](https://img.shields.io/badge/Requires-%7Beac%7DDoojigger-da821d)](https://eacDoojigger.earthasylum.com/)
+[![Sponsorship](https://img.shields.io/static/v1?label=Sponsorship&message=%E2%9D%A4&logo=GitHub&color=bf3889)](https://github.com/sponsors/EarthAsylum)
 
 <details><summary>Document Header</summary>
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       18-Jul-2025  
+Last Updated:       02-Sep-2026  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
 Requires EAC:       3.2  
@@ -34,6 +35,12 @@ Add and verify a hidden 'number-used-once' security token to the login/reset for
 
 `Password Policy`  
 Password policies for user profiles (enforce strong passwords).
+
+`Account Login Attempts`  
+Lock the user account after n login attempts (0 = unlimited).
+
+`Account Lock Time`  
+Lock the user account for n minutes after failed login.
 
 `Disable File Changes`  
 WordPress supports online editing of theme and plugin code as well as automated core, theme, and plugin updates. These options disable editiing and file modifications.
@@ -155,6 +162,12 @@ Clear/reset risk tracking for this IP address.
 
 `IP Allow List`  
 When an allow list file (ip_allow_list.conf) is found in your WordPress root folder, the content is read and parsed for allowed IP addresses, overriding the risk assessment.
+
+`Banned IP Addresses`  
+Treat additional IP addresses as high-risk (banned).
+
+`Clear IP Address`  
+Clear/reset risk tracking for this IP address.
 
 ##### RA (AbuseIPDB)
 
