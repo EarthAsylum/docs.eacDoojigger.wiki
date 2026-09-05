@@ -8,10 +8,10 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       02-Sep-2026  
+Last Updated:       05-Sep-2026  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
-Requires EAC:       3.2  
+Requires EAC:       3.3  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
@@ -75,10 +75,11 @@ Block specific IP addresses or host/referrer names. Enter addresses or subnets 1
     maliciousdomain.com  
 
 `Global Cookie Flags`  
-| Cookie Flag | Description |
-| ----------- | ----------- |
-| HTTP Only | Refuses access to cookies from JavaScript. This setting prevents cookies snatched by a JavaScript injection. |
-| Secure (SSL) | Allows access to cookies only when using HTTPS. If the website is only accessible via HTTPS, this should be enabled. |
+
+| Cookie Flag       | Description   |
+| ---               | ---           |
+| HTTP Only         | Refuses access to cookies from JavaScript. This setting prevents cookies snatched by a JavaScript injection. |
+| Secure (SSL)      | Allows access to cookies only when using HTTPS. If the website is only accessible via HTTPS, this should be enabled. |
 | SameSite (strict) | Cookies will only be sent in a first-party context and not be sent along with requests initiated by third party websites. |
 
 `Cookies to Exclude`  
@@ -115,7 +116,7 @@ Exclude site URIs from CORS security checks, allowing access from any origin. En
 Facilitates the creation of a comprehensive *Content Security Policy** (CSP) by adding a security nonce to script and style link tags.
 
 `CSP Nonce`  
-These options assist in building aCSP by adding a common, request-specific security nonce to source and in-line script tags and stylesheet link tags (excluding inline styles).
+These options assist in building a CSP by adding a common, request-specific security nonce to source and in-line script tags and stylesheet link tags (excluding inline styles).
 
 `CSP Action`  
 Use the 'eacDoojigger_content_security_policy' action to apply the "Content-Security-Policy" header or the 'eacDoojigger_security_nonce' filter to retreive the security nonce value.
@@ -133,15 +134,18 @@ Risk Assessment uses internal risk filters and optional RA provider extensions t
 If more than one RA extension is enabled, each will be used, according to the 'Multiple RA Providers' setting, until a risk level is obtained.
 
 `Risk Assessment Limit`  
-Block access to the web site based on a risk assessment level of 80 or higher.
+Block access to the web site based on a risk assessment level of n or higher.
 
 `Risk Assignment Threshold`  
-Block access (and report) after an IP address has been tagged (internally) at least 5 times in a 24 hour period.
+Block access (and report) after an IP address has been tagged (internally) at least n times in a 12 hour period.
 
 `Multiple RA Providers`    
-Divergent: Check each RA until a risk assessment score is found, regardless of what that score is.  
-Convergent: Check each RA until and unless the risk assessment score reaches or exceeds the risk assessment limit.  
-Average: Sum the resulting scores of each RA and calculate the average of the scores.  
+*Divergent*: Check each RA until a risk assessment score is found, regardless of what that score is.  
+*Convergent*: Check each RA until and unless the risk assessment score reaches or exceeds the risk assessment limit.  
+*Average*: Sum the resulting scores of each RA and calculate the average of the scores.  
+
+`Request Rate Limit`
+Limit the number of requests from the same source over a 10 minute period, blocking access if exceeded for up to 12 hours.' This should be a number exceeding what would be considered normal for a human, but take into consideration legitimate scanning bots that may scan your entire site.
 
 `Register Risk API`  
 This API may be used to (externally) redirect high-risk requests to be blocked and reported.
@@ -155,19 +159,12 @@ This API may be used to (externally) redirect high-risk requests to be blocked a
 When an IP address is blocked, save it to a block list file (ip_block_list.conf) in your WordPress root folder. This file may be used by your server or router to block requests before reaching WordPress.
 
 `Banned IP Addresses`  
-Treat additional IP addresses as high-risk (banned). Enter 1 IPv4 or IPv6 address or subnet per line.
-
-`Clear IP Address`  
-Clear/reset risk tracking for this IP address.
-
-`IP Allow List`  
-When an allow list file (ip_allow_list.conf) is found in your WordPress root folder, the content is read and parsed for allowed IP addresses, overriding the risk assessment.
-
-`Banned IP Addresses`  
 Treat additional IP addresses as high-risk (banned).
 
 `Clear IP Address`  
 Clear/reset risk tracking for this IP address.
+
+>   When an allow list file (ip_allow_list.conf) is found in your WordPress root folder, the content is read and parsed for allowed IP addresses, overriding the risk assessment.
 
 ##### RA (AbuseIPDB)
 
