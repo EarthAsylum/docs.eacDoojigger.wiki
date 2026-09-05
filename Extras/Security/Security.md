@@ -140,10 +140,9 @@ __Risk Assignment Threshold__
 Block access (and report) after an IP address has been tagged (internally) at least n times in a 12 hour period.
 
 __Multiple RA Providers__    
-
-| *Divergent*:  | Check each RA until a risk assessment score is found, regardless of what that score is. |
-| *Convergent*: | Check each RA until and unless the risk assessment score reaches or exceeds the risk assessment limit. |
-| *Average*:    |Sum the resulting scores of each RA and calculate the average of the scores. |
+*Divergent*:  Check each RA until a risk assessment score is found, regardless of what that score is.  
+*Convergent*: Check each RA until and unless the risk assessment score reaches or exceeds the risk assessment limit.  
+*Average*:    Sum the resulting scores of each RA and calculate the average of the scores.  
 
 __Request Rate Limit__  
 Limit the number of requests from the same source over a 10 minute period, blocking access, if exceeded, for up to 12 hours. This should be a number exceeding what would be considered normal for a human, but take into consideration legitimate scanning bots that may scan your entire site.
