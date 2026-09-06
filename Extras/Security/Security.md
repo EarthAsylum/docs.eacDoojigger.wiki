@@ -43,11 +43,16 @@ __Account Lock Time__
 Lock the user account for n minutes after failed login.
 
 __Disable File Changes__  
-WordPress supports online editing of theme and plugin code as well as automated core, theme, and plugin updates. These options disable editiing and file modifications.
-Disable file changes for everyday operation and enable when applying updates.
+WordPress supports online editing of theme and plugin code as well as automated core, theme, and plugin updates. These options disable editiing and file modifications. Disable file changes for everyday operation and enable when applying updates.
 
 __Disable REST Requests__  
 REST (REpresentational State Transfer) API (Application Program Interface) - This option hides API index lists and may disable WP Core API URLS, un-authenticated requests, or all REST API URLs. Additionally, JSON requests to non-api URLs (often used in attacks) can be blocked.
+
++   API Index List
++   WordPress Core APIs
++   Un-Authenticated APIs
++   All REST APIs
++   Non-REST JSON Requests
 
 __Disable XML-RPC__  
 XML (eXtensible Markup Language) RPC (Remote Procedure Call) - XML-RPC may be used to attempt unauthorized access or to overload the site in a DDoS attack. Disable if XML-RPC is not needed.
@@ -100,6 +105,14 @@ Cross-origin resource sharing (CORS) is a security mechanism that allows a web p
 __CORS Options__  
 These options implement basic CORS security at the server level helping to prevent malicious activty from browser & non-browser sources.
 
++   Apply CORS to REST requests
++   Apply CORS to XML-RPC requests
++   Apply CORS to AJAX requests
++   Apply CORS to Other Post requests
++   Use referring URL if no origin
++   Use IP address if no origin
++   Validate this site's origin to its IP address
+
 __CORS Origin Whitelist__  
 Allow API access from specific origin domains only. Enter origin URLs, 1 per line beginning with 'http://' or 'https://, or simply the ending domain name (e.g. 'http://api.trusted_domain.com' or '.trusted_domain.com').
 
@@ -121,9 +134,23 @@ These options assist in building a CSP by adding a common, request-specific secu
 __CSP Action__  
 Use the 'eacDoojigger_content_security_policy' action to apply the "Content-Security-Policy" header or the 'eacDoojigger_security_nonce' filter to retreive the security nonce value.
 
+__*Actions & Filters*__
+
+*content_security_policy* - Allows actors to add their CSP with the provided nonce.
+
     add_action('eacDoojigger_content_security_policy',function($nonce) {  
         header("Content-Security-Policy: script-src 'nonce-{$nonce}';");  
     });  
+
+*set_security_nonce* - Allows actors to override the setting of the security nonce.
+
+    add_filter('eacDoojigger_set_security_nonce',function($nonce) {  
+        return $nonce;  
+    });  
+
+*security_nonce* - Allows actors to retrieve the security nonce.
+
+    $nonce = apply_filter('eacDoojigger_security_nonce',false);  
 
 - - -
 
@@ -140,9 +167,13 @@ __Risk Assignment Threshold__
 Block access (and report) after an IP address has been tagged (internally) at least n times in a 12 hour period.
 
 __Multiple RA Providers__    
-*Divergent*:  Check each RA until a risk assessment score is found, regardless of what that score is.  
-*Convergent*: Check each RA until and unless the risk assessment score reaches or exceeds the risk assessment limit.  
-*Average*:    Sum the resulting scores of each RA and calculate the average of the scores.  
+
++   *Divergent*
+    +   Check each RA until a risk assessment score is found, regardless of what that score is.  
++   *Convergent*
+    +   Check each RA until and unless the risk assessment score reaches or exceeds the risk assessment limit.  
++   *Average*
+    +   Sum the resulting scores of each RA and calculate the average of the scores.  
 
 __Request Rate Limit__  
 Limit the number of requests from the same source over a 10 minute period, blocking access, if exceeded, for up to 12 hours. This should be a number exceeding what would be considered normal for a human, but take into consideration legitimate scanning bots that may scan your entire site.
@@ -161,10 +192,55 @@ When an IP address is blocked, save it to a block list file (ip_block_list.conf)
 __Banned IP Addresses__  
 Treat additional IP addresses as high-risk (banned).
 
+__Whitelist IP Addresses__  
+Allow these IP addresses regardless of risk assessment. 
+
+>   When an allow list file (ip_allow_list.conf) is found in your WordPress root folder, the content is read and parsed for allowed IP addresses, overriding the risk assessment.
+
 __Clear IP Address__  
 Clear/reset risk tracking for this IP address.
 
->   When an allow list file (ip_allow_list.conf) is found in your WordPress root folder, the content is read and parsed for allowed IP addresses, overriding the risk assessment.
+__*Actions & Filters*__
+
+*register_{$type}* - Allows actors to trigger a risk event. $type = fraud, threat, abuse, or risk.
+
+    do_action('eacDoojigger_register_threat',$message,$score,$http_status);
+
+*risk_assessment* - Allows actors to trigger a risk assessment.
+
+    do_action('eacDoojigger_risk_assessment');
+
+*clear_risk_assessment* - Allows actors to clear any previous risk assessment.
+
+    do_action('eacDoojigger_clear_risk_assessment', $ipAddress);
+
+*risk_assessment_result* - Allows actors to process the risk assessment result.
+
+    add_action('eacDoojigger_risk_assessment_result',function($ra_data) {...});
+
+*risk_assessment_report* - Allows actors to process a registered risk event.
+
+	add_action('eacDoojigger_risk_assessment_report', function($ipAddress,$registered,$threshold,$limit) {...});
+
+*risk_assessment_whitelist* - Allows actors to filter the IP whitelist.
+
+	add_filter('eacDoojigger_risk_assessment_whitelist', function($whitelist) {...});
+
+*risk_assessment_blacklist* - Allows actors to filter a blacklisted IP address.
+
+	add_filter('eacDoojigger_risk_assessment_blacklist', function($ipAddress) {...});
+
+*risk_assessment_data* - Allows actors to filter the risk assessment data before being processed.
+
+	add_filter('eacDoojigger_risk_assessment_data', function($ra_data) {...});
+
+*risk_assessment_provider* - Used by risk assessment provider extensions as part of the assessment.
+
+	add_filter('eacDoojigger_risk_assessment_provider', function($ra_data) {...});
+
+*risk_api_register_request* - Allows actors to authorize a risk api event.
+
+	add_filter('eacDoojigger_risk_api_register_request', function($authorized) {...});
 
 ##### RA (AbuseIPDB)
 
