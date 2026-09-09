@@ -99,7 +99,7 @@ Field-level help is automatically rendered from your [options meta data](/option
 
 ### Help Methods
 
-Enable or diisable the help system (and field-level help) or check if help system is enabled:
+Enable or disable the help system (and field-level help) or check if help system is enabled:
 
     $this->pluginHelpEnabled(bool [,bool]);
     if ( $this->pluginHelpEnabled() ) {...}

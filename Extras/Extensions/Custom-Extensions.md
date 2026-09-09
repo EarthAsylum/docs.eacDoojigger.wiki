@@ -8,10 +8,10 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       02-Sep-2026  
+Last Updated:       06-Sep-2026  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
-Requires EAC:       3.1  
+Requires EAC:       3.3  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
@@ -205,14 +205,15 @@ It is rare that extension options are needed anywhere but within the plugin's ad
 
 The {option_flags} passed to the parent constructor may included any of the abstract_extension constants shown here.
 
-    const ALLOW_ADMIN       = 0b00000001;       // enabled on admin pages (default is disabled)
-    const ONLY_ADMIN        = 0b00000010;       // enabled only on admin pages, not front-end
-    const ALLOW_NETWORK     = 0b00000100;       // enabled for network admin in multisite (uses network options)
-    const ALLOW_CRON        = 0b00001000;       // enabled for cron requests
-    const ALLOW_CLI         = 0b00010000;       // enabled for wp-cli requests
-    const ALLOW_ALL         = self::ALLOW_ADMIN|self::ALLOW_NETWORK|self::ALLOW_CRON|self::ALLOW_CLI;
-    const ALLOW_NON_PHP     = 0b00100000;       // enabled when loaded for a url not ending in .php
-    const DEFAULT_DISABLED  = 0b01000000;       // force {classname}_enabled' option to default to not enabled
+	const ALLOW_ADMIN		= 0b00000001;		// enabled on admin pages (default is disabled)
+	const ONLY_ADMIN		= 0b00000010;		// enabled only on admin pages, not front-end
+	const ALLOW_NETWORK		= 0b00000100;		// enabled for network admin in multisite (uses network options)
+	const ALLOW_CRON		= 0b00001000;		// enabled for cron requests
+	const ALLOW_CLI			= 0b00010000;		// enabled for wp-cli requests
+	const ALLOW_ALL			= self::ALLOW_ADMIN|self::ALLOW_NETWORK|self::ALLOW_CRON|self::ALLOW_CLI;
+	const ALLOW_NON_PHP		= 0b00100000;		// enabled when loaded for a non-php url (.php)
+	const ALLOW_NON_CODE	= 0b01000000;		// enabled on non-code url - is_non_code_request() / wp_get_ext_types()
+	const DEFAULT_DISABLED	= 0b10000000;		// force {classname}_enabled' option to default to not enabled
 
 Multiple options are logically OR'd together:
 
