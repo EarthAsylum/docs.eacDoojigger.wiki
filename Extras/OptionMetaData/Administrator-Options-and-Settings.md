@@ -8,10 +8,10 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       02-Sep-2026  
+Last Updated:       12-Sep-2026  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
-Requires EAC:       3.1  
+Requires EAC:       3.3  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
@@ -49,7 +49,7 @@ or
 
 registerPluginOptions() is used for site administrator options while registerNetworkOptions() is used for network (multi-site) administrator options.
 
-For network (multi-site) installations, both may be used; options registered with `$this->registerNetworkOptions()` are available only on the network admin page; options registered with `$this->registerPluginOptions()` are available only on the individual site admin page.
+For network (multi-site) installations, both may be used; options registered with `$this->registerNetworkOptions()` are available only on the network admin page; options registered with `$this->registerPluginOptions()` are available on the individual site admin page.
 
 You may use `$this->get_network_option()` or `$this->is_network_option()` to access network options from the individual sites. On single-site installations, `$this->registerNetworkOptions()` does nothing. `$this->get_network_option()` returns null and `$this->is_network_option()` returns false.
 
@@ -59,7 +59,7 @@ You may use `$this->get_network_option()` or `$this->is_network_option()` to acc
 
     $this->registerPluginOptions( [ 'plugin_settings' , 'general' ], {option_meta} );
 
-*{option_meta}* is an array of options to be added/registered (see below).
+*{option_meta}* is an array of options (fields) to be added/registered (see below).
 
 
 For a 'Doololly' (extension), the following methods may be used, using the same format as above.
@@ -101,25 +101,13 @@ It is rare that plugin or extension options are needed anywhere but within the p
         $this->registerPluginOptions( [ 'plugin_settings' , 'general' ], {option_meta} );
     }
 
-Extensions may still register in their constructor, then add options later...
-
-    public function __construct(array $header)
-    {
-        $this->registerExtension( ['my_extension', 'my_tab_name'] );
-        $this->add_action( "options_settings_page", array($this, 'admin_settings_page') );
-    }
-
-    public function admin_settings_page()
-    {
-        $this->registerExtensionOptions( 'my_extension', {option_meta} );
-    }
-
 
 ### Meta Data
 
-The {option_meta} array mentioned above is an array of arrays defining options/settings that can be updated from the plugin's 'settings' page.
+The {option_meta} array mentioned above is an array of arrays defining options/settings (fields) that can be updated from the plugin's 'settings' page.
 +   Each option name is automatically prefixed with the plugin name (i.e. 'eacDoojigger' or 'myAwesomePlugin').
 +   Option names must be unique across the plugin and all extensions.
++   Each option is an array of attributes defining and giving function to the option.
 
 An option is defined as:
 ```txt  
@@ -143,6 +131,8 @@ An option is defined as:
             'filter'        =>  array passed to PHP filter_var [filter_type, options]
             'script'        =>  inline javascript added after field.
             'advanced'      =>  true - limit access only when in advanced mode.
+			'network'		=>  true|override|merge|max(imum)|min(imum) = network option overrides/merges site option
+			'when'			=>  (expression) - include field only when expression evaluates to true
     ),
 ```
 
@@ -163,9 +153,9 @@ __Option *name*__
 The option *name* may be any valid name passed to the WordPress option methods.
 If the name is prefixed with '_', '-', or '.' it will not be saved to the database. This is most useful for button or display options.
 
-__Option *type*__
+__Attribute: *type*__
 
-The option *type* value can be any html input type (text, textarea, select, checkbox, radio, etc.). As well as:
+The option *type* attribute can be any html input type (text, textarea, select, checkbox, radio, etc.). As well as:
 +   `codeedit-js`, `codeedit-html`, `codeedit-css`, `codeedit-php`
     +   These types invoke the code editor in a textarea field.
     +   *You must ensure proper [validation](#validation) and use of the submitted values for these field types.*
@@ -186,77 +176,108 @@ The option *type* value can be any html input type (text, textarea, select, chec
 +   `custom`
     +   a custom input field defined and processed by your filter code.
 
-__Option *label*__
+__Attribute: *label*__
 
-The *label* value is used as the html `<label>` value.
+The *label* attribute is used as the html `<label>` value displayed in the left column.
 
-__Option *title*__
+__Attribute: *title*__
 
-The *title* value is displayed as a `<blockquote>` above the field.
+The *title* attribute is displayed as a `<blockquote>` above the field.
 
-__Option *before*__
+__Attribute: *before*__
 
-The *before* value is displayed immediately before the input field.
+The *before* attribute is displayed immediately before the input field.
 
-__Option *options*__
+__Attribute: *options*__
 
-The *options* value is a list or array of options and values used in select, checkbox, and radio fields.
+The *options* attribute is a list or array of options and values used in select, checkbox, and radio fields.
 
-__Option *default*__
+__Attribute: *default*__
 
-The *default* value for the option (when the option is not yet set in the wp_options table). May be a single string or an array (for checkbox options).
+The *default* value for the option (when the option is not yet set in the database table). May be a single string or an array (for checkbox options).
 
-__Option *after*__
+__Attribute: *after*__
 
-The *after* value is displayed immediately after the input field.
+The *after* attribute is displayed immediately after the input field.
 
-__Option *info*__
+__Attribute: *info*__
 
-The *info* value is displayed as a `<cite>` below the field.
+The *info* attribute is displayed as a `<cite>` below the field or as a popup tooltip.
 
-__Option *tooltip*__
+__Attribute: *tooltip*__
 
-The *tooltip* value is displayed as a hover popup to the right of the field. If not set or set to true, the value of the *info* option is used (provided the value doesn't change when processed through wp_kses) and *info* is removed.
+The *tooltip* attribute is displayed as a hover popup to the right of the field. If not set or set to true, the value of the *info* option is used (provided the value doesn't change when processed through wp_kses) and *info* is removed.
 
-__Option *help*__
+__Attribute: *help*__
 
-The *help* value is used for field-level [contextual help](/contextual-help/). If absent, *title* & *info* (*default* & *info* for *help* fields) are used. 
+The *help* attribute is used for field-level [contextual help](/contextual-help/). If absent, *title* & *info* (*default* & *info* for *help* fields) are used. 
 
-__Option *attributes*__
+__Attribute: *attributes*__
 
 The *attributes* values are passed to the input field as name=value attributes.
 
-__Option *class*__
+    'attributes' => ['min="0"', 'max="10"','step="1"'],
+
+__Attribute: *class*__
 
 The *class* value is a string of CSS/DOM class names passed to the input field.
 
-__Option *style*__
+__Attribute: *style*__
 
 The *style* value is a string of CSS style declarations passed to the input field.
 
-__Option *encrypt*__
+__Attribute: *encrypt*__
 
-The *encrypt* option (when truthy) causes the value to be encrypted before being stored in the database. When retrieving the option, use `$this->get_option_decrypt(...);`
+The *encrypt* attribute (when truthy) causes the value to be encrypted before being stored in the database. When retrieving the option, use `$this->get_option_decrypt(...);`
 
-__Option *sanitize*__
+__Attribute: *sanitize*__
 
-The *sanitize* option may be used to override the internal sanitization methods with your own function or to bypass sanitization (if set to false). If the value returned from the sanitize method is different from the value posted, a notification is presented to the user and the value is reverted to the prior value (or null).
+The *sanitize* attribute may be used to override the internal sanitization methods with your own function or to bypass sanitization (if set to false). If the value returned from the sanitize method is different from the value posted, a notification is presented to the user and the value is reverted to the prior value (or null).
 
-__Option *validate*__
+    'sanitize' => [ $this,'sanitize_callback' ],
 
-The *validate* option may be used to further validate the option value after sanitization. Unlike 'sanitize', may alter the value without consequence.
+__Attribute: *validate*__
 
-__Option *filter*__
+The *validate* attribute may be used to further validate the option value after sanitization. Unlike 'sanitize', may alter the value without consequence.
 
-The *filter* option uses the [PHP `filter_var()`](https://www.php.net/manual/en/function.filter-var.php) function and may be used to add an additional filter to sanitize or validate the option value when submitted. To use a custom callback, set *filter* to: `[ FILTER_CALLBACK, ['options'=>'callback_method'] ]`.
+    'validate' => [ $this,'validate_callback' ],
 
-__Option *script*__
+__Attribute: *filter*__
 
-Because script tags will be filtered out of other options, this option may be used to add in-line javascript code for the input field.
+The *filter* attribute uses the [PHP `filter_var()`](https://www.php.net/manual/en/function.filter-var.php) function and may be used to add an additional filter to sanitize or validate the option value when submitted. To use a custom callback, set *filter* to: `[ FILTER_CALLBACK, ['options'=>'callback_method'] ]`.
 
-__Option *advanced*__
+    'filter' => [ FILTER_CALLBACK, ['options'=>[$this,'filter_callback']] ],
 
-The "advanced" option may be set to true (or a custom value) to limit access based on the current *Advanced Mode* toggle. See [Implementing and Using Advanced Mode](https://eacdoojigger.earthasylum.com/how-to/#implementing-and-using-advanced-mode)
+__Attribute: *script*__
+
+Because script tags will be filtered out of other options, this attribute may be used to add in-line javascript code for the input field.
+
+__Attribute: *advanced*__
+
+The "advanced" attribute may be set to true (or a custom value) to limit access based on the current *Advanced Mode* toggle. See [Implementing and Using Advanced Mode](https://eacdoojigger.earthasylum.com/how-to/#implementing-and-using-advanced-mode)
+
+__Attribute: *when*__
+
+The "when" attribute allows for an expression that evaluates to true or false. When false, the entire field is suppressed from the options form.
+
+    'when' => (!is_multisite() || is_network_admin()),
+
+__Attribute: *network*__
+
+The *network* attribute can be used on multisite installations to share or limit options across the network of sites, giving the network administrator the ability to set required/minimum/maximum values. The attribute may have the following values:
+
++   `'network' => true`
+When set by the network administrator, the value(s) set are used by each site in the network. The field is shown but always disabled on network sites. *Site administrators cannot set this option.*
++   `'network' => 'override`
+When set by the network administrator, the value(s) set are used by each site in the network. The field is shown but only disabled on network sites when there is a value set by the network administrator. *Site administrators can only set this option if the network administrator has not.*
++   `'network' => 'merge'`
+The values set by the network administrator are merged with the value set by the site administrator. *Site administrators cannot disable or remove values set by the network administrator.*
++   `'network' => 'minimum' // or 'min'`
+Uses the minimum value set by the network administrator or site administrator. *Site administrators cannot set a value greater than that set by the network administrator.*
++   `'network' => 'maximum' // or 'max'`
+Uses the maximum value set by the network administrator or site administrator. *Site administrators cannot set a value less than that set by the network administrator.*
+    
+When set, a small network icon is shown at the far right of the field with a tooltip indicating the network option.
 
 __Other Values__
 
@@ -267,7 +288,7 @@ __Other Values__
 \* Meta replacement
 
 +   Several options can insert other option values by including the option name in brackets:
-+   [label],[default],[title],[before],[after],[info],[tooltip],[help]
++   [type],[label],[default],[title],[before],[after],[info],[tooltip],[help],[value]
 +   Ex: `'help'=>'[title]<p>[info]</p>'`
 
 \* `options` and `attributes` values may be coded in several formats:
@@ -296,7 +317,7 @@ __File Upload__
 
 ### Filters and Actions
 
-Three *filters* are available for all option fields.
+Three __filters__ are available for all option fields.
 
 1) The first, to process the input field meta data.
 
@@ -354,9 +375,22 @@ Your filter must return the value of the field.
 >   +   The third, `options_form_post_{option_name}` filter is useful for other field types, such as buttons, to perform an action when submitted.
 >   +   See also [Option Validation](#option-validation) (`sanitize_option` filter)
 
-One *action* is available when the options form is posted. This action is fired after all posted fields have been processed and updated.
 
-The action name is `options_form_post`. It takes one argument:
+Two __actions__ are available when the options form is created. 
+
+1) The first, at the beginning of the form, immediately before the `<form>` tag.
+
+The action name is `options_settings_form`. It passes no arguments:
+
+2) The second, at the end of the form, immediately after the `</form>` tag.
+
+The action name is `options_settings_page_footer`. It passes no arguments:
+
+One __action__ is available when the options form is posted. 
+
+1) Fired after all posted fields have been processed and updated.
+
+The action name is `options_form_post`. It passes 1 argument:
 +   $postArray - an associative array with the keys being the names of the field/option and the array being the option meta data. Two elements are added to that array:
     +   priorValue - the prior field value.
     +   postValue - the submitted value of the field.
