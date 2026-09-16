@@ -93,6 +93,6 @@ This field attribute can be set to: 'override', 'merge', 'minimum', or 'maximum'
 
 See [Administrator Options and Settings - Option Meta Data](https://eacDoojigger.earthasylum.com/options/#meta-data)
 
-== More Information ==
+### More Information
 
-{eac}Doojigger should be Network Activated on multi-site installations. Individual extensions and options may be configured on each site.
+{eac}Doojigger should be Network Activated on multi-site installations.
