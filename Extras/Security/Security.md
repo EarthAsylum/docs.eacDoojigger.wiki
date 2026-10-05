@@ -8,7 +8,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       05-Sep-2026  
+Last Updated:       05-Oct-2026  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
 Requires EAC:       3.3  
@@ -63,6 +63,9 @@ RSS/ATOM URLs may be used to attempt unauthorized access or to overload the site
 __Disable oEmbed exchange__  
 oEmbed is a format for allowing an embedded representation of a URL on third party sites.
 
+__Suspicious Activity__
+Options to flag what may be suspicious activity, such as repeated scanning of invalid URLs (404) or URLs that reveal sensitive data (user names). '404 Page Not Found' is treated as a low-level 'concern' where allowed to a limited number of times based on the Risk Assessment limit and threshold. 'Hide Author Pages' delivers a '404 not found' (treated as above) for any author pages, and removes the author user name from the URLs.
+
 __Require HTTP Headers__  
 Require the presence of an HTTP header in all requests. If your web site is behind a CDN or proxy (e.g. CloudFlare), you may be able to use a CDN-specific (or custom) http header and verify its existance to block any attempt to bypass the CDN. You may enter the header name or header:value to validate a specific value.
 
@@ -112,6 +115,9 @@ These options implement basic CORS security at the server level helping to preve
 +   Use referring URL if no origin
 +   Use IP address if no origin
 +   Validate this site's origin to its IP address
+
+__CORS Required URIs__
+Require CORS security checks on these URIs, blocking access from unknown origins. For example, if the 'Use referring URL if no origin' option is enabled, and '/category' is entered here, category pages cannot be accessed directly but only from links from the site (with a valid referrer).
 
 __CORS Origin Whitelist__  
 Allow API access from specific origin domains only. Enter origin URLs, 1 per line beginning with 'http://' or 'https://, or simply the ending domain name (e.g. 'http://api.trusted_domain.com' or '.trusted_domain.com').
@@ -202,7 +208,7 @@ Clear/reset risk tracking for this IP address.
 
 __*Actions & Filters*__
 
-*register_{$type}* - Allows actors to trigger a risk event. $type = fraud, threat, abuse, or risk.
+*register_{$type}* - Allows actors to trigger a risk event. $type = fraud, threat, abuse, risk, or 'concern'.
 
     do_action('eacDoojigger_register_threat',$message,$score,$http_status);
 
