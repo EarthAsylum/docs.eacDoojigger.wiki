@@ -8,7 +8,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       15-Oct-2026  
+Last Updated:       17-Oct-2026  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
 Requires EAC:       3.3  
@@ -29,7 +29,7 @@ Live traffic monitoring; Blocks malicious requests and brute-force attacks; Enfo
 
 +   [Security Settings](#security-settings)
 +   [Server Side CORS](#server-side-cors)
-+   [Content Security Assistant](#content-security-sssistant)
++   [Content Security Assistant](#content-security-asssistant)
 +   [Risk Assessment](#risk-assessment)
 
 - - -
@@ -343,7 +343,7 @@ Enter your Scamalytics API Key to enable IP fraud detection.
 
 #### Cloudflare Users
 
-See the [{eac}Cloudflare Doololly] to create and update a Cloudflare IP blacklist and security rule using risk assessment results.
+See the [{eac}Cloudflare] Doololly to create and update a Cloudflare IP blacklist and security rule using risk assessment results.
 
 When a request is blocked by the {eac}Doojigger Risk Assessment process, add the remote IP address to the Cloudflare blacklist to prevent further access to the site. This creates or updates a Cloudflare IP list (Account → Configurations → Lists) and adds a security rule (Zone → Security → Security Rules) to block the list.
 Note: To use an existing IP list, add `[{eac}Cloudflare]` to its description.
@@ -355,7 +355,7 @@ Note: To use an existing IP list, add `[{eac}Cloudflare]` to its description.
 [IpGeoLocation]:		https://www.ipgeolocation.io
 [IPQualityScore]:		https://ipqualityscore.com/?r=11946441
 [Scamalytics]:			https://www.scamalytics.com/
-[cloudflare.doololly]:  https://github.com/EarthAsylum/eacCloudflare
+[{eac}Cloudflare]:      https://github.com/EarthAsylum/eacCloudflare
 
 ### Screenshots
 
