@@ -8,7 +8,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       05-Oct-2026  
+Last Updated:       15-Oct-2026  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
 Requires EAC:       3.3  
@@ -21,7 +21,16 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 
 ### Description
 
-The Security Extension of {eac}Doojigger enables general security options, Server-Side CORS (Cross-Origin Resource Sharing), and Risk Assessment tools providing a general-purpose and easy to use "firewall" to your WordPress site.
+The Security Extension of {eac}Doojigger enables general security options, Server-Side CORS (Cross-Origin Resource Sharing), and Risk Assessment tools providing a general-purpose, effective, and easy to use "firewall" to your WordPress site.
+
+Live traffic monitoring; Blocks malicious requests and brute-force attacks; Enforces strong passwords and limited login retries; Mitigates URL scanning; Disables file changes, REST/JSON request, XML requests, and oEmbed requests; Validates HTTP headers; Apply CORS rules to API requests and specific URLs; Performs risk assessment based on internal rules and (6) third-party services.
+
+#### Table of Contents
+
++   [Security Settings](#security-settings)
++   [Server Side CORS](#server-side-cors)
++   [Content Security Assistant](#content-security-sssistant)
++   [Risk Assessment](#risk-assessment)
 
 - - -
 
@@ -56,6 +65,9 @@ REST (REpresentational State Transfer) API (Application Program Interface) - Thi
 
 __Disable XML-RPC__  
 XML (eXtensible Markup Language) RPC (Remote Procedure Call) - XML-RPC may be used to attempt unauthorized access or to overload the site in a DDoS attack. Disable if XML-RPC is not needed.
+
++   XML-RPC Disabled
++   Non-RPC XML Requests
 
 __Disable RSS/ATOM Feeds__  
 RSS/ATOM URLs may be used to attempt unauthorized access or to overload the site in a DDoS attack. Disable if RSS/ATOM feeds are not needed.
@@ -117,7 +129,8 @@ These options implement basic CORS security at the server level helping to preve
 +   Validate this site's origin to its IP address
 
 __CORS Required URIs__
-Require CORS security checks on these URIs, blocking access from unknown origins. For example, if the 'Use referring URL if no origin' option is enabled, and '/category' is entered here, category pages cannot be accessed directly but only from links from the site (with a valid referrer).
+Require CORS security checks on these URIs, blocking access from unknown origins. For example, if the 'Use referring URL if no origin' option is enabled, and '/wp-admin/' is entered here, admin pages cannot be accessed directly but only from links from the site (with a valid referrer) after logging in.
+Recommended: /wp-admin/, /wp-includes/, /wp-content/uploads/, but testing is important.
 
 __CORS Origin Whitelist__  
 Allow API access from specific origin domains only. Enter origin URLs, 1 per line beginning with 'http://' or 'https://, or simply the ending domain name (e.g. 'http://api.trusted_domain.com' or '.trusted_domain.com').
@@ -181,9 +194,6 @@ __Multiple RA Providers__
 +   *Average*
     +   Sum the resulting scores of each RA and calculate the average of the scores.  
 
-__Request Rate Limit__  
-Limit the number of requests from the same source over a 10 minute period, blocking access, if exceeded, for up to 12 hours. This should be a number exceeding what would be considered normal for a human, but take into consideration legitimate scanning bots that may scan your entire site.
-
 __Register Risk API__  
 This API may be used to (externally) redirect high-risk requests to be blocked and reported.
 
@@ -194,6 +204,9 @@ This API may be used to (externally) redirect high-risk requests to be blocked a
 
 __IP Block List__  
 When an IP address is blocked, save it to a block list file (ip_block_list.conf) in your WordPress root folder. This file may be used by your server or router to block requests before reaching WordPress.
+
+__Request Rate Limit__  
+Limit the number of requests from the same IP source over a 10 minute period, blocking access, if exceeded, for up to 12 hours. This should be a number exceeding what would be considered normal for a human, but take into consideration legitimate scanning bots that may scan your entire site.
 
 __Banned IP Addresses__  
 Treat additional IP addresses as high-risk (banned).
@@ -208,7 +221,7 @@ Clear/reset risk tracking for this IP address.
 
 __*Actions & Filters*__
 
-*register_{$type}* - Allows actors to trigger a risk event. $type = fraud, threat, abuse, risk, or 'concern'.
+*register_{$type}* - Allows actors to trigger a risk event. $type = fraud, threat, abuse, risk, or concern.
 
     do_action('eacDoojigger_register_threat',$message,$score,$http_status);
 
@@ -224,7 +237,11 @@ __*Actions & Filters*__
 
     add_action('eacDoojigger_risk_assessment_result',function($ra_data) {...});
 
-*risk_assessment_report* - Allows actors to process a registered risk event.
+*risk_assessment_blocked* - Allows actors to process a risk event from internally registered or 3rd-party provider(s) when the event results in denied access.
+
+	add_action('eacDoojigger_risk_assessment_blocked', function($ipAddress,$ra_data,) {...});
+
+*risk_assessment_report* - Allows actors to process an internally registered risk event when the event results in denied access. May be used to report the event to a 3rd-party without reporting 3rd-party results.
 
 	add_action('eacDoojigger_risk_assessment_report', function($ipAddress,$registered,$threshold,$limit) {...});
 
@@ -248,9 +265,12 @@ __*Actions & Filters*__
 
 	add_filter('eacDoojigger_risk_api_register_request', function($authorized) {...});
 
-##### RA (AbuseIPDB)
+##### RA ([AbuseIPDB])
 
 A project dedicated to helping combat abusive activity on the internet. This API utilizes the  AbuseIPDB database to block access based on the *abuse confidence level*.
+
+__Priority__
+Priority (1-9) controls the execution order of multiple Risk Assessment providers.
 
 __API Key__  
 Your AbuseIPDB API Key enables IP abuse detection and reporting.
@@ -258,9 +278,12 @@ Your AbuseIPDB API Key enables IP abuse detection and reporting.
 __Abuse Reporting__  
 Report abuse attempts. File : create a CSV file that can be manually reviewed and uploaded. API : automatically transmit abuses through the AbuseIPDB API.
 
-##### RA (FraudGuard)
+##### RA ([FraudGuard])
 
 A service designed to provide an easy way to validate usage by continuously collecting and analyzing real-time internet traffic. This API utilizes the FraudGuard database to block access based on the *fraud risk level*.
+
+__Priority__
+Priority (1-9) controls the execution order of multiple Risk Assessment providers.
 
 __API Username__  
 Your FraudGuard username & password enables IP fraud detection.
@@ -271,9 +294,22 @@ Your FraudGuard username & password enables IP fraud detection.
 __Subscription Plan__  
 Your plan information is used to determine the API version & features and to guide the rate limiting rules.
 
-##### RA (IpGeoLocation)
+##### RA ([iPASIS])
+
+IPASIS detects bots, fake users, and fraudulent interactions using advanced IP and email intelligence. This API uses IP lookup and calculates the risk score based on tor, proxy, vpn, abuse and/or hosting signals.
+
+__Priority__
+Priority (1-9) controls the execution order of multiple Risk Assessment providers.
+
+__API Key__  
+Your iPASIS API Key enables IP risk detection.
+
+##### RA ([IpGeoLocation])
 
 IpGeoLocation provides geographical information about website visitors with any IPv4 or IPv6 address as well as a threat score with all paid plans. This API utilizes the IpGeoLocation database to block access based on the *threat score*.
+
+__Priority__
+Priority (1-9) controls the execution order of multiple Risk Assessment providers.
 
 __API Key__  
 Your IpGeoLocation API Key enables IP threat detection.
@@ -281,6 +317,45 @@ Your IpGeoLocation API Key enables IP threat detection.
 __Subscription Plan__  
 Your plan information is used to determine the API features and to guide the rate limiting rules.
 
+##### RA ([IPQualityScore])
+
+Check IP Fraud Scores Instantly with Real-Time Risk Analysis. Lookup IP scores for any IPv4 or IPv6 address. Detect high risk IP addresses and check IP fraud scores with accurate results worldwide.
+
+__Priority__
+Priority (1-9) controls the execution order of multiple Risk Assessment providers.
+
+__API Key__  
+Your IPQS API Key enables IP risk detection.
+
+##### RA ([Scamalytics])
+
+The Scamalytics IP Fraud Risk API provides real-time risk assessments for any IP address, combining Scamalytics proprietary fraud intelligence with data from 10+ trusted external sources.
+
+__Priority__
+Priority (1-9) controls the execution order of multiple Risk Assessment providers.
+
+__API Username__  
+Enter your Scamalytics Username to enable IP fraud detection.
+
+__API Key__  
+Enter your Scamalytics API Key to enable IP fraud detection.
+
+
+#### Cloudflare Users
+
+See the [{eac}Cloudflare Doololly] to create and update a Cloudflare IP blacklist and security rule using risk assessment results.
+
+When a request is blocked by the {eac}Doojigger Risk Assessment process, add the remote IP address to the Cloudflare blacklist to prevent further access to the site. This creates or updates a Cloudflare IP list (Account → Configurations → Lists) and adds a security rule (Zone → Security → Security Rules) to block the list.
+Note: To use an existing IP list, add `[{eac}Cloudflare]` to its description.
+
+
+[AbuseIPDB]:			https://www.abuseipdb.com/user/165095
+[FraudGuard]:			https://www.fraudguard.io
+[iPASIS]:				https://www.ipasis.com/
+[IpGeoLocation]:		https://www.ipgeolocation.io
+[IPQualityScore]:		https://ipqualityscore.com/?r=11946441
+[Scamalytics]:			https://www.scamalytics.com/
+[cloudflare.doololly]:  https://github.com/EarthAsylum/eacCloudflare
 
 ### Screenshots
 
