@@ -90,10 +90,11 @@ __Disable Site URIs__
 
 __Block IP Addresses__
 - Block specific IP addresses or host/referrer names. Enter addresses or subnets 1 per line.
-
+```
     192.168.100.1 or 192.168.100.0/16  
     2001:0db8:85a3:08d3:1319:8a2e:0370:7334  
     maliciousdomain.com  
+```
 
 __Global Cookie Flags__  
 
