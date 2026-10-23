@@ -76,8 +76,7 @@ __Disable oEmbed exchange__
 - oEmbed is a format for allowing an embedded representation of a URL on third party sites.
 
 __Suspicious Activity__
-
-Options to flag what may be suspicious activity, such as repeated scanning of invalid URLs (404) or URLs that reveal sensitive data (user names). '404 Page Not Found' is treated as a low-level 'concern' where allowed to a limited number of times based on the Risk Assessment limit and threshold. 'Hide Author Pages' delivers a '404 not found' (treated as above) for any author pages, and removes the author user name from the URLs.
+- Options to flag what may be suspicious activity, such as repeated scanning of invalid URLs (404) or URLs that reveal sensitive data (user names). '404 Page Not Found' is treated as a low-level 'concern' where allowed to a limited number of times based on the Risk Assessment limit and threshold. 'Hide Author Pages' delivers a '404 not found' (treated as above) for any author pages, and removes the author user name from the URLs.
 
 __Require HTTP Headers__
 - Require the presence of an HTTP header in all requests. If your web site is behind a CDN or proxy (e.g. CloudFlare), you may be able to use a CDN-specific (or custom) http header and verify its existance to block any attempt to bypass the CDN. You may enter the header name or header:value to validate a specific value.
