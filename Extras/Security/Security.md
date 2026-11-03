@@ -8,7 +8,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       22-Oct-2026  
+Last Updated:       30-Oct-2026  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
 Requires EAC:       3.3  
@@ -23,7 +23,7 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 
 The Security Extension of {eac}Doojigger enables general security options, Server-Side CORS (Cross-Origin Resource Sharing), and Risk Assessment tools providing a general-purpose, effective, and easy to use "firewall" to your WordPress site.
 
-Live traffic monitoring; Blocks malicious requests and brute-force attacks; Enforces strong passwords and limited login retries; Mitigates URL scanning; Disables file changes, REST/JSON request, XML requests, and oEmbed requests; Validates HTTP headers; Apply CORS rules to API requests and specific URLs; Performs risk assessment based on internal rules and (6) third-party services.
+Live traffic monitoring; Blocks malicious requests and brute-force attacks; Enforces strong passwords and limited login retries; Mitigates URL scanning; Disables file changes, REST/JSON request, XML requests, and oEmbed requests; Validates HTTP headers; Apply CORS rules to API requests and specific URLs; Performs risk assessment based on internal rules and any of six third-party services.
 
 #### Table of Contents
 
@@ -185,7 +185,7 @@ __Risk Assessment Limit__
 
 Block access to the web site based on a risk assessment level of n or higher.
 
-__Risk Assignment Threshold__
+__Risk Assessment Threshold__
 
 Block access (and report) after an IP address has been tagged (internally) at least n times in a 12 hour period.
 
@@ -198,14 +198,19 @@ __Multiple RA Providers__
 +   *Average*
     +   Sum the resulting scores of each RA and calculate the average of the scores.  
 
-__Register Risk API__
+__Risk Assessment APIs__
 
-This API may be used to (externally) redirect high-risk requests to be blocked and reported.
++   *Asynchronous Assessment*
+    +   Performs the risk assessment via REST api rather than inline with the page load. For nefarious visitors, this means that the first request will be allowed but subsequent requests may be blocked. But, for legitimate visitors, page loads will be faster.
 
++   *Remote API Enabled*
+    +   This API may be used to (externally) redirect high-risk requests to be blocked and reported.
+```
     /wp-json/eacDoojigger/v1/register_fraud?score=nn  
     /wp-json/eacDoojigger/v1/register_threat?score=nn  
     /wp-json/eacDoojigger/v1/register_abuse?score=nn  
     /wp-json/eacDoojigger/v1/register_risk?score=nn  
+```
 
 __IP Block List__
 - When an IP address is blocked, save it to a block list file (ip_block_list.conf) in your WordPress root folder. This file may be used by your server or router to block requests before reaching WordPress.
