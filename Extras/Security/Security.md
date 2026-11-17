@@ -8,10 +8,10 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       30-Oct-2026  
+Last Updated:       17-Nov-2026  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
-Requires EAC:       3.3  
+Requires EAC:       3.3.4  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
@@ -37,25 +37,32 @@ Live traffic monitoring; Blocks malicious requests and brute-force attacks; Enfo
 #### Security Settings
  
 __Change Login URI__
-- Security by obscurity: Change the name of the well-known 'wp-login'. Users must login at this url before accessing the WordPress dashboard.
+
+Security by obscurity: Change the name of the well-known 'wp-login'. Users must login at this url before accessing the WordPress dashboard.
 
 __Add Secure Nonce__
-- Add and verify a hidden 'number-used-once' security token to the login/reset forms to block malicious attacks.
+
+Add and verify a hidden 'number-used-once' security token to the login/reset forms to block malicious attacks.
 
 __Password Policy__
-- Password policies for user profiles (enforce strong passwords).
+
+Password policies for user profiles (enforce strong passwords).
 
 __Account Login Attempts__
-- Lock the user account after n login attempts (0 = unlimited).
+
+Lock the user account after n login attempts (0 = unlimited).
 
 __Account Lock Time__
-- Lock the user account for n minutes after failed login.
+
+Lock the user account for n minutes after failed login.
 
 __Disable File Changes__
-- WordPress supports online editing of theme and plugin code as well as automated core, theme, and plugin updates. These options disable editiing and file modifications. Disable file changes for everyday operation and enable when applying updates.
+
+WordPress supports online editing of theme and plugin code as well as automated core, theme, and plugin updates. These options disable editiing and file modifications. Disable file changes for everyday operation and enable when applying updates.
 
 __Disable REST Requests__
-- REST (REpresentational State Transfer) API (Application Program Interface) - This option hides API index lists and may disable WP Core API URLS, un-authenticated requests, or all REST API URLs. Additionally, JSON requests to non-api URLs (often used in attacks) can be blocked.
+
+REST (REpresentational State Transfer) API (Application Program Interface) - This option hides API index lists and may disable WP Core API URLS, un-authenticated requests, or all REST API URLs. Additionally, JSON requests to non-api URLs (often used in attacks) can be blocked.
 
 +   API Index List
 +   WordPress Core APIs
@@ -64,31 +71,39 @@ __Disable REST Requests__
 +   Non-REST JSON Requests
 
 __Disable XML-RPC__
-- XML (eXtensible Markup Language) RPC (Remote Procedure Call) - XML-RPC may be used to attempt unauthorized access or to overload the site in a DDoS attack. Disable if XML-RPC is not needed.
+
+XML (eXtensible Markup Language) RPC (Remote Procedure Call) - XML-RPC may be used to attempt unauthorized access or to overload the site in a DDoS attack. Disable if XML-RPC is not needed.
 
 +   XML-RPC Disabled
 +   Non-RPC XML Requests
 
 __Disable RSS/ATOM Feeds__
-- RSS/ATOM URLs may be used to attempt unauthorized access or to overload the site in a DDoS attack. Disable if RSS/ATOM feeds are not needed.
+
+RSS/ATOM URLs may be used to attempt unauthorized access or to overload the site in a DDoS attack. Disable if RSS/ATOM feeds are not needed.
 
 __Disable oEmbed exchange__
-- oEmbed is a format for allowing an embedded representation of a URL on third party sites.
+
+oEmbed is a format for allowing an embedded representation of a URL on third party sites.
 
 __Suspicious Activity__
-- Options to flag what may be suspicious activity, such as repeated scanning of invalid URLs (404) or URLs that reveal sensitive data (user names). '404 Page Not Found' is treated as a low-level 'concern' where allowed to a limited number of times based on the Risk Assessment limit and threshold. 'Hide Author Pages' delivers a '404 not found' (treated as above) for any author pages, and removes the author user name from the URLs.
+
+Options to flag what may be suspicious activity, such as repeated scanning of invalid URLs (404) or URLs that reveal sensitive data (user names). '404 Page Not Found' is treated as a low-level 'concern' where allowed to a limited number of times based on the Risk Assessment limit and threshold. 'Hide Author Pages' delivers a '404 not found' (treated as above) for any author pages, and removes the author user name from the URLs.
 
 __Require HTTP Headers__
-- Require the presence of an HTTP header in all requests. If your web site is behind a CDN or proxy (e.g. CloudFlare), you may be able to use a CDN-specific (or custom) http header and verify its existance to block any attempt to bypass the CDN. You may enter the header name or header:value to validate a specific value.
+
+Require the presence of an HTTP header in all requests. If your web site is behind a CDN or proxy (e.g. CloudFlare), you may be able to use a CDN-specific (or custom) http header and verify its existance to block any attempt to bypass the CDN. You may enter the header name or header:value to validate a specific value.
 
 __Block HTTP Headers__
-- Many bots or suspicious browsers include detectable http headers. Use this list to look for and block requests with any of these headers. You may enter the header name or header:value to block a specific value.
+
+Many bots or suspicious browsers include detectable http headers. Use this list to look for and block requests with any of these headers. You may enter the header name or header:value to block a specific value.
 
 __Disable Site URIs__
-- Certain site URIs should be unavailable or may present a security concern. This option allows you to block access to those URIs. Enter URIs, 1 per line, starting with '/'. For example '/category/name/' or just '/category'
+
+Certain site URIs should be unavailable or may present a security concern. This option allows you to block access to those URIs. Enter URIs, 1 per line, starting with '/'. For example '/category/name/' or just '/category'
 
 __Block IP Addresses__
-- Block specific IP addresses or host/referrer names. Enter addresses or subnets 1 per line.
+
+Block specific IP addresses or host/referrer names. Enter addresses or subnets 1 per line.
 ```
     192.168.100.1 or 192.168.100.0/16  
     2001:0db8:85a3:08d3:1319:8a2e:0370:7334  
@@ -104,13 +119,16 @@ __Global Cookie Flags__
 | SameSite (strict) | Cookies will only be sent in a first-party context and not be sent along with requests initiated by third party websites. |
 
 __Cookies to Exclude__
-- Exclude these cookies when applying flags. Cookies may need to be accessable from the browser as well as the server, or with both http and https, or by 3rd parties (often for tracking).
+
+Exclude these cookies when applying flags. Cookies may need to be accessable from the browser as well as the server, or with both http and https, or by 3rd parties (often for tracking).
 
 __WP Heartbeat Time__
-- Although not a security concern, WordPress pings the server every 15 to 60 seconds. This option can be used to slow it down and lessen resource usage.
+
+Although not a security concern, WordPress pings the server every 15 to 60 seconds. This option can be used to slow it down and lessen resource usage.
 
 __Disable Front-End Heartbeat__
-- Often the WordPress heartbeat ping is not needed on the site's public front-end. It can be disabled here but may be required by WordPress scheduled tasks or certain plugins and themes.
+
+Often the WordPress heartbeat ping is not needed on the site's public front-end. It can be disabled here but may be required by WordPress scheduled tasks or certain plugins and themes.
 
 - - -
 
@@ -119,7 +137,8 @@ __Disable Front-End Heartbeat__
 Cross-origin resource sharing (CORS) is a security mechanism that allows a web page to access resources from a different domain than the one that served the page.
 
 __CORS Options__
-- These options implement basic CORS security at the server level helping to prevent malicious activty from browser & non-browser sources.
+
+These options implement basic CORS security at the server level helping to prevent malicious activty from browser & non-browser sources.
 
 +   Apply CORS to REST requests
 +   Apply CORS to XML-RPC requests
@@ -135,13 +154,16 @@ Require CORS security checks on these URIs, blocking access from unknown origins
 Recommended: /wp-admin/, /wp-includes/, /wp-content/uploads/, but testing is important.
 
 __CORS Origin Whitelist__
-- Allow API access from specific origin domains only. Enter origin URLs, 1 per line beginning with 'http://' or 'https://, or simply the ending domain name (e.g. 'http://api.trusted_domain.com' or '.trusted_domain.com').
+
+Allow API access from specific origin domains only. Enter origin URLs, 1 per line beginning with 'http://' or 'https://, or simply the ending domain name (e.g. 'http://api.trusted_domain.com' or '.trusted_domain.com').
 
 __Allowed IP Addresses__
-- Allow these IP addresses regardless of origin domain. Enter 1 IPv4 or IPv6 address or subnet (CIDR) per line.
+
+Allow these IP addresses regardless of origin domain. Enter 1 IPv4 or IPv6 address or subnet (CIDR) per line.
 
 __CORS Exempt URIs__
-- Exclude site URIs from CORS security checks, allowing access from any origin. Enter URIs, 1 per line, beginning with /.
+
+Exclude site URIs from CORS security checks, allowing access from any origin. Enter URIs, 1 per line, beginning with /.
 
 - - -
 
@@ -150,10 +172,12 @@ __CORS Exempt URIs__
 Facilitates the creation of a comprehensive *Content Security Policy** (CSP) by adding a security nonce to script and style link tags.
 
 __CSP Nonce__
-- These options assist in building a CSP by adding a common, request-specific security nonce to source and in-line script tags and stylesheet link tags (excluding inline styles).
+
+These options assist in building a CSP by adding a common, request-specific security nonce to source and in-line script tags and stylesheet link tags (excluding inline styles).
 
 __CSP Action__
-- Use the 'eacDoojigger_content_security_policy' action to apply the "Content-Security-Policy" header or the 'eacDoojigger_security_nonce' filter to retreive the security nonce value.
+
+Use the 'eacDoojigger_content_security_policy' action to apply the "Content-Security-Policy" header or the 'eacDoojigger_security_nonce' filter to retreive the security nonce value.
 
 __*Actions & Filters*__
 
@@ -179,7 +203,7 @@ __*Actions & Filters*__
 
 Risk Assessment uses internal risk filters and optional RA provider extensions to obtain a risk level (0-100) based on IP address.
 
-If more than one RA extension is enabled, each will be used, according to the 'Multiple RA Providers' setting, until a risk level is obtained.
+If more than one RA extension is enabled, each will be used, according to the '*Multiple RA Providers*' setting, until a risk level is obtained.
 
 __Risk Assessment Limit__
 
@@ -188,6 +212,8 @@ Block access to the web site based on a risk assessment level of n or higher.
 __Risk Assessment Threshold__
 
 Block access (and report) after an IP address has been tagged (internally) at least n times in a 12 hour period.
+
+>   When a risk event is registered with a default score ('auto' or 0), *Risk Assessment Limit* is divided by *Risk Assessment Threshold* to get the single event score. That score is then multiplied by the weight of the event type (fraud=1.5, threat=1.25, abuse=1.0, risk=0.75, concern=0.5).
 
 __Multiple RA Providers__    
 
@@ -201,41 +227,78 @@ __Multiple RA Providers__
 __Risk Assessment APIs__
 
 +   *Asynchronous Assessment*
-    +   Performs the risk assessment via REST api rather than inline with the page load. For nefarious visitors, this means that the first request will be allowed but subsequent requests may be blocked. But, for legitimate visitors, page loads will be faster.
+
+Performs the risk assessment via REST api rather than inline with the page load. For nefarious visitors, this means that the first request will be allowed but subsequent requests may be blocked; but, for legitimate visitors, initial page loads will be slightly faster.
 
 +   *Remote API Enabled*
-    +   This API may be used to (externally) redirect high-risk requests to be blocked and reported.
+
+This API may be used to (externally) register high-risk requests to be blocked and reported (may be useful from proxy services like Cloudflare).
 ```
-    /wp-json/eacDoojigger/v1/register_fraud?score=nn  
-    /wp-json/eacDoojigger/v1/register_threat?score=nn  
-    /wp-json/eacDoojigger/v1/register_abuse?score=nn  
-    /wp-json/eacDoojigger/v1/register_risk?score=nn  
+    /wp-json/eacDoojigger/v1/register_{type}?score=nn&reason=...&status=nnn&ip=... 
 ```
++   `{type}` : fraud, threat, abuse, risk, or concern.
++   `score` : a number from 1 to 100 or "auto" representing the risk level.
++   `reason` : a single string providing the reason, used for logging. Underscores are replaced with spaces.
++   `status` : the http status to use if/when the request is blocked (default=403).
++   `ip` : override the remote IP address.
 
 __IP Block List__
-- When an IP address is blocked, save it to a block list file (ip_block_list.conf) in your WordPress root folder. This file may be used by your server or router to block requests before reaching WordPress.
+
+When an IP address is blocked, save it to a block list file (ip_block_list.conf) in your WordPress root folder. This file may be used by your server or router to block requests before reaching WordPress.
 
 __Request Rate Limit__
-- Limit the number of requests from the same IP source over a 10 minute period, blocking access, if exceeded, for up to 12 hours. This should be a number exceeding what would be considered normal for a human, but take into consideration legitimate scanning bots that may scan your entire site.
+
+Limit the number of requests from the same IP source over a 10 minute period, blocking access, if exceeded, for up to 12 hours. This should be a number exceeding what would be considered normal for a human, but take into consideration legitimate scanning bots that may scan your entire site.
 
 __Banned IP Addresses__
-- Treat additional IP addresses as high-risk (banned).
+
+Treat additional IP addresses as high-risk (banned).
 
 __Whitelist IP Addresses__
-- Allow these IP addresses regardless of risk assessment. 
 
->   When an allow list file (ip_allow_list.conf) is found in your WordPress root folder, the content is read and parsed for allowed IP addresses, overriding the risk assessment.
+Allow these IP addresses regardless of risk assessment. 
+
+>   When an allow list file (`ip_allow_list.conf`) is found in your WordPress root folder, the content is read and parsed for allowed IP addresses, overriding the risk assessment.
 
 __Clear IP Address__
-- Clear/reset risk tracking for this IP address.
+
+Clear/reset risk tracking for this IP address.
+
+__*URL Parameters & HTTP Headers*__
+
+In addition to (and independent of) the above wp-json *Remote API*, url parameters and http headers may be used to register high-risk requests.
+
++   Add a query value to any url:
+```
+    ?register_{type}={score};{reason};{status}
+```
++   Add an http request header:
+```
+    X-Register-{type}: "{score};{reason};{status}"
+```
++   `{type}` : fraud, threat, abuse, risk, or concern.
++   `{score}` : a number from 1 to 100 or "auto" representing the risk level.
++   `{reason}` : a single string providing the reason, used for logging. Underscores are replaced with spaces.
++   `{status}` : the http status to use if/when the request is blocked (default=403).
+
++   `X-{type}-Assessment-Score` (backward compatible) may be used as an alternative to the `X-Register-{type}` header.
+
+For example, I have the following in my Apache config files to block access to invalid file extensions. This will redirect the request to the WordPress index file, register the threat and result in a `400 Bad Request` response. If repeated, this will eventually block the IP address.
+```
+	RewriteCond %{REQUEST_URI} (\.)(env|log|bak|sql|db|ini|conf|inc|git|dist|yml|yaml|svn|sh|crt|key|aws)$ [NC]
+	RewriteRule .* /index.php [E=FW_BLOCKED:auto;illegal_file_type;400,L]
+
+	RequestHeader set X-Register-Threat "%{FW_BLOCKED}e" env=FW_BLOCKED
+```
+\* *Note*: In this case only, 'Fraud' and 'Threat' will abort the request regardless of the score, whereas 'Abuse', 'Risk' and 'concern' register the score and only abort when the score reaches the *Risk Assessment Limit*. In all cases, future requests are only blocked when the score reaches the limit.
 
 __*Actions & Filters*__
 
-*register_{$type}* - Allows actors to trigger a risk event. $type = fraud, threat, abuse, risk, or concern.
+*register_{type}* - Allows actors to trigger a risk event. `{type}` = fraud, threat, abuse, risk, or concern.
 
     do_action('eacDoojigger_register_threat',$message,$score,$http_status);
 
-*risk_assessment* - Allows actors to trigger a risk assessment.
+*risk_assessment* - Allows actors to trigger a risk assessment (normally triggered by the `wp_headers` filter).
 
     do_action('eacDoojigger_risk_assessment');
 
@@ -275,9 +338,9 @@ __*Actions & Filters*__
 
 	add_filter('eacDoojigger_risk_assessment_provider', function($ra_data) {...});
 
-*risk_api_register_request* - Allows actors to authorize a risk api event.
+*register_risk_api_auth* - Allows actors to authorize and process a risk api event.
 
-	add_filter('eacDoojigger_risk_api_register_request', function($authorized) {...});
+	add_filter('eacDoojigger_risk_api_register_request', function($authorized,$request) {...});
 
 ##### RA ([AbuseIPDB])
 
