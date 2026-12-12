@@ -8,7 +8,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       06-Sep-2026  
+Last Updated:       12-Dec-2026  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
 Requires EAC:       3.1.2  
@@ -62,15 +62,15 @@ _doojigger_ (n)
 
 _doololly_ (n)
 1. Any nameless small object, typically some form of gadget.
-2. *An extension added to a Doojigger *
+2. *A drop-in module added to a Doojigger plugin*
 
 _doohickey_ (n)
 1. A thing (used in a vague way to refer to something whose name one does not know or cannot recall).
-2. *A Doololly packaged as its own standalone plugin*
+2. *A Doololly packaged as its own standalone add-on plugin*
 
 _doodad_ (n)
 1. Something, especially a small device or part, whose name is unknown or forgotten.
-2. *A shared helper or trait included with a Doojigger*
+2. *A shared helper or trait included with a Doojigger or Doololly*
 
 
 - - -
