@@ -8,10 +8,10 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       06-Sep-2026  
+Last Updated:       13-Dec-2026  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
-Requires EAC:       3.3  
+Requires EAC:       3.4  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
@@ -74,13 +74,12 @@ Then declare your extension class by extending `\EarthAsylumConsulting\abstract_
         public function __construct($plugin)
         {
             parent::__construct($plugin, self::ALLOW_ALL);
-
-            add_action('admin_init', function()
-            {
-                $this->registerExtension( $this->className );
-                // Register plugin options when needed
-                $this->add_action( "options_settings_page", array($this, 'admin_options_settings') );
-            });
+        }
+        public function initialize(): void
+        {
+            if ( ! parent::initialize() ) return; // disabled
+    		$this->registerExtension( $this->className );
+            $this->add_action( "options_settings_page", array($this, 'admin_options_settings') );
         }
         public function admin_options_settings()
         {
@@ -89,9 +88,6 @@ Then declare your extension class by extending `\EarthAsylumConsulting\abstract_
                     ...option meta data...
                 ]
             );
-        }
-        public function initialize()
-        {
         }
         public function addActionsAndFilters()
         {
@@ -133,9 +129,9 @@ The main plugin will then:
 
 #### Registering The Extension
 
-The extension must register itself in the constructor with:
+The extension should register itself in the constructor or initialize method with:
 
-    $this->registerExtension( [$this->className, {admin_tab_name}], [option meta data] );
+    $this->registerExtension( [$this->className, {admin_tab_name}] );
 
 +   Registers `{classname}_extension_enabled` option for this extension.
 +   Registers extension options with 'Enabled' checkbox option.
@@ -143,30 +139,26 @@ The extension must register itself in the constructor with:
 
 If the 1st argument is a string or 'true' (not an array and not another extension name), the options will be added to the 'General' tab:
 
-    $this->registerExtension( $this->className, [option meta data] );
+    $this->registerExtension( $this->className );
     /* or true is equivalent to $this->className */
-    $this->registerExtension( true, [option meta data] );
+    $this->registerExtension( true );
 
 Equivalent to:
 
-    $this->registerExtension( [$this->className, 'general'], [option meta data] );
+    $this->registerExtension( [$this->className, 'general'] );
 
 The 1st argument may be replaced with another extension's name to append options to that extension & tab:
 
-    $this->registerExtension( 'debugging', [...additional debugging options] );
+    $this->registerExtension( 'debugging' );
 
-if the extension has no options/settings to register, the array may be omitted:
-
-    $this->registerExtension( [$this->className, {admin_tab_name}]);
-
-if the extension has no options/settings to register AND wants no 'Enabled' option (the extension is essentially invisible):
+if the extension wants no 'Enabled' option (the extension is essentially invisible):
 
     $this->registerExtension( false );
 
 if the extension has options/settings to register BUT wants no 'Enabled' option:
 
     $this->enable_option = false; // <- before registerExtension();
-    $this->registerExtension( [$this->className, {admin_tab_name}], [option meta data] );
+    $this->registerExtension( [$this->className, {admin_tab_name}] );
 
 Since version 3.0, both the tab name and the 'Enabled' option may be coded as a constants:
 
@@ -174,6 +166,7 @@ Since version 3.0, both the tab name and the 'Enabled' option may be coded as a 
 	 * @var string to set default tab name
 	 */
     const TAB_NAME      = 'General';
+
 	/**
 	 * @var string|array|bool to set (or disable) default group display/switch
 	 * 		false 		disable the 'Enabled'' option for this group
@@ -182,9 +175,9 @@ Since version 3.0, both the tab name and the 'Enabled' option may be coded as a 
 	 */
     const ENABLE_OPTION = false;
 
-It is rare that extension options are needed anywhere but within the plugin's administrator settings page. It is optimal, **preferable**, and just good practice to use the just-in-time `options_settings_page` *action*, within the `admin_init` *action*, that is fired right before rendering the settings html page.
+It is rare that extension options are needed anywhere but within the plugin's administrator settings page. It is optimal and **preferable** to use the just-in-time `options_settings_page` *action* that is fired right before rendering the settings html page. This should be set within the `admin_init` *action*, from the `initialize()` method.
 
-    public function __construct(array $header)
+    public function initialize()
     {
         add_action('admin_init', function()
         {
@@ -278,7 +271,7 @@ to register additional options (after $this->registerExtension(...)).
 
 If a constant 'VERSION' is set, automatic version checking and update methods may be used.
 
-    const VERSION   = '22.0915.1';
+    const VERSION   = '26.1201.1';
 
 >   Version format shown, a [Calendar Versioning](https://calver.org/) variation: `YY.MMDD.s` (year.monthday.sequence). [Semantic versioning](https://semver.org/): `Mj.Mn.p` (major.minor.patch) works just as well.
 
@@ -441,11 +434,13 @@ This extension can also provide automatic updating.
 >   See [Automatic Updates](/automatic-updates/) (found in the */Extras/AutoUpdate/readme.txt* file).
 
 
-#### Skeleton/Framework 
+#### Skeleton/Framework/Template
 
-There is a complete, functional *myAwesomeExtension* skeleton with these examples in the *Extras/Extensions* folder of {eac}Doojigger that you can use to build your extensions by simply changing the namespace name, plugin name, extension name, and adding your own code.
+There is a complete, functional *myAwesomeExtension* skeleton with these examples in the *Extensions* folder of [{eac}Doojigger Extras] as well as the *myAwesomDoohickey* template in the *(Starter Template)* folder that you can use to build your extensions by simply changing the namespace name, plugin name, extension name, and adding your own code.
 
 There is also a fully functional *myFunctions* extension plugin in the *Extras/Extensions* folder intended to be used to replace (or augment) a custom theme `functions.php`, with optional custom stylesheet and javascript.
+
+[{eac}Doojigger Extras]:	https://github.com/EarthAsylum/docs.eacDoojigger/tree/main/Extras
 
 
 ### Screenshots
