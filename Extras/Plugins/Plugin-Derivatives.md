@@ -8,10 +8,10 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       02-Sep-2026  
+Last Updated:       13-Dec-2026  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
-Requires EAC:       3.0  
+Requires EAC:       3.4  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
@@ -182,8 +182,6 @@ Then declare your class...
 
     class myAwesomePlugin extends \EarthAsylumConsulting\abstract_context
 
-\* note: *use of abstract_context_self and abstract_context_wp has been depreciated in version 2.0 and removed in version 3.0 in lieu of the `AutoUpdate` option in the plugin loader.*
-
 To incorporate any of the {eac}Doojigger traits, simply use them next...
 
     use \EarthAsylumConsulting\Traits\standard_options;
@@ -198,21 +196,16 @@ Within your constructor, you must call the parent constructor passing the `$head
 
     parent::__construct($header);
 
-Then you can register any plugin options ([option meta data](#plugin-option-meta-data)), activation/deactivation hooks, install and version-update hooks...
+Then, in the `initialize()` method, you can register any plugin options/fields ([option meta data](#plugin-option-meta-data)), activation/deactivation hooks, install and version-update hooks...
 
     $this->registerPluginOptions('plugin_settings', [ {option meta data} ]);
 
-It is rare that plugin options are needed anywhere but within the plugin's administrator settings page. It is both optimal and good practice to register your settings within a test for the page using `$this->isSettingsPage()`...
+It is rare that plugin option fields are needed anywhere but within the plugin's administrator settings page. It is both optimal and good practice to register your settings using the just-in-time `options_settings_page` *action* that is fired right before rendering the settings html page.
 
-    if ($this->isSettingsPage())
+    public function initialize()
     {
-        $this->registerPluginOptions('plugin_settings', [ {option meta data} ]);
-    }
+		parent::initialize();
 
-Or, *preferably*, you may use the just-in-time `options_settings_page` *action* that is fired right before rendering the settings html page.
-
-    public function __construct(array $header)
-    {
         if ($this->is_admin())
         {
             $this->add_action( "options_settings_page", array($this, 'admin_options_settings') );
@@ -235,7 +228,7 @@ Once all plugins are loaded (when WordPress triggers the `plugins_loaded` action
 +   Call the `addShortcodes()` method.
 +   Fire the `myAwesomePlugin_ready` action.
 
-Your plugin may define any methods or actions to respond to these.
+Your plugin may define any methods or actions to respond to these, giving you fine-tooth control of the load cycle.
 
 If your plugin class implements the `initialize()`, the `addActionsAndFilters()`, the `addShortcodes()`, and/or the `__destruct()` methods, it *must* call the corresponding parent method.
 
@@ -251,25 +244,44 @@ If your plugin class implements the `initialize()`, the `addActionsAndFilters()`
         public function __construct(array $header)
         {
             parent::__construct($header);
-
-            $this->logAlways('version '.$this->getVersion().' '.wp_date('Y-m-d H:i:s',filemtime(__FILE__)),__CLASS__);
+    
+            $this->logInfo('version '.$this->getVersion().' '.wp_date('Y-m-d H:i:s',filemtime(__FILE__)),__CLASS__);
 
             if ($this->is_admin())
             {
-                // Register plugin options
-                $this->add_action( "options_settings_page",         array($this, 'admin_options_settings') );
-
                 // When this plugin is activated
-                register_activation_hook($header['PluginFile'],     array($this, 'admin_plugin_activated') );
-
+                register_activation_hook($header['PluginFile'],		array($this, 'admin_plugin_activated') );
+    
                 // When this plugin is deactivated
-                register_deactivation_hook($header['PluginFile'],   array($this, 'admin_plugin_deactivated') );
-
-                // When this plugin is installed ('myAwesomePlugin_version_installed')
-                $this->add_action( 'version_installed',             array($this, 'admin_plugin_installed'), 10, 3);
-
+                register_deactivation_hook($header['PluginFile'],	array($this, 'admin_plugin_deactivated') );
+    
+                // When this plugin is installed
+                $this->add_action( 'version_installed', 			array($this, 'admin_plugin_installed'), 10, 3);
+    
                 // When this plugin is updated ('myAwesomePlugin_version_updated')
-                $this->add_action( 'version_updated',               array($this, 'admin_plugin_updated'), 10, 3 );
+                $this->add_action( 'version_updated', 				array($this, 'admin_plugin_updated'), 10, 3 );
+            }
+        }
+
+        /**
+         * Called after instantiating and loading extensions
+         *
+         * @return	void
+         */
+        public function initialize(): void
+        {
+			if ( ! parent::initialize() ) return; // disabled
+    
+            if ($this->is_admin())
+            {
+                // Register plugin options/fields
+                $this->add_action( "options_settings_page", 		array($this, 'admin_options_settings') );
+    
+                // Add contextual help
+                $this->add_action( 'options_settings_help', 		array($this, 'admin_options_help') );
+    
+                // used by optionExport in standard_options trait to process export url (admin_post)
+                $this->standard_options('optionExport_action');
             }
         }
 
@@ -285,11 +297,6 @@ If your plugin class implements the `initialize()`, the `addActionsAndFilters()`
                     'restoreOptions'
                 ]
             ));
-        }
-
-        public function initialize(): void
-        {
-            parent::initialize();
         }
 
         public function addActionsAndFilters(): void
@@ -346,7 +353,7 @@ Then add the method to create your help content...
 
 #### Plugin Option Meta Data
 
-Option Meta Data is an array of arrays defining options/settings that can be updated from the plugin's 'settings' page. Each option name is automatically prefixed with the plugin name (e.g. 'myAwesomePlugin').
+Option Meta Data is an array of arrays defining options/settings fields that can be updated from the plugin's 'settings' page.
 
 An option is defined as:
 
@@ -371,11 +378,13 @@ An option is defined as:
 >   See [Using {eac}Doojigger}](/using-doojigger/) (found in the /Extras/UsingDoojigger/readme.txt file) for details and examples
 
 
-#### Skeleton/Framework
+#### Skeleton/Framework/Template
 
-There is a complete, functional *myAwesomePlugin* skeleton of these examples in the *Extras/Plugins* folder of {eac}Doojigger that you can use to build your plugin by simply changing the namespace name, plugin name, and adding your own code.
+There is a complete, functional *myAwesomePlugin* skeleton of these examples in the *Plugins* folder of [{eac}Doojigger Extras] as well as the *myAwesomDoojigger* template in the *(Starter Template)* folder that you can use to build your plugin by simply changing the namespace name, plugin name, and adding your own code.
 
-There is also a fully functional *myFunctions* extension plugin in the *Extras/Extensions* folder intended to be used to replace (or augment) a custom theme `functions.php`, with optional custom stylesheet and javascript.
+There is also a fully functional *myOptionsTest* Doojigger plugin in the *Extras/OptionMetaData* folder intended to provide detailed examples of option-meta data (fields) and the hooks/callbacks used for processing fields.
+
+[{eac}Doojigger Extras]:	https://github.com/EarthAsylum/docs.eacDoojigger/tree/main/Extras
 
 
 ### Screenshots
