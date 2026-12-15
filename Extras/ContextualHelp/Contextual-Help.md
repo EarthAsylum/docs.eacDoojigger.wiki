@@ -8,10 +8,10 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       02-Sep-2026  
+Last Updated:       14-Dec-2026  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
-Requires EAC:       2.5  
+Requires EAC:       3.4  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
@@ -35,11 +35,11 @@ To use contextual help, first, when defining your plugin class, `use` the plugin
         ...
     }
 
-Second, in your class _constructor method, add the action to call your rendering function...
+Second, in your class `initialize()` method, add the action to call your rendering function...
 
-    public function __construct(array $header)
+    public function initialize()
     {
-        parent::__construct($header);
+        parent::initialize();
 
     	add_action('admin_init', function()
         {
@@ -103,7 +103,6 @@ Enable or disable the help system (and field-level help) or check if help system
 
     $this->pluginHelpEnabled(bool [,bool]);
     if ( $this->pluginHelpEnabled() ) {...}
-
 
 
 Add help content:
