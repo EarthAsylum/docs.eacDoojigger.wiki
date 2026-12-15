@@ -8,10 +8,10 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       12-Sep-2026  
+Last Updated:       14-Sep-2026  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
-Requires EAC:       3.3  
+Requires EAC:       3.4  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
@@ -64,7 +64,7 @@ You may use `$this->get_network_option()` or `$this->is_network_option()` to acc
 
 For a 'Doololly' (extension), the following methods may be used, using the same format as above.
 
-In the extension's `__construct()` method, the extension must register itself with the base plugin. In doing so, it can also register options using:
+In the extension's `__construct()` or `initialize()` method, the extension must register itself with the base plugin. In doing so, it can also register options using:
 
     $this->registerExtension( {option_group}, {option_meta} );
 
@@ -85,8 +85,10 @@ __Optimizing Option Registration__
 
 It is rare that plugin or extension options are needed anywhere but within the plugin's administrator settings page. The preferred method to register your settings is to use the just-in-time `options_settings_page` *action*, within the `admin_init` *action*, that is fired right before rendering the settings html page.
 
-    public function __construct(array $header)
+    public function initialize()
     {
+		if ( ! parent::initialize() ) return; // disabled
+
         add_action('admin_init', function()
         {
             // register the extension
