@@ -8,7 +8,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       13-Dec-2026  
+Last Updated:       14-Dec-2026  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
 Requires EAC:       3.4  
@@ -360,7 +360,7 @@ Arguments to the filter or shortcode may be passed as a comma-delimited string a
 
 Adding contextual help to your extension, through the WordPress help system, is easy using the methods built into {eac}Doojigger...
 
-In your `__constructor()` method, add the `options_settings_help` action...
+In your `initialize()` method, add the `options_settings_help` action...
 
     $this->add_action( 'options_settings_help', array( $this, 'admin_options_help') );
 
@@ -387,11 +387,11 @@ If you want your extension help to only appear on the extension tab, use the `is
 Extensions may implement a debugging filter to provide debugging/state information:
 
     /*
-     * filter {pluginname}_debugging get debugging information
+     * filter eacDoojigger_debugging get debugging information
      * param    array   current array
      * return   array   extended array with [ extension_name => [key=>value array] ]
      */
-    add_filter( '{pluginname}_debugging', array($this, 'my_debugging'));
+    add_filter( 'eacDoojigger_debugging', array($this, 'my_debugging'));
 
     public function my_debugging($debugging_array)
     {
