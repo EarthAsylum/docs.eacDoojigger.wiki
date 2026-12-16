@@ -8,7 +8,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       14-Sep-2026  
+Last Updated:       16-Dec-2026  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
 Requires EAC:       3.4  
@@ -100,7 +100,8 @@ It is rare that plugin or extension options are needed anywhere but within the p
 
     public function admin_settings_page()
     {
-        $this->registerPluginOptions( [ 'plugin_settings' , 'general' ], {option_meta} );
+        // register the extension options
+        $this->registerExtensionOptions( [ 'plugin_settings' , 'general' ], {option_meta} );
     }
 
 
@@ -270,7 +271,7 @@ The *network* attribute can be used on multisite installations to share or limit
 
 +   `'network' => true`
 When set by the network administrator, the value(s) set are used by each site in the network. The field is shown but always disabled on network sites. *Site administrators cannot set this option.*
-+   `'network' => 'override`
++   `'network' => 'override'`
 When set by the network administrator, the value(s) set are used by each site in the network. The field is shown but only disabled on network sites when there is a value set by the network administrator. *Site administrators can only set this option if the network administrator has not.*
 +   `'network' => 'merge'`
 The values set by the network administrator are merged with the value set by the site administrator. *Site administrators cannot disable or remove values set by the network administrator.*
@@ -312,7 +313,7 @@ __Other Values__
 
 __File Upload__
 
-> When using `'type' => 'file'` to upload a file, the default sanitation method uploads the file and processes it through `wp_handle_upload()`, placing the file in your `uploads` folder and returning the array from [wp_handle_upload](https://developer.wordpress.org/reference/functions/wp_handle_upload/) as the option value. You may further process the file via the `options_form_post_{option_name}` filter.
+> When using `'type' => 'file'` to upload a file, the default sanitation method uploads the file and processes it through `wp_handle_upload()`, placing the file in your `uploads` folder and returning the array from [wp_handle_upload](https://developer.wordpress.org/reference/functions/wp_handle_upload/) as the option value. You may further process the file via the `options_form_post_{option_name}` filter or your `validate` callback.
 
 *See the 'myOptionsTest' plugin included in the 'Extras' folder for a complete example of all input types.*
 
@@ -487,7 +488,7 @@ These methods use a short-lived transient so that messages may survive a page re
 
 **Plugins should use the `options_settings_page` action**
 
-    public function __construct(array $header)
+    public function initialize()
     {
         $this->add_action( "options_settings_page", array($this, 'admin_settings_page') );
     }
@@ -515,7 +516,7 @@ These methods use a short-lived transient so that messages may survive a page re
 
 **Extensions should use the `options_settings_page` action**
 
-    public function __construct(array $header)
+    public function initialize()
     {
         $this->registerExtension( [ $this->className  , 'my_tab_name' ] );
         $this->add_action( "options_settings_page", array($this, 'admin_settings_page') );
