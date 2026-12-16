@@ -8,10 +8,10 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       17-Nov-2026  
+Last Updated:       16-Dec-2026  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
-Requires EAC:       3.3.4  
+Requires EAC:       3.4  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
@@ -34,7 +34,7 @@ Live traffic monitoring; Blocks malicious requests and brute-force attacks; Enfo
 
 - - -
 
-#### Security Settings
+### Security Settings
  
 __Change Login URI__
 
@@ -132,7 +132,7 @@ Often the WordPress heartbeat ping is not needed on the site's public front-end.
 
 - - -
 
-#### Server Side CORS
+### Server Side CORS
 
 Cross-origin resource sharing (CORS) is a security mechanism that allows a web page to access resources from a different domain than the one that served the page.
 
@@ -167,7 +167,7 @@ Exclude site URIs from CORS security checks, allowing access from any origin. En
 
 - - -
 
-#### Content Security Assistant
+### Content Security Assistant
  
 Facilitates the creation of a comprehensive *Content Security Policy** (CSP) by adding a security nonce to script and style link tags.
 
@@ -199,7 +199,7 @@ __*Actions & Filters*__
 
 - - -
 
-#### Risk Assessment
+### Risk Assessment
 
 Risk Assessment uses internal risk filters and optional RA provider extensions to obtain a risk level (0-100) based on IP address.
 
